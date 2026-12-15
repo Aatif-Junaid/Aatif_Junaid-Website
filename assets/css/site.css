@@ -1726,3 +1726,17 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .framework p { max-width: none; }
 .framework__title { margin-bottom: var(--space-1); }
 
+/* ---------- GTM workflows trim, 2026-12-15 ---------- */
+.case-cta__lead { max-width: 56ch; margin: 0.9rem 0 0; color: var(--ink-soft); }
+@media (min-width: 769px) {
+  /* a fold that starts closed reads as a row: its title, one line of what is inside, and the control */
+  .fold[data-closed] { border-top: 1px solid var(--line); }
+  .fold[data-closed] > summary { padding: 1.1rem 0; align-items: baseline; }
+  .fold[data-closed] .fold__head { display: block; }
+  .fold[data-closed] .fold__sub { display: block; margin-top: 0.25rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
+  .fold[data-closed] > summary .systems-subhead, .fold[data-closed] > summary .section-title { margin: 0; }
+  .fold[data-closed][open] { padding-bottom: 1.5rem; }
+  #build .eng-build { display: block; }
+  #build > .fold[data-closed]:last-of-type, .fold--section[data-closed] { border-bottom: 1px solid var(--line); }
+}
+

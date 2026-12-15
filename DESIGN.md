@@ -158,7 +158,7 @@ Phones are not a scaled-down desktop. Below 768px:
 - Metric labels are two or three words.
 - A fold inside a card, and a card inside a fold, carry no frame of their own on phones.
 - The header Home chip is the word Home at every width, never an icon. The LinkedIn chip is the one exception: its mark is recognised on its own.
-- The four approach cards fold on phones only. On desktop they are two lines each, so they stay open with no Hide control.
+- The four approach cards are a title and one line each, in a single column on phones. Nothing in that section folds.
 
 ## Refinement rules (2026-12-15)
 
@@ -173,4 +173,7 @@ Phones are not a scaled-down desktop. Below 768px:
 - GTM workflows opens on the idea, not the tools: hero, The pattern, The workflow, The build, Lifecycle work, then the Toolkit, Why it matters, and the invitation. A node that is in the export but not connected is drawn hollow and dashed. Credentials read as rows, like the Core stack.
 - On Selected work, a case's limits note and the page it cites share one row above 900px: the note on the left, the evidence image on the right with its caption underneath, on the same two columns as the quotes. Below that they stack. The index starts on the hero's left edge.
 - The event page is an article: each heading sits 24px above its text (the wide pages keep 48px above cards). Its hero carries no button, because the header chip already links to Selected work; the photo follows the hero directly. The result opens with the number (36), not a spelled-out sentence.
+- On the homepage each figure has one home per Experience card (Aatif, 2026-12-15): the tiles carry the numbers, and the bullets say only what the tiles do not. The Splunk deal is the exception: it stays a sentence, because it must carry "helped land alongside the founder" and "a Cisco company", so it has no tile.
+- Card height follows recency. The two oldest roles are compact: EnCloudEn is a one-line row like the MBA row, and Peepal states its promotion in one sentence.
+- Core stack on the homepage is one row of eight names. What each tool does lives on GTM workflows.
 

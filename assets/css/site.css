@@ -1594,7 +1594,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 
 /* the playbook index stays five single-line rows: below 600px topic and result no longer fit one line,
-   so the row shows the result and the topic stays in the link name (each play repeats it as its label) */
+   so the row shows the result and the topic stays in the link name (each case's title carries it) */
 @media (max-width: 599px) {
   .case-index a { grid-template-columns: minmax(0, 1fr); min-height: 44px; align-content: center; }
   .case-index span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -1738,5 +1738,24 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .fold[data-closed][open] { padding-bottom: 1.5rem; }
   #build .eng-build { display: block; }
   #build > .fold[data-closed]:last-of-type, .fold--section[data-closed] { border-bottom: 1px solid var(--line); }
+}
+
+/* ---------- Selected work trim, 2026-12-15 ----------
+   each case reads: title, what I did, the result, its limit, then How I did it */
+.case-study__did { max-width: 56ch; margin-top: 0.6rem; color: var(--ink); }
+.case-study > .activation-result { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
+.case-study > .case-note { margin-top: 0.9rem; }
+.case-study > .case-readmore { margin-top: 0.2rem; }
+.dp-slide--solo { max-width: 40rem; margin-top: 1.4rem; }
+.case-study > .fold--play { margin-top: 1.5rem; border-top: 1px solid var(--line); border-radius: 0; }
+.case-study .fold--play .case-study__grid--even { align-items: start; }
+.case-study > .fold--play > summary { margin-top: 0; padding-top: 0.6rem; }
+.artifact-proof--stack { display: block; margin: 0; }
+.artifact-proof--stack figcaption { margin-top: 0.6rem; }
+.case-study > .case-evidence { margin-top: 0.9rem; }
+.case-evidence > .case-note { margin-top: 0; }
+@media (min-width: 901px) {
+  .case-evidence { grid-template-rows: auto 1fr; }
+  .case-evidence > .artifact-proof { grid-row: 1 / span 2; margin-top: 0; }
 }
 

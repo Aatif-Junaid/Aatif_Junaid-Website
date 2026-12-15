@@ -185,6 +185,7 @@ body::before {
   color: var(--blue-deep);
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
+.site-nav .nav-page--linkedin img { width: 16px; height: 16px; border-radius: 3px; }
 .site-nav .nav-page:hover {
   color: var(--blue-deep); border-color: var(--blue-text); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
 }
@@ -1546,7 +1547,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .motion-toggle { margin-top: 0; }
 }
 
-/* ---------- hero: one primary action (Email me), Resume second ---------- */
+/* ---------- hero: one primary action (LinkedIn), then Email me and the resume ---------- */
 .hero__actions .btn.btn--hero-profile.btn--primary { background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
 .hero__actions .btn.btn--hero-profile.btn--primary .btn__icon { color: currentColor; }
 .hero__actions .btn.btn--hero-profile.btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
@@ -1575,6 +1576,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   line-height: 1.08;
   text-wrap: balance;
 }
+.hero__now { margin-top: 0.15rem; color: var(--ink-soft); }
 .hero__proof-line { max-width: 56ch; color: var(--blue-deep); font-weight: 500; }
 .hero--profile .hero__actions { margin-top: var(--space-6); }
 
@@ -1604,6 +1606,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
     padding: var(--space-8) var(--gutter) var(--space-4);
   }
   .hero__headline { font-size: clamp(2rem, 7.5vw, 2.625rem); }
+  /* three hero buttons share one row at 375: the primary reads LinkedIn */
+  .hero__cta-lead { display: none; }
+  /* role on one line, location on the next */
+  .hero__now span { display: block; }
+  .hero__now .hero__now-sep { display: none; }
   .selected-work__grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -1614,3 +1621,18 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-index span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .case-index strong { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* ---------- header LinkedIn chip ----------
+   The word LinkedIn where the row has room; its mark alone (the aria-label names it) from 1100px down,
+   so the header stays one 68px row beside the section links, and on phones beside the page chips. */
+@media (max-width: 1100px) {
+  .site-nav .nav-page.nav-page--linkedin { flex: 0 0 44px; justify-content: center; padding: 0; }
+  .site-nav .nav-page--linkedin .nav-page__text { display: none; }
+  .site-nav .nav-page--linkedin img { width: 20px; height: 20px; }
+}
+@media (max-width: 768px) {
+  .site-nav .nav-page { padding: 0.3rem 0.4rem; }
+  .site-nav .nav-page.nav-page--linkedin { order: 4; }
+}
+/* below 350px three chips cannot share the row; LinkedIn stays in the hero and the footer */
+@media (max-width: 349px) { .site-nav .nav-page.nav-page--linkedin { display: none; } }

@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css?v=120" />
+  <link rel="stylesheet" href="assets/css/site.css?v=121" />
 
   <!-- Structured data: a public article authored by the same Person entity -->
   <script type="application/ld+json">
@@ -103,9 +103,9 @@
 
   <main class="case-page case-page--wide" id="top" tabindex="-1">
     <section class="case-hero" id="overview">
-      <p class="kicker">Go-to-market workflows</p>
+      <p class="kicker">Portfolio demonstration, built in n8n</p>
       <h1 class="case-hero__title">GTM Workflows: Research, Drafting and Human Review</h1>
-      <p class="case-hero__lede">A portfolio demonstration built in n8n. It collects public market signals, structures source material, drafts with Claude, and routes the output through human review.</p>
+      <p class="case-hero__lede">It collects public market signals, structures the source material, drafts with Claude, and routes the output through human review.</p>
       <div class="case-hero__actions">
         <a class="btn btn--primary" href="#workflow">See the workflow</a>
         <a class="btn" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine" target="_blank" rel="noopener">Get the n8n export</a>
@@ -183,18 +183,9 @@
 
     <section class="case-section" id="workflow" aria-labelledby="portfolio-demo">
       <div class="case-section__head">
-        <h2 class="section-title" id="portfolio-demo">Portfolio demonstration</h2>
+        <h2 class="section-title" id="portfolio-demo">The workflow</h2>
       </div>
-      <p class="systems-lead">The demo sends email to my own inbox. LinkedIn and HubSpot integrations are included in the workflow but remain disconnected in the public demonstration.</p>
-      <ul class="eng-points">
-        <li><strong>One n8n workflow.</strong> Two scheduled tracks, one Google Sheet between them.</li>
-        <li><strong>In:</strong> public market signals from an RSS feed, 3 per run.</li>
-        <li><strong>Gate:</strong> a named source, or the row is logged as rejected.</li>
-        <li><strong>Draft:</strong> Claude writes against a fixed 16-field schema, citation included.</li>
-        <li><strong>Queue:</strong> new drafts enter the approval queue with Pending status.</li>
-        <li><strong>Test output:</strong> an email to my own inbox and a row in the lifecycle log.</li>
-        <li><strong>Review:</strong> a person reads the draft in the approval queue and sets its status.</li>
-      </ul>
+      <p class="systems-lead">One n8n workflow: two scheduled tracks, one Google Sheet between them. The demo emails only my own inbox. The LinkedIn and HubSpot nodes are in the workflow but disconnected.</p>
 
       <figure class="systems-clip">
         <div class="systems-clip__frame">
@@ -210,11 +201,11 @@
 
       <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with disconnected LinkedIn and HubSpot integrations.">
         <div class="eng-track">
-          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1 &middot; Intake to approval queue &middot; schedule trigger</span>
+          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1 &middot; Intake to approval queue</span>
           <div class="eng-nodes" style="--n: 5">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA feed. 3 items a run.</small><em class="eng-node__tag">Reads</em></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. 3 items a run.</small><em class="eng-node__tag">Reads</em></li>
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-filter"/></svg></span><strong>Source gate</strong><small>Named source, or logged as rejected.</small><em class="eng-node__tag">Checks</em></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Evidence saved</strong><small><code>source_signals</code>, before any draft.</small><em class="eng-node__tag">Writes</em></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/anthropic.svg" alt="" width="22" height="22" /></span><strong>Cited draft</strong><small>Claude Opus 5. 16-field schema.</small><em class="eng-node__tag">Drafts</em></li>
@@ -231,13 +222,13 @@
         </div>
 
         <div class="eng-track">
-          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check to test email and log</span>
+          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check, email, log</span>
           <div class="eng-nodes" style="--n: 7">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
               <li class="eng-node"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path d="M12 12V6.5"/></svg></span><strong>Schedule check</strong><small>Reads the queue every 5 minutes.</small><em class="eng-node__tag">Reads</em></li>
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processing status.</small><em class="eng-node__tag">Checks</em></li>
-              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom wait</strong><small>A hold I set before anything goes out.</small><em class="eng-node__tag">Holds</em></li>
+              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom Wait</strong><small>A hold I set before anything goes out.</small><em class="eng-node__tag">Holds</em></li>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/gmail.svg" alt="" width="22" height="22" /></span><strong>Email</strong><small>Sends to my own inbox.</small><em class="eng-node__tag">Sends</em></li>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/linkedin.svg" alt="" width="22" height="22" /></span><strong>LinkedIn</strong><small>Draft posting node.</small><em class="eng-node__tag">Disconnected</em></li>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/hubspot.svg" alt="" width="22" height="22" /></span><strong>HubSpot CRM</strong><small>Engagement node.</small><em class="eng-node__tag">Disconnected</em></li>
@@ -280,12 +271,12 @@
         </div>
         <div>
           <details class="fold" open data-phone-open>
-            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 2: review check, test email, and log</span><span class="fold__sub">The review check, email, and integration points</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 2: approval check, test email, and log</span><span class="fold__sub">The approval check, email, and integration points</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
           <ol class="eng-steps" aria-label="Review and test output track nodes">
             <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Scheduled Approval Check</strong><p>The only other entry point in the workflow. Every 5 minutes.</p></li>
             <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" />Google Sheets</span><strong>Read Approved Drafts</strong><p>Reads <code>approval_queue</code>. The export is configured to select Approved rows with a blank processed status.</p></li>
             <li class="eng-step eng-step--gate"><span class="eng-step__type">Filter</span><strong>Approval Gate</strong><p>In the export, <code>approval_status</code> must be Approved and <code>processed_status</code> must be blank. Post-send writeback is a separate step that the export omits.</p></li>
-            <li class="eng-step"><span class="eng-step__type">Wait &middot; configurable</span><strong>Custom wait</strong><p>A configurable hold before the test email. The export uses two seconds.</p></li>
+            <li class="eng-step"><span class="eng-step__type">Wait &middot; configurable</span><strong>Custom Wait</strong><p>A configurable hold before the test email. The export uses two seconds.</p></li>
             <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/gmail.svg" alt="" width="12" height="12" />Gmail &middot; activation</span><strong>Send Approved Email</strong><p>Subject is draft_subject, body is draft_body, sent to my own inbox in the demo. A second hold follows, then Record Email Send Ready writes the outcome to the log.</p></li>
             <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/linkedin.svg" alt="" width="12" height="12" />LinkedIn &middot; disconnected</span><strong>LinkedIn Draft Ready</strong><p>The posting and corresponding log nodes are included in the export. The integration is disconnected in the public demo.</p></li>
             <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/hubspot.svg" alt="" width="12" height="12" />HubSpot &middot; disconnected</span><strong>HubSpot CRM Log Ready</strong><p>The export includes an engagement node for a CRM activity. It is disconnected in the public demo.</p></li>
@@ -295,43 +286,42 @@
       </div>
 
       <details class="fold" open>
-        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" />The data is stored in live Google Sheets</span><span class="fold__sub">Three tabs, every column named</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
-      <p class="systems-lead">The demo uses three Google Sheets tabs for source evidence, draft review, and outcomes.</p>
+        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" />Three live Google Sheets tabs</span><span class="fold__sub">Source evidence, draft review, and outcomes</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <ol class="systems-stack" aria-label="The three Google Sheets tabs">
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" />
-          <span>Google Sheets &middot; source_signals</span><strong>The audit trail</strong>
+          <span>source_signals</span><strong>The audit trail</strong>
           <p>One row per signal, written before any draft exists.</p>
           <details class="fold fold--always"><summary><span class="fold__title">11 columns</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>source_url</li><li>source_name</li><li>published_date</li><li>company</li><li>topic</li><li>signal_type</li><li>summary</li><li>source_quality</li><li>status</li><li>is_demo_data</li><li>source_verified</li></ul></details>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" />
-          <span>Google Sheets &middot; approval_queue</span><strong>The human control point</strong>
-          <p>A draft starts as Pending. I review it, set its status, and add a note and date. The sheet also includes fields for processing status and timestamp.</p>
+          <span>approval_queue</span><strong>The human control point</strong>
+          <p>A draft starts as Pending. I review it, set its status, and add a note and date. Two more fields track processing.</p>
           <details class="fold fold--always"><summary><span class="fold__title">16 columns</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>draft_id</li><li>company</li><li>signal</li><li>channel</li><li>draft_subject</li><li>draft_body</li><li>gtm_takeaway</li><li>why_it_matters</li><li>source_url</li><li>source_verified</li><li>confidence</li><li>approval_status</li><li>reviewer_note</li><li>approved_at</li><li>processed_status</li><li>processed_at</li></ul></details>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" />
-          <span>Google Sheets &middot; lifecycle_log</span><strong>The event trail</strong>
-          <p>The sheet records source rejections and email outcomes. Its fields also illustrate how a connected channel could report an outcome.</p>
-          <details class="fold fold--always"><summary><span class="fold__title">15 columns, plus 8 source fields carried through</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>event_time</li><li>run_id</li><li>company</li><li>channel</li><li>action_taken</li><li>journey_stage</li><li>hubspot_status</li><li>analytics_event</li><li>outcome</li><li>source_url</li><li>source_verified</li><li>notes</li><li>approved_for_distribution</li><li>distribution_logged</li><li>crm_log_ready</li></ul></details>
+          <span>lifecycle_log</span><strong>The event trail</strong>
+          <p>Records source rejections and email outcomes. Its fields also show how a connected channel could report one.</p>
+          <details class="fold fold--always"><summary><span class="fold__title">15 columns + 8 carried through</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>event_time</li><li>run_id</li><li>company</li><li>channel</li><li>action_taken</li><li>journey_stage</li><li>hubspot_status</li><li>analytics_event</li><li>outcome</li><li>source_url</li><li>source_verified</li><li>notes</li><li>approved_for_distribution</li><li>distribution_logged</li><li>crm_log_ready</li></ul></details>
         </li>
       </ol>
       </details>
 
       <details class="fold" open>
-        <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">How it authenticates</span><span class="fold__sub">Every credential, and what it can touch</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
-      <p class="systems-lead">Credentials are split by vendor and stored once in n8n, on a self-hosted instance.</p>
+        <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">How it authenticates</span><span class="fold__sub">Five credentials, split by vendor</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+      <p class="systems-lead">Stored once in n8n, on a self-hosted instance.</p>
       <ul class="systems-stack systems-stack--auth" aria-label="Credentials by vendor">
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" />
           <span>Google Sheets</span><strong>OAuth2 web client</strong>
-          <p>A Google Cloud client with the Sheets and Drive APIs enabled and the n8n callback registered. Six nodes share it.</p>
+          <p>Google Cloud client, Sheets and Drive APIs enabled, n8n callback registered. Six nodes share it.</p>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/gmail.svg" alt="" width="18" height="18" />
           <span>Gmail</span><strong>Google OAuth2, send scope</strong>
-          <p>One node uses it. In the demo it sends to my own inbox.</p>
+          <p>One node uses it, to send the test email.</p>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/anthropic.svg" alt="" width="18" height="18" />
@@ -341,12 +331,12 @@
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/linkedin.svg" alt="" width="18" height="18" />
           <span>LinkedIn</span><strong>OAuth2, organization posting</strong>
-          <p>A connected organization-posting node would use LinkedIn OAuth2. The demo leaves it disconnected.</p>
+          <p>For a connected posting node. Disconnected in the demo.</p>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/hubspot.svg" alt="" width="18" height="18" />
           <span>HubSpot</span><strong>Private app token or OAuth2</strong>
-          <p>A connected engagement node would use a private app token or OAuth2. The demo leaves it disconnected.</p>
+          <p>For a connected engagement node. Disconnected in the demo.</p>
         </li>
       </ul>
       </details>
@@ -359,22 +349,20 @@
       <ul class="eng-points">
         <li><strong>My responsibility.</strong> I specified event tracking and owned funnel analysis. Engineers implemented the instrumentation.</li>
         <li><strong>How I used the data.</strong> I analyzed funnel drop-off and used the findings to guide onboarding changes.</li>
-        <li><strong>Tools.</strong> n8n, HubSpot, and Calendly supported follow-up. Mixpanel and PostHog supported funnel analysis and activation measurement.</li>
       </ul>
 
       <div class="eng" role="group" aria-label="The Aiseberg lifecycle loop: acquisition automated across n8n, HubSpot, and Calendly; activation instrumented as an eight-stage funnel with 11 events; engagement diagnosed through 12 abandonment stages mapped to recovery actions; retention measured with 22 lifecycle KPIs; recovery actions feed the next cycle.">
         <div class="eng-track">
-          <span class="eng-track__label"><svg aria-hidden="true" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#ei-loop"/></svg>The Aiseberg lifecycle loop &middot; acquisition to retention</span>
+          <span class="eng-track__label"><svg aria-hidden="true" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#ei-loop"/></svg>The Aiseberg lifecycle loop</span>
           <div class="eng-nodes" style="--n: 4">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>Nine lifecycle emails on two tracks across n8n, HubSpot, and Calendly.</small></li>
+              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>9 lifecycle emails on two tracks across n8n, HubSpot, and Calendly.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/mixpanel.svg" alt="" width="22" height="22" /></span><strong>Activation</strong><small>8-stage funnel, 11 events in Mixpanel and PostHog.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/posthog.svg" alt="" width="22" height="22" /></span><strong>Engagement</strong><small>12 abandonment stages mapped to cause and recovery action.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-chart"/></svg></span><strong>Retention</strong><small>22 lifecycle KPIs, each with a warning threshold.</small></li>
             </ol>
           </div>
-          <p class="eng-loopnote"><svg aria-hidden="true"><use href="#ei-loop"/></svg>Drop-off analysis helped identify where follow-up and onboarding changes could help.</p>
         </div>
       </div>
 

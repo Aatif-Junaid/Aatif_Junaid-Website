@@ -1725,3 +1725,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-index a:first-child { padding-left: 0; }
 }
 
+/* ---------- Field program refinement, 2026-12-15 ---------- */
+/* on an article page a heading sits one step above its text, not two */
+.case-page:not(.case-page--wide) .case-section__head { margin-bottom: var(--space-6); }
+/* the result number stands on its own here: no rule above it */
+.case-page:not(.case-page--wide) .activation-result { border-top: 0; padding-top: 0; margin-bottom: 1.25rem; }
+

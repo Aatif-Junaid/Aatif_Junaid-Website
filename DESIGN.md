@@ -45,7 +45,7 @@ The type scale, on every page:
 - Seven sizes: 14, 16, 18, 24, 32, 48 for case-page titles, and the name at `clamp(3rem, 7.4vw, 6.75rem)` (`clamp(2.1rem, 11.2vw, 2.75rem)` on phones). Every text element uses one of the `--text-*` tokens; nothing renders below 14px.
 - Section titles are 32 at weight 500. Item titles (play titles, card titles, h3) are 24 at weight 600. Page titles are weight 500 everywhere.
 - Body text never runs past about 70 characters: `max-width: 56ch` in Inter, whose `ch` is wide.
-- One header on every page: the flat 68px bar, with the same wordmark everywhere, the AM mark as an image plus the serif blue name (the mark alone on phones, drawn once; never also as a background). Page chips, Home included, share one light-blue treatment. On phones it keeps only the page links, 14px on 44px targets; the in-page anchors are one scroll away, and there is no hamburger menu. One hero: left-aligned, kicker over title over lede over actions. The homepage geometry is the site's one signature.
+- One header on every page: the flat 68px bar, with the same wordmark everywhere, the AM mark as an image plus the serif blue name (the mark alone on phones, drawn once; never also as a background). Page chips, Home included, share one light-blue treatment. The last chip on every page is LinkedIn (Aatif, 2026-12-15), so the profile is one click away from anywhere: the mark plus the word above 1100px, the mark alone on a 44px chip from 1100px down so the header stays one row, and hidden below 350px where three chips cannot share the row. On phones it keeps only the page links, 14px on 44px targets; the in-page anchors are one scroll away, and there is no hamburger menu. One hero: left-aligned, kicker over title over lede over actions. The homepage geometry is the site's one signature.
 - One footer on every page (Aatif, 2026-11-27): the serif name and tagline, then LinkedIn, GitHub, and Résumé (PDF) as text-only outline chips; the page links Home, Selected work, GTM workflows, and Field program, with the current page marked; the footer line; the policy links; and the copyright last. The homepage adds only the Google preferred-source button and the comet control. Event and policy footers sit in the 1040px frame.
 - Experience logos sit centred in one 112px chip, 50px tall (44px on phones), so every card header shares a left edge.
 - Two radii: 16px for cards, 8px for controls. Circles only for real markers and the headshot.
@@ -68,7 +68,7 @@ The general content container caps at 1280px with responsive 20-64px gutters and
 
 Use a 4px base spacing system. Major sections use 48px vertical padding on desktop and 40px on phones, so two adjacent sections sit 96px apart on desktop and 80px apart on phones. Section headings sit 48px above their content on desktop and 32px above it on mobile. Education and capability groups use flat editorial groupings with hairlines. Work and Approach use a consistent two-column editorial matrix with shared rails and row rhythm, collapsing to one column on mobile.
 
-The hero is an editorial manifesto: one positioning statement, one proof-oriented primary action, and one secondary action. Contact and social links belong in the header or contact section, not as competing hero actions.
+The homepage hero is a profile card (Aatif, 2026-12-15): the name, the positioning line, the current role and location on one line, one proof line, then three actions. Connect on LinkedIn is the one filled primary; Email me and View résumé are outline. The first screen has to say who he is, what he does now, where he is, and how to reach him, so the earlier rule that kept contact and social links out of the hero is retired. On phones the primary reads LinkedIn so all three share one row at 375, and the location sits on its own line.
 
 Case studies follow one repeatable evidence structure:
 
@@ -156,6 +156,6 @@ Phones are not a scaled-down desktop. Below 768px:
 - Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play and both GTM tracks start open on phones (`data-phone-open`).
 - The playbook index is five single-line rows. Below 600px, where topic and result no longer fit one line, each row shows only its result; the topic stays in the link name. The toolkit keeps its four logo groups, two across. The contact action fills the width. Note labels read inline with their sentence.
 - Metric labels are two or three words.
-- The header Home chip is the word Home at every width, never an icon.
+- The header Home chip is the word Home at every width, never an icon. The LinkedIn chip is the one exception: its mark is recognised on its own.
 - The four approach cards fold on phones only. On desktop they are two lines each, so they stay open with no Hide control.
 

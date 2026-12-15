@@ -1506,14 +1506,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
    tagline, its outline buttons, and its hero spacing. Other case pages keep the 1040 frame. */
 .case-page--wide .case-hero, .case-page--wide .case-section, .case-page--wide > nav { max-width: var(--maxw); }
 .case-page--wide .case-hero > .kicker { margin-bottom: calc(1.7rem + var(--hero-nudge)); }
+/* the wide case titles follow the homepage name as it is today: solid deep blue, same size, no gradient or glow */
 .case-page--wide .case-hero__title {
-  max-width: 20ch; margin-bottom: 0.7rem;
-  font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.02; letter-spacing: -0.035em;
-  background: linear-gradient(110deg, #07336f 0%, #0e5196 39%, #bfeeff 48%, #0e5196 57%, var(--blue-ink) 100%);
-  background-size: 240% 100%; background-position: 0% 50%;
-  -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 0.3px rgba(31, 85, 117, 0.42);
-  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.78)) drop-shadow(0 4px 10px rgba(31, 85, 117, 0.14));
+  max-width: 24ch; margin-bottom: 0.9rem;
+  font-size: clamp(2.5rem, 4.15vw, 3.75rem); line-height: 1.08; letter-spacing: -0.025em;
+  color: var(--blue-deep);
 }
 .case-page--wide .case-hero__lede {
   max-width: 36ch; margin-bottom: 0.9rem;
@@ -1688,7 +1685,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-step { display: flex; flex-direction: column; }
 .systems-step > img { align-self: flex-start; }
 .systems-step > details { margin-top: auto; }
-.systems-stack--auth .systems-step strong { min-height: 2.3em; }
 .case-section__head + .systems-lead { margin-top: 0; }
 @media (min-width: 769px) {
   .eng-node { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
@@ -1699,8 +1695,21 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* a fold inside a card, and a card inside a fold, lose their own frames: no boxes inside boxes */
   .systems-step .fold { margin-top: 0.55rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .fold .systems-step { padding: 0.9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
-  .systems-stack--auth .systems-step strong { min-height: 0; }
 }
 /* 404 on phones: three full-width buttons, not three ragged ones */
 @media (max-width: 480px) { .case-hero__actions--stack { flex-direction: column; align-items: stretch; } }
+
+/* ---------- GTM workflows refinement, 2026-12-15 ---------- */
+.systems-copy--intro { margin-bottom: var(--space-6); }
+/* a node that is in the export but not connected is drawn hollow and dashed */
+.eng-node--off .eng-node__icon { background: transparent; border-style: dashed; }
+.eng-node--off .eng-node__icon img { opacity: 0.6; }
+/* credentials read as rows, like the Core stack on the homepage */
+.stack__list--auth { max-width: 52rem; }
+.case-section .stack__list--auth li { max-width: none; }
+.stack__list--auth b { color: var(--ink); font-weight: 600; }
+@media (min-width: 769px) {
+  /* the Hide control sits on its heading's baseline */
+  #build .fold > summary { align-items: baseline; }
+}
 

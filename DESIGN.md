@@ -133,11 +133,11 @@ Every page uses the self-hosted Inter and Playfair Display fonts and the warm pa
 
 The rules below came out of a full review against premium, minimal design. They override anything earlier in this file that disagrees.
 
-- Gradient-filled text exists in exactly one place: the homepage name, with its glow. Every other title is solid, case-page titles in the deep blue.
+- No title is gradient-filled or glows. Every title is solid, the homepage name and case-page titles in the deep blue.
 - No boxes inside boxes. Inside a card, a metric is a Playfair number over a hairline, not a tile; the event strip is a row under a hairline; panelists are a comma list; the MBA gap entry sits between two hairlines. The playbook result blocks put the number on paper with a hairline above, never white on a gradient. The contact intro is plain text beside the photo.
 - Motion: sections fade in, they do not rise, and nothing staggers. Every transition runs 0.2s ease. The comet is the one continuous movement.
 - One spacing system on every page: 48px section padding on desktop, 40px on phones, including case pages. Play cards use 48px inside.
-- Playbook and GTM Systems follow the homepage: its 1280px frame and left edge, the gradient title treatment (72px at 1440), an italic serif tagline at 32, its outline buttons and hero spacing. The event and policy pages read in a 1040px frame, footer included. An experience card without number tiles keeps one 56ch column; a two-column split was tried on 2026-09-16 and withdrawn. Education rows carry no shadow, and their points are 14px in the wider right column. A metric whose value is a word (Splunk, Peepal Centennial) keeps value over label at 24px. The case-page call to action is left-aligned: heading, buttons, and repository chips share one edge.
+- Playbook and GTM Systems follow the homepage: its 1280px frame and left edge, the same solid deep-blue title as the homepage name, at the same size (60px at 1440; since 2026-12-15, when the gradient and glow came off), an italic serif tagline at 32, its outline buttons and hero spacing. The event and policy pages read in a 1040px frame, footer included. An experience card without number tiles keeps one 56ch column; a two-column split was tried on 2026-09-16 and withdrawn. Education rows carry no shadow, and their points are 14px in the wider right column. A metric whose value is a word (Splunk, Peepal Centennial) keeps value over label at 24px. The case-page call to action is left-aligned: heading, buttons, and repository chips share one edge.
 - Three blues do the work: deep blue for display and numbers, the accent blue for buttons, rails, and markers, link blue for links. Sky and sky-bright are tints. Navy and the mid blue are retired.
 - Serif headings sit at weight 500; numbers and lead words keep 600. Italic Inter is not used for descriptions or footnotes; italics stay on the tagline, the testimonials, and the footer line.
 - Letter-spacing has three values: -0.02em on display type, none on body, 0.06em on the small-capital dates. The hero name keeps its own. Line-height has three: 1.15 on headings, 1.4 on compact labels, 1.6 on body, with display type tighter.
@@ -170,4 +170,5 @@ Phones are not a scaled-down desktop. Below 768px:
 - Header links share the chips' baseline; their hover underline sits under the word.
 - Cards in one row keep their controls on one line, and labels under a row of diagram nodes share a baseline.
 - Nothing staggers: elements that reveal together fade together.
+- GTM workflows opens on the idea, not the tools: hero, The pattern, The workflow, The build, Lifecycle work, then the Toolkit, Why it matters, and the invitation. A node that is in the export but not connected is drawn hollow and dashed. Credentials read as rows, like the Core stack.
 

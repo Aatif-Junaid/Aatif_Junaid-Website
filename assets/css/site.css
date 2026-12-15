@@ -755,11 +755,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .fold > summary:hover > .fold__hint { color: var(--blue-deep); }
 .fold:not([open]) > summary > .fold__hint::after { content: "Show more"; }
 .fold[open] > summary > .fold__hint::after { content: "Hide"; }
-/* The approach cards fold only on phones; site.js keeps them open on wide screens. */
-@media (min-width: 769px) {
-  .fold--tile > summary { cursor: default; }
-  .fold--tile > summary > .fold__hint { display: none; }
-}
 .fold--always > summary { min-height: 44px; margin-top: 1.1rem; }
 .fold--always .fold__title { color: var(--blue-deep); font-size: var(--text-14); font-weight: 600; }
 .fold--always .dp-label { display: none; }
@@ -775,7 +770,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 
 /* ---------- gtm-systems: build timelines, data, credentials ---------- */
 .fold > summary .systems-subhead { display: inline-flex; align-items: center; gap: 0.5rem; }
-.fold--tile > summary .framework__title { margin: 0; }
 .fold__sub, .fold__thumb { display: none; }
 .fold__head { display: contents; }
 
@@ -1252,18 +1246,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .fold > summary .fold__hint { padding: 0.3rem 0.6rem; border: 1px solid rgba(47, 127, 179, 0.48); border-radius: var(--radius-control); background: rgba(143, 205, 238, 0.17); white-space: nowrap; }
   .eng-build { gap: 0 2rem; }
   .eng-build > div + div { margin-top: 0; }
-  /* approach: four small blocks two by two; the open one spans the row */
-  .framework-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .framework, .framework:nth-child(n) { grid-column: auto; grid-template-columns: minmax(0, 1fr); margin: 0; padding: 0.75rem 0.9rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: var(--tile-bg); box-shadow: var(--tile-shadow), var(--tile-inset); }
-  .framework[open] { grid-column: 1 / -1; padding-bottom: 1rem; }
-  .fold--tile .framework__title { margin: 0; font-size: var(--text-16); line-height: 1.25; }
-  .framework p { margin-top: 0.5rem; font-size: var(--text-14); line-height: 1.6; }
-  .fold--tile > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-height: 44px; cursor: pointer; pointer-events: auto; }
-  .framework > summary { flex-wrap: wrap; }
-  .framework__title { min-width: 0; }
-  .fold--tile .fold__hint { font-size: var(--text-14); }
-  .fold--tile:not([open]) > summary > .fold__hint::after { content: "\203A"; font-size: 1.1em; }
-  .fold--tile[open] > summary > .fold__hint::after { content: "\2039"; font-size: 1.1em; }
+  /* approach: four one-line cards in a single column; nothing folds */
+  .framework-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .framework, .framework:nth-child(n) { grid-column: auto; margin: 0; padding: 0.9rem 1rem; }
+  .framework__title { min-width: 0; margin-bottom: 0; font-size: var(--text-18); }
+  .framework p { margin-top: 0.25rem; font-size: var(--text-14); line-height: 1.55; }
   /* playbook: each play folds to its header */
   .fold--play { margin-top: 0.3rem; padding: 0; border: 0; background: none; box-shadow: none; }
   .fold--play[open] { padding-bottom: 0; }
@@ -1676,8 +1663,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-body .tl-more { margin: 0; }
   .tl-body + .tl-side { margin-top: 0.75rem; }
   .selected-work__card { padding: 1rem; }
-  /* approach blocks: one-line and two-line titles keep their chevrons level */
-  .fold--tile .framework__title { display: flex; align-items: center; min-height: 2.5em; }
   .contact-list li > span:last-child { display: flex; align-items: center; min-height: 44px; }
   .metric__num--text { min-height: var(--text-24); }
 }
@@ -1730,4 +1715,14 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .case-page:not(.case-page--wide) .case-section__head { margin-bottom: var(--space-6); }
 /* the result number stands on its own here: no rule above it */
 .case-page:not(.case-page--wide) .activation-result { border-top: 0; padding-top: 0; margin-bottom: 1.25rem; }
+
+/* ---------- homepage trim, 2026-12-15 ---------- */
+/* Core stack: one row of names; what each tool does lives on the GTM workflows page */
+.stack__list--names { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; padding: 0.9rem 0 0.4rem; border-top: 1px solid var(--line); }
+.stack__list--names li, .stack__list--names li:last-child { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 0; padding: 0; border: 0; }
+/* a compact role row: the title in ink, its employer beside it */
+.tl-gapcard .tl-gaptext { max-width: none; }
+/* approach cards: one line under each title */
+.framework p { max-width: none; }
+.framework__title { margin-bottom: var(--space-1); }
 

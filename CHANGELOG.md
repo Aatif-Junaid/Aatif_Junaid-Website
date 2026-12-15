@@ -17,6 +17,10 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- Field program trim (Aatif, 2026-12-15, after a line-by-line review by three readers): 450 words to 355, 3.8 desktop screens to 3.4, 4.5 phone screens to 3.9, six headings to five. No style or script change.
+  - His role is stated once, in the hero. The 28-word My responsibility section is gone, and the third lesson no longer says he "led" the program, a larger claim than "organized" and "worked with a colleague on promotion".
+  - The bet reaches "the right 30 people" sooner: the setup paragraph is one sentence, and "not a pitch" is no longer restated in the next sentence. The second lesson's first two sentences are one.
+  - The date and the event name appear once instead of three and two times. The photo caption is "Speaking at PMM 2.0." The panel opens with the four companies. The result reads 36 attended and 83 registered, then "Follow-up with attendees led to product conversations." on its own line. The first lesson's body says what helped (the design partner program and the wider network) instead of restating its own heading.
 - Selected work trim (Aatif, 2026-12-15, after a line-by-line review by three readers): 5.4 desktop screens to 4.3, 7.5 phone screens to 5.6, and each case from up to ten heading lines to four or five. The default view holds 433 words (was 422) and now includes what he did. Site CSS is `v=127`.
   - What he did shows without a click: one sentence under each title, with the employer named (the default view never said the $2.6M was at POLITICO). The fold moves below the result, is renamed How I did it, and holds the context and decisions. The first case no longer starts open on phones.
   - Template headings are gone: the topic label above each title, Outcome, Evidence and limitations, and My responsibility. Each limit is one small line under its result. The activation case states where the 24% was measured once, not twice.

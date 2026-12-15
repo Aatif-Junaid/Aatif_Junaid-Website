@@ -181,4 +181,5 @@ Phones are not a scaled-down desktop. Below 768px:
 - The Aiseberg section leads with its result. The page ends on the invitation, with one line on why the work matters above the buttons.
 - A case on Selected work reads in this order (Aatif, 2026-12-15): the title, one sentence of what he did with the employer named, the result, its limit in one small line, then a closed fold, How I did it, holding the context and the decisions. No topic label sits above the title and no Outcome or Evidence heading sits above the result or its limit. Every fold starts closed at every width.
 - The first case shows one quote, the one that corroborates the deal. Its screenshot and second quote sit inside the fold.
+- On the event page each fact has one home (Aatif, 2026-12-15): his role sits once, in the hero; the date and the event name once, in the hero line; the photo caption is a few words. The panel opens with where the panelists came from. A lesson states what the event taught, not his role again.
 

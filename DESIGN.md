@@ -46,11 +46,11 @@ The type scale, on every page:
 - Section titles are 32 at weight 500. Item titles (play titles, card titles, h3) are 24 at weight 600. Page titles are weight 500 everywhere.
 - Body text never runs past about 70 characters: `max-width: 56ch` in Inter, whose `ch` is wide.
 - One header on every page: the flat 68px bar, with the same wordmark everywhere, the AM mark as an image plus the serif blue name (the mark alone on phones, drawn once; never also as a background). Page chips, Home included, share one light-blue treatment. The last chip on every page is LinkedIn (Aatif, 2026-12-15), so the profile is one click away from anywhere: the mark plus the word above 1100px, the mark alone on a 44px chip from 1100px down so the header stays one row, and hidden below 350px where three chips cannot share the row. On phones it keeps only the page links, 14px on 44px targets; the in-page anchors are one scroll away, and there is no hamburger menu. One hero: left-aligned, kicker over title over lede over actions. The homepage geometry is the site's one signature.
-- One footer on every page (Aatif, 2026-11-27): the serif name and tagline, then LinkedIn, GitHub, and Résumé (PDF) as text-only outline chips; the page links Home, Selected work, GTM workflows, and Field program, with the current page marked; the footer line; the policy links; and the copyright last. The homepage adds only the Google preferred-source button and the comet control. Event and policy footers sit in the 1040px frame.
+- One footer on every page (Aatif, 2026-11-27): the serif name and tagline, then LinkedIn, GitHub, and Résumé (PDF) as text-only outline chips; the page links Home, Selected work, GTM workflows, and Field program, with the current page marked in plain ink (two rows of two on phones); the footer line; the policy links; and the copyright last. The homepage adds only the Google preferred-source button and the comet control. Event and policy footers sit in the 1040px frame.
 - Experience logos sit centred in one 112px chip, 50px tall (44px on phones), so every card header shares a left edge.
 - Two radii: 16px for cards, 8px for controls. Circles only for real markers and the headshot.
 - One shadow, `--tile-shadow`, on cards only. Icons, buttons, chips, and node circles carry none. Metric tiles carry no icons.
-- Two buttons: filled and outline, both 48px tall, 14px at weight 500. Outline text is the deep blue on every page. Every closing call to action has one filled primary, Email me; the Selected work and GTM workflows heroes stay outline only. Carousel arrows and the comet toggle are quiet text controls.
+- Two buttons: filled and outline, both 48px tall, 14px at weight 500. Outline text is the deep blue on every page, and every outline button fills with the primary blue on hover. Every closing call to action has one filled primary, Email me; the Selected work and GTM workflows heroes stay outline only. Carousel arrows and the comet toggle are quiet text controls.
 - Motion budget: the comet is the one continuous movement on the site. Reveal-on-scroll runs once; buttons and chips lift by a pixel or two on hover, but cards never move: they brighten on hover, and the Experience card the comet passes glows in place, so nothing hops while the page scrolls. The one exception is the hero name's glint: a narrow, half-strength light band crosses the name once, 0.9s after it appears, in 0.8s, then never again; reduced motion turns it off. No looping or repeated sweeping gradients, travelling dots, spinning rings, or icon entrances.
 - Experience cards are two columns on desktop: description and bullets on the left at about 75 characters, number tiles two-across on the right. A card without tiles runs its text the full card width, so the tile column does not read as an empty gap. Phones stack.
 
@@ -156,6 +156,18 @@ Phones are not a scaled-down desktop. Below 768px:
 - Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play and both GTM tracks start open on phones (`data-phone-open`).
 - The playbook index is five single-line rows. Below 600px, where topic and result no longer fit one line, each row shows only its result; the topic stays in the link name. The toolkit keeps its four logo groups, two across. The contact action fills the width. Note labels read inline with their sentence.
 - Metric labels are two or three words.
+- A fold inside a card, and a card inside a fold, carry no frame of their own on phones.
 - The header Home chip is the word Home at every width, never an icon. The LinkedIn chip is the one exception: its mark is recognised on its own.
 - The four approach cards fold on phones only. On desktop they are two lines each, so they stay open with no Hide control.
+
+## Refinement rules (2026-12-15)
+
+- An evidence image carries one frame, on the image. Its figure has none. Quotes sit on a hairline in equal columns, with no tint, stripe, or decorative glyph.
+- A card's last line of content carries no bottom margin, so the space under the content equals the space above it.
+- In Experience, the section title and the MBA row sit on the cards' left edges.
+- A hairline spans the content column it belongs to, never the gutters beside it. The header line is the one full-width line.
+- A focused card keeps its 16px corners; the 8px focus radius is for links and controls.
+- Header links share the chips' baseline; their hover underline sits under the word.
+- Cards in one row keep their controls on one line, and labels under a row of diagram nodes share a baseline.
+- Nothing staggers: elements that reveal together fade together.
 

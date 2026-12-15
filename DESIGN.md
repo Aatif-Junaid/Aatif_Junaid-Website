@@ -179,4 +179,6 @@ Phones are not a scaled-down desktop. Below 768px:
 - GTM workflows tells the workflow once, in the diagram (Aatif, 2026-12-15). The build and the Toolkit start closed at every width (`data-closed`) and read as rows: title, one line of what is inside, and the control. A fold that starts closed opens in full, with no second Show more inside it. A link to something inside a closed fold opens it on arrival.
 - Each honesty statement has one clear home. The workflow intro says it is a demonstration, not a production system. The two known limits are bullets at body size, never a grey footnote.
 - The Aiseberg section leads with its result. The page ends on the invitation, with one line on why the work matters above the buttons.
+- A case on Selected work reads in this order (Aatif, 2026-12-15): the title, one sentence of what he did with the employer named, the result, its limit in one small line, then a closed fold, How I did it, holding the context and the decisions. No topic label sits above the title and no Outcome or Evidence heading sits above the result or its limit. Every fold starts closed at every width.
+- The first case shows one quote, the one that corroborates the deal. Its screenshot and second quote sit inside the fold.
 

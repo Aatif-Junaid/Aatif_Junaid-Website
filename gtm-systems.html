@@ -33,7 +33,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
   <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/playfair.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/css/site.css?v=125" />
+  <link rel="stylesheet" href="assets/css/site.css?v=126" />
 
   <!-- Structured data: a public article authored by the same Person entity -->
   <script type="application/ld+json">
@@ -129,7 +129,7 @@
       <div class="case-section__head">
         <h2 class="section-title" id="portfolio-demo">The workflow</h2>
       </div>
-      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. The demo emails only my own inbox. The LinkedIn and HubSpot nodes are in the workflow but disconnected.</p></div>
+      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. It is a demonstration, not a production system: inactive between demos, and every run is one I start on purpose. It emails only my own inbox, and the LinkedIn and HubSpot nodes are in the export but disconnected.</p></div>
 
       <figure class="systems-clip">
         <div class="systems-clip__frame">
@@ -140,7 +140,7 @@
             <source src="assets/media/gtm-lifecycle-engine.mp4?v=1" type="video/mp4" />
           </video>
         </div>
-        <figcaption class="systems-clip__caption">The n8n canvas shows intake and drafting on the top track, and review, email, and logging on the bottom.</figcaption>
+        <figcaption class="systems-clip__caption">The n8n canvas: Track 1 on top, Track 2 below.</figcaption>
       </figure>
 
       <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with disconnected LinkedIn and HubSpot integrations.">
@@ -149,11 +149,11 @@
           <div class="eng-nodes" style="--n: 5">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. 3 items a run.</small><em class="eng-node__tag">Reads</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-filter"/></svg></span><strong>Source gate</strong><small>Named source, or logged as rejected.</small><em class="eng-node__tag">Checks</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Evidence saved</strong><small><code>source_signals</code>, before any draft.</small><em class="eng-node__tag">Writes</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/anthropic.svg" alt="" width="22" height="22" /></span><strong>Cited draft</strong><small>Claude Opus 5. 16-field schema.</small><em class="eng-node__tag">Drafts</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Approval queue</strong><small>Row lands as <code>Pending</code>.</small><em class="eng-node__tag">Queues</em></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. 3 items a run.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-filter"/></svg></span><strong>Source gate</strong><small>Named source, or logged as rejected.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Evidence saved</strong><small><code>source_signals</code>, before any draft.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/anthropic.svg" alt="" width="22" height="22" /></span><strong>Cited draft</strong><small>Claude Opus 5. 16-field schema.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Approval queue</strong><small>Row lands as <code>Pending</code>.</small></li>
             </ol>
           </div>
         </div>
@@ -170,34 +170,35 @@
           <div class="eng-nodes" style="--n: 7">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path d="M12 12V6.5"/></svg></span><strong>Schedule check</strong><small>Reads the queue every 5 minutes.</small><em class="eng-node__tag">Reads</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processing status.</small><em class="eng-node__tag">Checks</em></li>
-              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom Wait</strong><small>A hold I set before anything goes out.</small><em class="eng-node__tag">Holds</em></li>
-              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/gmail.svg" alt="" width="22" height="22" /></span><strong>Email</strong><small>Sends to my own inbox.</small><em class="eng-node__tag">Sends</em></li>
+              <li class="eng-node"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path d="M12 12V6.5"/></svg></span><strong>Schedule check</strong><small>Reads the queue every 5 minutes.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processing status.</small></li>
+              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom Wait</strong><small>A hold I set before anything goes out.</small></li>
+              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/gmail.svg" alt="" width="22" height="22" /></span><strong>Email</strong><small>Test send only.</small></li>
               <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/linkedin.svg" alt="" width="22" height="22" /></span><strong>LinkedIn</strong><small>Draft posting node.</small><em class="eng-node__tag">Disconnected</em></li>
               <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/hubspot.svg" alt="" width="22" height="22" /></span><strong>HubSpot CRM</strong><small>Engagement node.</small><em class="eng-node__tag">Disconnected</em></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Lifecycle log</strong><small>Records outcomes in Google Sheets.</small><em class="eng-node__tag">Records</em></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Lifecycle log</strong><small>Records outcomes in Google Sheets.</small></li>
             </ol>
           </div>
         </div>
       </div>
 
-      <p class="case-note">The <a class="tl-link" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine#differences-from-the-running-instance" target="_blank" rel="noopener">public export and its documentation</a> record two limits. The running copy used an OR condition, which could let a pending row through; the export requires an approved row with a blank processed status. Nothing writes back after a send, so an approved row can be picked up again until its status is set manually.</p>
+      <h3 class="systems-subhead">Two known limits</h3>
+      <ul class="eng-points">
+        <li><strong>Approval condition.</strong> The copy I ran used an OR condition, so a pending row could get through. The export requires an approved row with a blank processed status.</li>
+        <li><strong>No writeback.</strong> Nothing writes back after a send, so an approved row can be picked up again until its status is set by hand.</li>
+      </ul>
+      <p class="case-note">Both are recorded in the <a class="tl-link" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine#differences-from-the-running-instance" target="_blank" rel="noopener">public export and its documentation</a>.</p>
     </section>
 
     <section class="case-section" id="build">
       <div class="case-section__head">
         <h2 class="section-title">The build</h2>
       </div>
-      <ul class="eng-points">
-        <li><strong>One workflow, two schedule triggers.</strong> Both fire every 5 minutes.</li>
-        <li><strong>Inactive between demos.</strong> Every run is one I start on purpose.</li>
-        <li><strong>The walkthrough follows the public export.</strong> Disconnected integrations included.</li>
-      </ul>
+      <p class="systems-lead">The node-by-node detail, for anyone who wants to check the export.</p>
 
       <div class="eng-build">
         <div>
-          <details class="fold" open data-phone-open>
+          <details class="fold" data-closed>
             <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 1: intake to approval queue</span><span class="fold__sub">10 nodes, from the schedule trigger to the approval queue</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
           <ol class="eng-steps" aria-label="Intake track nodes, in order">
             <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Run GTM Engine Demo</strong><p>Fires while the workflow is active.</p></li>
@@ -214,7 +215,7 @@
           </details>
         </div>
         <div>
-          <details class="fold" open data-phone-open>
+          <details class="fold" data-closed>
             <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 2: approval check, test email, and log</span><span class="fold__sub">The approval check, email, and integration points</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
           <ol class="eng-steps" aria-label="Review and test output track nodes">
             <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Scheduled Approval Check</strong><p>The only other entry point in the workflow.</p></li>
@@ -229,8 +230,8 @@
         </div>
       </div>
 
-      <details class="fold" open>
-        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" />Three live Google Sheets tabs</span><span class="fold__sub">Source evidence, draft review, and outcomes</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+      <details class="fold" data-closed>
+        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" />Three Google Sheets tabs</span><span class="fold__sub">Source evidence, draft review, and outcomes</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <ol class="systems-stack" aria-label="The three Google Sheets tabs">
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" />
@@ -253,7 +254,7 @@
       </ol>
       </details>
 
-      <details class="fold" open>
+      <details class="fold" data-closed>
         <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">How it authenticates</span><span class="fold__sub">Five credentials, split by vendor</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <p class="systems-lead">Stored once in n8n, on a self-hosted instance.</p>
       <ul class="stack__list stack__list--auth" aria-label="Credentials by vendor">
@@ -271,8 +272,8 @@
         <h2 class="section-title">Lifecycle work at Aiseberg</h2>
       </div>
       <ul class="eng-points">
+        <li><strong>24% less early abandonment</strong> after onboarding changes guided by my funnel analysis.</li>
         <li><strong>My responsibility.</strong> I specified event tracking and owned funnel analysis. Engineers implemented the instrumentation.</li>
-        <li><strong>How I used the data.</strong> I analyzed funnel drop-off and used the findings to guide onboarding changes.</li>
       </ul>
 
       <div class="eng" role="group" aria-label="The Aiseberg lifecycle loop: acquisition automated across n8n, HubSpot, and Calendly; activation instrumented as an eight-stage funnel with 11 events; engagement diagnosed through 12 abandonment stages mapped to recovery actions; retention measured with 22 lifecycle KPIs; recovery actions feed the next cycle.">
@@ -281,7 +282,7 @@
           <div class="eng-nodes" style="--n: 4">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>9 lifecycle emails on two tracks across n8n, HubSpot, and Calendly.</small></li>
+              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>9 lifecycle emails across n8n, HubSpot, and Calendly.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/mixpanel.svg" alt="" width="22" height="22" /></span><strong>Activation</strong><small>8-stage funnel, 11 events in Mixpanel and PostHog.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/posthog.svg" alt="" width="22" height="22" /></span><strong>Engagement</strong><small>12 abandonment stages mapped to cause and recovery action.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-chart"/></svg></span><strong>Retention</strong><small>22 lifecycle KPIs, each with a warning threshold.</small></li>
@@ -290,13 +291,12 @@
         </div>
       </div>
 
-      <p class="case-note">Early abandonment fell 24% after the Aiseberg onboarding changes. Read the <a class="tl-link" href="/playbook.html#marketing-ops">activation and lifecycle case study</a> for the decisions and attribution.</p>
+      <p class="case-note">The <a class="tl-link" href="/playbook.html#marketing-ops">activation and lifecycle case study</a> has the decisions and attribution.</p>
     </section>
 
     <section class="case-section" id="toolkit" aria-labelledby="toolkit-title">
-      <div class="case-section__head">
-        <h2 class="section-title" id="toolkit-title">Toolkit</h2>
-      </div>
+      <details class="fold fold--section" data-closed>
+        <summary><span class="fold__head"><h2 class="section-title" id="toolkit-title">Toolkit</h2><span class="fold__sub">Automation and AI, CRM and outbound, analytics and data, design and content</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <div class="toolkit__groups">
         <div class="toolkit__group">
           <h3>Automation and AI</h3>
@@ -348,19 +348,12 @@
           </ul>
         </div>
       </div>
-    </section>
-
-    <section class="case-section">
-      <div class="case-section__head">
-        <h2 class="section-title">Why it matters</h2>
-      </div>
-      <div class="systems-copy">
-        <p>I use workflows to bring research and follow-up into one place. That gives me more time to understand customers, handle objections, and decide which opportunities to pursue.</p>
-      </div>
+      </details>
     </section>
 
     <section class="case-section case-cta">
       <h2 class="section-title">Ask me how I would build this for your team.</h2>
+      <p class="case-cta__lead">I use workflows so I have more time to understand customers, handle objections, and decide which opportunities to pursue.</p>
       <div class="case-hero__actions">
         <!--email_off--><a class="btn btn--primary" href="mailto:aatif.recruitment@gmail.com">Email me</a><!--/email_off-->
         <a class="btn" href="https://www.linkedin.com/in/aatif-junaid" target="_blank" rel="noopener">LinkedIn</a>
@@ -397,6 +390,6 @@
     <p class="site-footer__copy">&copy; <span id="year">2026</span> Aatif Junaid Mulla</p>
   </footer>
 
-  <script defer src="assets/js/site.js?v=15"></script>
+  <script defer src="assets/js/site.js?v=16"></script>
 </body>
 </html>

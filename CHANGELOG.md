@@ -17,6 +17,10 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- GTM workflows trim (Aatif, 2026-12-15, after a line-by-line review by three readers): 801 words in the default view to 536, 6.7 desktop screens to 5.3, 8.7 phone screens to 6.7. Site CSS is `v=126`, site JavaScript `v=16`.
+  - The build starts closed at every width, as four rows (two tracks, the Sheets tabs, credentials), each one click from its full detail. Its three bullets are gone: two repeated the workflow intro, and "every run is one I start on purpose" moved into it. A track opens to all of its steps, so the inner Show 8 more and Show 5 more are gone.
+  - The limits note is two bullets at body size under "Two known limits", with "the copy I ran" in place of the undefined "running copy". The workflow intro now says "a demonstration, not a production system". The ten one-word verb tags under the diagram nodes are gone; the two Disconnected tags stay. The video caption is one short line.
+  - The Aiseberg section leads with 24% less early abandonment instead of leaving it in a footnote. The Toolkit starts closed, and the homepage's Full toolkit link opens it on arrival. Why it matters is no longer a section: one line of it leads into the invitation.
 - Homepage trim (Aatif, 2026-12-15, after a line-by-line review by three readers): 1,005 words to 759, 7.2 desktop screens to 6.4, 10.8 phone screens to 9.3. Site CSS is `v=125`, site JavaScript `v=15`.
   - Each number is said once per Experience card: the tiles keep the figures and the bullets keep only what the tiles do not say. Aiseberg loses its Splunk tile and keeps the sentence, so the founder and Cisco framing stay; its bullets drop from four to two. POLITICO and Quantum drop the bullets that restated their tiles. Two minor figures leave the page: 134 accounts tracked and 2 interns led.
   - The two oldest roles shrink: EnCloudEn becomes a one-line row like the MBA row, and Peepal states its promotion in one sentence instead of a ladder, with one bullet. Peepal was the tallest card on the page (551px) and is now 328px.

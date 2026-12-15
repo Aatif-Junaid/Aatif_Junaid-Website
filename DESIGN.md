@@ -153,7 +153,7 @@ Phones are not a scaled-down desktop. Below 768px:
 - Body text is 16px with a 1.55 line-height, never 14px. Captions, footnotes, descriptions, and labels may be 14px. Section titles are 24px, role titles 18px, metric numbers 24px, the tagline 18px.
 - Cards keep their frames and glass on phones, the same tiles as on desktop. A frameless version was tried on 2026-09-16 and withdrawn the same day: it read as plain. Only the backdrop blur is off below 768px, where the flat background gives it nothing to blur; the sticky header keeps its blur.
 - Neighbouring targets sit at least 12px apart; every target is 44px, the header mark included.
-- Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play and both GTM tracks start open on phones (`data-phone-open`).
+- Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play starts open on phones (`data-phone-open`).
 - The playbook index is five single-line rows. Below 600px, where topic and result no longer fit one line, each row shows only its result; the topic stays in the link name. The toolkit keeps its four logo groups, two across. The contact action fills the width. Note labels read inline with their sentence.
 - Metric labels are two or three words.
 - A fold inside a card, and a card inside a fold, carry no frame of their own on phones.
@@ -170,10 +170,13 @@ Phones are not a scaled-down desktop. Below 768px:
 - Header links share the chips' baseline; their hover underline sits under the word.
 - Cards in one row keep their controls on one line, and labels under a row of diagram nodes share a baseline.
 - Nothing staggers: elements that reveal together fade together.
-- GTM workflows opens on the idea, not the tools: hero, The pattern, The workflow, The build, Lifecycle work, then the Toolkit, Why it matters, and the invitation. A node that is in the export but not connected is drawn hollow and dashed. Credentials read as rows, like the Core stack.
+- GTM workflows opens on the idea, not the tools: hero, The pattern, The workflow, The build, Lifecycle work, the Toolkit, and the invitation. A node that is in the export but not connected is drawn hollow and dashed. Credentials read as rows, like the Core stack.
 - On Selected work, a case's limits note and the page it cites share one row above 900px: the note on the left, the evidence image on the right with its caption underneath, on the same two columns as the quotes. Below that they stack. The index starts on the hero's left edge.
 - The event page is an article: each heading sits 24px above its text (the wide pages keep 48px above cards). Its hero carries no button, because the header chip already links to Selected work; the photo follows the hero directly. The result opens with the number (36), not a spelled-out sentence.
 - On the homepage each figure has one home per Experience card (Aatif, 2026-12-15): the tiles carry the numbers, and the bullets say only what the tiles do not. The Splunk deal is the exception: it stays a sentence, because it must carry "helped land alongside the founder" and "a Cisco company", so it has no tile.
 - Card height follows recency. The two oldest roles are compact: EnCloudEn is a one-line row like the MBA row, and Peepal states its promotion in one sentence.
 - Core stack on the homepage is one row of eight names. What each tool does lives on GTM workflows.
+- GTM workflows tells the workflow once, in the diagram (Aatif, 2026-12-15). The build and the Toolkit start closed at every width (`data-closed`) and read as rows: title, one line of what is inside, and the control. A fold that starts closed opens in full, with no second Show more inside it. A link to something inside a closed fold opens it on arrival.
+- Each honesty statement has one clear home. The workflow intro says it is a demonstration, not a production system. The two known limits are bullets at body size, never a grey footnote.
+- The Aiseberg section leads with its result. The page ends on the invitation, with one line on why the work matters above the buttons.
 

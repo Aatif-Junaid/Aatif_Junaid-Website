@@ -10,7 +10,7 @@
     var compactStates = new WeakMap();
     var desktopStates = new WeakMap();
     folds.forEach(function (fold) {
-      fold.open = compact ? fold.hasAttribute('data-phone-open') : !fold.classList.contains('fold--always');
+      fold.open = compact ? fold.hasAttribute('data-phone-open') : !fold.classList.contains('fold--always') && !fold.hasAttribute('data-closed');
     });
     function applyFolds() {
       var nextCompact = phone.matches;
@@ -20,11 +20,23 @@
       folds.forEach(function (fold) {
         if (fold.classList.contains('fold--always')) return;
         previousStates.set(fold, fold.open);
-        fold.open = nextStates.has(fold) ? nextStates.get(fold) : !nextCompact || fold.hasAttribute('data-phone-open');
+        fold.open = nextStates.has(fold) ? nextStates.get(fold) : (nextCompact ? fold.hasAttribute('data-phone-open') : !fold.hasAttribute('data-closed'));
       });
       compact = nextCompact;
     }
     if (phone.addEventListener) phone.addEventListener('change', applyFolds); else phone.addListener(applyFolds);
+
+    // A link to something inside a closed fold opens that fold on arrival.
+    function openForHash() {
+      var id = decodeURIComponent(window.location.hash.slice(1));
+      var target = id ? document.getElementById(id) : null;
+      var fold = target ? target.closest('details') : null;
+      if (!fold) return;
+      while (fold) { fold.open = true; fold = fold.parentElement ? fold.parentElement.closest('details') : null; }
+      target.scrollIntoView();
+    }
+    openForHash();
+    window.addEventListener('hashchange', openForHash);
 
   }
 
@@ -32,7 +44,8 @@
   // Without this script every node renders, so nothing depends on it.
   document.querySelectorAll('ol.eng-steps').forEach(function (list, index) {
     var total = list.querySelectorAll('li').length;
-    if (total <= 2) return;
+    // A list inside a fold that starts closed is already one click away, so it opens in full.
+    if (total <= 2 || list.closest('details[data-closed]')) return;
     if (!list.id) list.id = 'eng-steps-' + (index + 1);
     var button = document.createElement('button');
     button.type = 'button';

@@ -171,4 +171,5 @@ Phones are not a scaled-down desktop. Below 768px:
 - Cards in one row keep their controls on one line, and labels under a row of diagram nodes share a baseline.
 - Nothing staggers: elements that reveal together fade together.
 - GTM workflows opens on the idea, not the tools: hero, The pattern, The workflow, The build, Lifecycle work, then the Toolkit, Why it matters, and the invitation. A node that is in the export but not connected is drawn hollow and dashed. Credentials read as rows, like the Core stack.
+- On Selected work, a case's limits note and the page it cites share one row above 900px: the note on the left, the evidence image on the right with its caption underneath, on the same two columns as the quotes. Below that they stack. The index starts on the hero's left edge.
 

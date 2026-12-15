@@ -1713,3 +1713,15 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   #build .fold > summary { align-items: baseline; }
 }
 
+/* ---------- Selected work refinement, 2026-12-15 ---------- */
+@media (min-width: 901px) {
+  /* the limits note and the page it cites share a row: text left, evidence right, caption under the image */
+  .case-evidence { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(1.5rem, 4vw, 3rem); }
+  .case-evidence > * { grid-column: 1 / -1; }
+  .case-evidence > .systems-subhead:first-child, .case-evidence > .case-note, .case-evidence > .case-readmore { grid-column: 1; }
+  .case-evidence > .artifact-proof { grid-column: 2; grid-row: 1 / span 3; display: block; align-self: start; margin-top: 2.6rem; }
+  .case-evidence > .artifact-proof figcaption { margin-top: 0.6rem; }
+  /* the index starts on the hero's left edge */
+  .case-index a:first-child { padding-left: 0; }
+}
+

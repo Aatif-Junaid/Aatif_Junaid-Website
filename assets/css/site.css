@@ -748,6 +748,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 /* display on .tl-more overrides the browser's [hidden] rule, so restate it */
 .tl-more[hidden] { display: none; }
 @media (min-width: 769px) { .tl-points.is-collapsed li:nth-child(n+4) { display: none; } }
+/* a role description beside number tiles keeps the body measure, like its bullets */
+@media (min-width: 769px) { .tl-columns:not(.tl-columns--single) .tl-body .tl-desc { max-width: 56ch; } }
 /* Disclosures stay operable in both layouts. */
 .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }

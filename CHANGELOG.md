@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- X-03: Safari before version 16 does not know `overflow-x: clip`, so the homepage could scroll sideways by 161 to 462px on desktop, where the hero drawing runs past the right edge. `overflow-x: hidden` now sits in front of it as the fallback; current browsers still use `clip`.
 - X-01: in Firefox and desktop Safari, between 769 and 1100px wide, the LinkedIn chip dropped to a second row, so the header was 109px tall instead of 68px on every page. The chip now has an explicit 44px width and the header is one row in all three engines.
 - V-15: between 769 and 999px wide the role titles on the Experience cards were sized fluidly, 18.5 to 23px, off the type scale. They are 24px there, as on wider screens. Phones keep 18px.
 - F-08: the phone header measured 57px, one more than the 56px in the design guide, because the hairline was added on top. It is 56px including the hairline.

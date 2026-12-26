@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- S-06: the repository's internal documents and scripts (`AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `DESIGN.md`, `README.md`, `SECURITY.md`, `docs/`, `scripts/`) are no longer published on aatifmulla.me. They were being served both as files and as rendered pages. They remain public in the repository. `LICENSE`, `security.txt`, and the font and logo credit files are still published.
 - V-01 and V-13, follow-up: the two exclusions added to the reduced-transparency rule made it more specific, so with that setting on, cards stopped brightening on hover and the focused case on Selected work lost its lighter background. `:where()` keeps the exclusions at the old weight, so both behave as before, while the filled button and the Education rows stay fixed. `site.css?v=133`.
 - A-05: on Selected work one caption heading was a level 4 directly under a level 2. It now reports as level 3 to screen readers (`aria-level="3"`); it looks the same.
 - E-04: the error page carries `noindex, follow` again and no longer names itself as canonical. The tag was lost in a CSS cleanup on 2026-08-31, which left `/404.html` indexable under the title "Page Not Found".
@@ -154,6 +155,10 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-07: on Field program and GTM workflows the publisher was described as a separate person with no identifier. It now carries the same `@id` as the author and the homepage profile, so search engines read one person, not two.
+- E-06: the structured data gave the site address as `https://aatifmulla.me` in seven places, while the canonical address and the sitemap use `https://aatifmulla.me/`. All seven now end with the slash.
+- E-05: on Field program and GTM workflows the breadcrumb sat on the article itself, where search engines do not read it. It now sits on the page node (`mainEntityOfPage`), unchanged.
+- E-02: the structured data on Field program and GTM workflows said each page was last modified on 2026-11-27. Both were last edited on 2026-12-15, so `dateModified` now gives that edit time, in step with the sitemap.
 - X-07: the `case-studies.html` redirect stub has a viewport tag, so a phone that shows it for a moment before the redirect lays it out at the phone width, not 980px.
 - E-01: `sitemap.xml` gave 2026-11-21 as the last change for Selected work, Field program, and GTM workflows. Each was last edited on 2026-12-15, so the three `lastmod` values now say so.
 - The GTM systems page no longer names the self-hosted n8n host. Play 01 and the event page now say one panelist was a design partner and three were industry leaders from outside the program, matching play 03 and the record.

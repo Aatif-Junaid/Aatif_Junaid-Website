@@ -43,6 +43,7 @@ Cloudflare and aatifmulla.me
 - Static query-string versions provide deterministic cache invalidation without a build system.
 - No `.env.example` exists because the website consumes no environment variables or secrets.
 - Response headers are controlled by Cloudflare, not by GitHub Pages source files.
+- `_config.yml` keeps repository-internal documents and scripts (`AGENTS.md`, `DESIGN.md`, `CHANGELOG.md`, `docs/`, `scripts/` and the like) out of the published site. They are public in the repository, not on the domain.
 - The Claude session hook runs only in ephemeral remote sessions, verifies the pinned PowerShell package checksum, and does not install third-party plugins.
 
 ## Data and publishing flow

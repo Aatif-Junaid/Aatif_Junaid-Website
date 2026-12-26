@@ -41,7 +41,7 @@
   --paper: #EEEDE8;
   --paper-2: #E7E3DA;
   --ink: #26241f;
-  --ink-soft: #6b655b;
+  --ink-soft: #534e46;       /* muted text: 7.04:1 on paper (was #6b655b, 4.92:1, until 2026-12-26) */
 
   --blue: #2f7fb3;           /* brand accent: buttons, dots, icons, hero gradient */
   --blue-deep: #1f5575;

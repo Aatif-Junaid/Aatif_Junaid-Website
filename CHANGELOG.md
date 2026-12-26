@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- F-02: a link whose hash has broken percent-encoding (for example `#%E0%A4%A`) no longer stops `site.js` on Selected work and GTM workflows. It used to throw, which left the workflow video paused and the header offset unset. `site.js?v=18`.
 - Shorter homepage on phones (Aatif, 2026-12-26, "Shorten it"). At 360 wide the page goes from 9.5 screens to 8.4 (7,636px to 6,738px) and Experience starts 0.5 screens sooner. Desktop is unchanged. `homepage.js?v=35`.
   - Selected work: three title rows, no description. Each case page carries the detail.
   - Quantum and Peepal: the card opens as its header and first row of numbers; the description, bullets, and third number sit behind Show more. Lab0, Aiseberg, and POLITICO stay open, and EnCloudEn was already one row.

@@ -48,7 +48,9 @@
 
     // A link to something inside a closed fold opens that fold on arrival.
     function openForHash() {
-      var id = decodeURIComponent(window.location.hash.slice(1));
+      var id = '';
+      // A hash with broken percent-encoding is not a target; it must not stop the rest of this file.
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (error) { return; }
       var target = id ? document.getElementById(id) : null;
       var fold = target ? target.closest('details') : null;
       if (!fold) return;

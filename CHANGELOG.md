@@ -154,6 +154,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-07: on Field program and GTM workflows the publisher was described as a separate person with no identifier. It now carries the same `@id` as the author and the homepage profile, so search engines read one person, not two.
 - E-06: the structured data gave the site address as `https://aatifmulla.me` in seven places, while the canonical address and the sitemap use `https://aatifmulla.me/`. All seven now end with the slash.
 - E-05: on Field program and GTM workflows the breadcrumb sat on the article itself, where search engines do not read it. It now sits on the page node (`mainEntityOfPage`), unchanged.
 - E-02: the structured data on Field program and GTM workflows said each page was last modified on 2026-11-27. Both were last edited on 2026-12-15, so `dateModified` now gives that edit time, in step with the sitemap.

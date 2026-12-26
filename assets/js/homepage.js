@@ -26,6 +26,8 @@
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mobileQuery = window.matchMedia('(max-width: 768px)');
   var reducedObserver = null;
+  // No comet on phones: in the narrow gutter it read as a stray blur, not a path.
+  function cometOff() { return motionQuery.matches || mobileQuery.matches; }
 
   var dpr = 1, cssW = 0, cssH = 0;
   var head = { x: 0, y: 0 }, targetY = 0;
@@ -42,7 +44,7 @@
     resizeQueued = false;
     var vw = document.documentElement.clientWidth;
     if (!vw) return;
-    if (motionQuery.matches) {
+    if (cometOff()) {
       cssW = vw;
       cssH = 0;
       itemPositions = [];
@@ -505,7 +507,7 @@
   }
 
   function start() {
-    if (!running && !userPaused && !motionQuery.matches) {
+    if (!running && !userPaused && !cometOff()) {
       running = true;
       lastFrameTime = 0;
       frameRequest = requestAnimationFrame(frame);
@@ -532,11 +534,14 @@
     }
     clearTimelineLights();
     var reduced = motionQuery.matches;
-    canvas.style.display = reduced ? 'none' : '';
-    if (motionToggle) motionToggle.hidden = reduced;
+    var off = cometOff();
+    canvas.style.display = off ? 'none' : '';
+    if (motionToggle) motionToggle.hidden = off;
     resize();
-    if (!reduced) {
+    if (!off) {
       if (inView && !document.hidden) start();
+    } else if (!reduced) {
+      // Phone width: nothing to draw and no markers to light.
     } else if ('IntersectionObserver' in window) {
       reducedObserver = new IntersectionObserver(function (entries, observer) {
         if (observer !== reducedObserver) return;
@@ -580,41 +585,10 @@
   });
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', syncMotionPreference);
   else motionQuery.addListener(syncMotionPreference);
-  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', queueResize);
-  else mobileQuery.addListener(queueResize);
+  if (mobileQuery.addEventListener) mobileQuery.addEventListener('change', syncMotionPreference);
+  else mobileQuery.addListener(syncMotionPreference);
   syncMotionPreference();
 })();
-
-(function () {
-  var mediaQuery = window.matchMedia('(max-width: 768px)');
-  var items = document.querySelectorAll('.tl-item');
-  if (!items.length) return;
-  var observer = null;
-
-  function updateFocus(entries) {
-    entries.forEach(function (entry) {
-      entry.target.classList.toggle('is-focus', entry.isIntersecting);
-    });
-  }
-  function enable() {
-    if (observer) return;
-    observer = new IntersectionObserver(updateFocus, { rootMargin: '-50% 0px -50% 0px', threshold: 0 });
-    items.forEach(function (item) { observer.observe(item); });
-  }
-  function disable() {
-    if (observer) {
-      observer.disconnect();
-      observer = null;
-    }
-    items.forEach(function (item) { item.classList.remove('is-focus'); });
-  }
-  function sync() { mediaQuery.matches ? enable() : disable(); }
-
-  sync();
-  if (mediaQuery.addEventListener) mediaQuery.addEventListener('change', sync);
-  else mediaQuery.addListener(sync);
-})();
-
 
 (function () {
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

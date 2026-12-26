@@ -1031,14 +1031,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .dp-head { flex-wrap: wrap; }                      /* label wraps rather than squeezing the arrows */.contact-list li { grid-template-columns: 1fr; gap: 0.2rem; }
   .contact-intro { gap: 0.85rem; }
 
-  /* Mark the current card while the compact comet moves along the gutter. */
-  .tl-card { transition: box-shadow 0.2s ease, border-color 0.2s ease; }
-  .tl-item.is-focus .tl-card {
-    border-color: rgba(143, 205, 238, 0.9);
-    box-shadow: 0 0 0 1px rgba(120, 200, 255, 0.6),
-                0 0 18px 2px rgba(120, 200, 255, 0.45),
-                0 0 42px 10px rgba(143, 205, 238, 0.32);
-  }
+  /* No comet, card glow, or comet control on phones: the gutter is too narrow for the path to read. */
+  .tl-comet, .motion-toggle { display: none; }
 }
 /* ---------- small phones (<=480px): only what the compaction block below does not
    already set. Sizes, section padding, and the metric and play grids live there. ---------- */

@@ -161,7 +161,8 @@ body::before {
 .site-header {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; min-height: 68px; padding: 0 var(--gutter);
-  background: rgba(238, 237, 232, 0.7);
+  /* 0.86, not 0.7: over a dark screenshot the 14px links fell to 3.44:1; at 0.86 the lowest is 5.13:1 and the blur still shows */
+  background: rgba(238, 237, 232, 0.86);
   -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid var(--line);
 }

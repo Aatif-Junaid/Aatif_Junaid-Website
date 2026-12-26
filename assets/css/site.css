@@ -12,7 +12,7 @@
 .policy { padding-top: 0.5rem; }
 .policy h2 { margin: 1.8rem 0 0.6rem; font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; }
 .policy p + p { margin-top: 0.8rem; }
-.policy a, .contact-privacy a { color: var(--blue-text); text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; transition: color 0.2s ease; }
+.policy a, .contact-privacy a { color: var(--blue-text); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; transition: color 0.2s ease; }
 .policy a:hover, .contact-privacy a:hover { color: var(--ink); }
 .policy code { font: inherit; }
 .contact-privacy { margin: 24px 0 12px; color: var(--ink-soft); font-size: var(--text-small); }
@@ -430,7 +430,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
 /* text links carry a sky underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */
 .tl-link, a.dp-name, .case-readmore a, .contact-list a {
-  text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1.5px;
+  text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;
 }
 .tl-link:hover { color: var(--ink); }

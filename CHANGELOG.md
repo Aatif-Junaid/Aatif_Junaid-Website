@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-23, A-14: the underline under text links is the cue for readers who cannot rely on colour, and it was very faint (1.48:1 against the page). It now uses the accent blue, 3.7:1, on every text link.
 - X-05, A-04: in Windows High Contrast mode the list bullets vanished and the "Show more" controls looked like plain text. Bullets are now drawn in the system text colour and those controls are underlined in that mode. No change for anyone else.
 - X-09: between 769 and 806px wide the GTM workflows header wrapped to two rows. From 769 to 810px every page now shows the mark without the name, as the homepage does up to 980px, so the header stays one row.
 - V-22: two line spacings on phones sat outside the documented set. The Selected work row titles go from 1.25 to 1.15, the heading value, and tool names that wrap to two lines go from 1.15 to 1.4, the compact-label value.

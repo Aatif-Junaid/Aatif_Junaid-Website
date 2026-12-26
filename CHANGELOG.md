@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-19: on desktop the Selected work title on the homepage sat 24px above its cards, half the 48px every other section uses. It now sits 48px above them. Experience starts 24px lower as a result.
 - V-18: on phones, buttons were 44px tall on the homepage hero, Selected work, and GTM workflows, and 48px on the other pages. The design guide says 48px, and all are now 48px.
 - V-17: on desktop, buttons were the same height but had two different side paddings (16px on the homepage hero, Selected work, and GTM workflows; 22.4px on the homepage contact button, Field program, and the error page). All now use 8px by 16px, so those three are a little narrower.
 - V-23, A-14: the underline under text links is the cue for readers who cannot rely on colour, and it was very faint (1.48:1 against the page). It now uses the accent blue, 3.7:1, on every text link.

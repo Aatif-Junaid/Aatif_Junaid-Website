@@ -1650,7 +1650,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* reading text: role descriptions at body size, and body copy in the main ink.
      Labels, dates, and company lines stay 14px and soft. */
   .tl-desc { font-size: var(--text-16); color: var(--ink); }
-  .tl-points li, .edu-card__points li, .selected-work__card p, .framework p { color: var(--ink); }
+  .tl-points li, .edu-card__points li, .selected-work__card p, .framework p,
+  .eng-points li, .case-study__grid p, .case-actions li, .systems-step p, .eng-step p { color: var(--ink); }
 
   /* header: 56px, and on the homepage a Contact chip beside the page chips */
   .site-header { min-height: 56px; }

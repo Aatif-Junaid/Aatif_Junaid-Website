@@ -89,7 +89,7 @@ Use flat editorial bands, hairlines, and spacing before adding another tile. Rea
 - Photographs are rare and informational, never decorative: at most one per page, the full width of the content column, 16:9, with a one-line caption that names the date and the source. Keep the PMM 2.0 stage photo in the field program write-up.
 - Metrics use large Playfair numerals, concise Inter labels, and tabular figures when comparison alignment matters.
 - Navigation links use semantic anchors. The wordmark always returns to the homepage.
-- Focus states are visible, high contrast, and unobscured by the sticky header.
+- Focus states are visible, high contrast, and unobscured by the sticky header. A section or card that only receives focus because a link pointed to it (the skip link, an in-page link) shows no ring (Aatif, 2026-12-26): Safari drew that ring round the whole section after a mouse click. Links, buttons, and every other control keep their ring.
 
 ## Motion
 

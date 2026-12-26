@@ -470,7 +470,7 @@ a.dp-name:hover { color: var(--ink); }
 .case-index a:last-child { border-right: 0; }
 .case-index a:hover { background: rgba(255,255,255,0.45); }
 .case-index span { display: block; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
-.case-index strong { display: block; margin-top: 0.35rem; font-family: var(--serif); font-size: var(--text-16); line-height: 1.15; text-wrap: balance; }
+.case-index strong { display: block; margin-top: 0.35rem; font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; text-wrap: balance; }
 .case-index small { display: block; margin-top: 0.35rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
 .case-section { padding-top: var(--space-12); padding-bottom: var(--space-12); }
 .case-section__head { max-width: 52rem; margin-bottom: var(--space-12); }
@@ -535,8 +535,8 @@ a.dp-name:hover { color: var(--ink); }
    inherit the browser's 700 unless told otherwise, which renders a smeared,
    synthesized bold. Pin every serif heading to the loaded 600. */
 .dp-slide blockquote, .deeper__title { font-weight: 500; }
-.policy h2, .case-index strong, .case-study__header h2, .case-study__grid h3, .artifact-proof h3, .systems-subhead { font-weight: 500; }
-.activation-result > strong, .eng-node strong, .case-study strong { font-weight: 600; }
+.policy h2, .case-study__header h2, .case-study__grid h3, .artifact-proof h3, .systems-subhead { font-weight: 500; }
+.activation-result > strong, .eng-node strong, .case-study strong, .systems-step strong { font-weight: 600; }
 .systems-subhead { font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; margin: 2.2rem 0 0.9rem; }
 .systems-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .systems-step {

@@ -1730,7 +1730,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (prefers-reduced-transparency: reduce) {
   .eng-track, .toolkit__group, .tool-chip,
   .hero__actions .btn.btn--hero-profile:where(:not(.btn--primary)),
-  .case-page--wide .case-hero__actions .btn:where(:not(.btn--primary)) { background: #f7f5f0; }
+  .case-page--wide .case-hero__actions .btn:where(:not(.btn--primary), .case-hero .btn--primary) { background: #f7f5f0; }
 }
 @media (prefers-reduced-transparency: reduce) and (min-width: 769px) { .systems-step { background: #f7f5f0; } }
 @media (prefers-reduced-transparency: reduce) and (max-width: 768px) { .fold:where(:not(.fold--play)) { background: #f7f5f0; } }

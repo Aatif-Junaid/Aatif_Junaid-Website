@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-105: with Reduce transparency on, the "See the workflow" button at the top of GTM workflows stayed see-through while the button beside it turned solid. It is now solid too. Filled buttons keep their blue.
 - F-104: the phone header wrapped to two rows (108 to 112px tall) at a few uncommon widths: 361 to 372px on the policy and 404 pages, 361 to 367px on the homepage, and 350 to 358px on the policy pages. The tighter chip spacing now applies up to 372px, and the policy pages drop the LinkedIn chip from the header at 358px and under (it stays in the footer). The header is 56px at every width from 308px up on all eight pages.
 - F-103: on Selected work, between 601 and 768px wide (a tablet upright, a phone sideways), the two quotes still ran 80 to 95 characters a line. They now keep the same 32rem column as on desktop, at most 76 characters. Phones under 600px are unchanged. `site.css?v=136`.
 - F-102 (revert of P-03): the preload for the homepage hero drawing is removed. Safari's engine did not reuse it for the lazy image, so it fetched the drawing twice and logged a warning, and Firefox logged a warning on phones. The drawing loads as it did before the last pass.

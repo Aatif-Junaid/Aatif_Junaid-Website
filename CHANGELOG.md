@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-15: three links on the homepage were written without the leading slash every other internal link uses. They point to the same places as before.
 - E-12: three optional sharing tags are now on every page: `og:site_name` ("Aatif Junaid Mulla"), `og:locale` (`en_US`), and `twitter:image:alt`, which repeats the existing image description.
 - E-10: the description of the sharing image used a vertical bar on three pages and a comma on five. All eight use the comma form, "Aatif Junaid Mulla, GTM & Enterprise Growth".
 - E-13: Field program and GTM workflows are shared as articles but carried no article dates. Each now has `article:published_time` and `article:modified_time`, with the same values as its structured data.

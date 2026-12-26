@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- A-09: the comet control changed both its label and its pressed state, so a screen reader said "Play the comet, pressed". It now changes only its label, "Pause the comet" or "Play the comet". The comet itself is untouched. `site.js?v=19`, `homepage.js?v=36`.
 - A-13: the header menu label on six pages ended in "navigation", a word screen readers already announce, so it was heard twice. The labels are now "Selected work", "Article", and "Site".
 - A-12: two links on Selected work both read "Archived page (original site offline)" but go to different pages. Screen readers now hear which is which: "...: Aisepedia design partner page" and "...: PMM 2.0 event page". The visible words are unchanged.
 - E-15: three links on the homepage were written without the leading slash every other internal link uses. They point to the same places as before.

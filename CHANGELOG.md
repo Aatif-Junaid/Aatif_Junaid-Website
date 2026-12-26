@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-111: two header statements in DESIGN.md corrected after review: the header LinkedIn chip hides at 358px and under on the policy and 404 pages, and the one-row promise is stated for the default text size only (the row still wraps when the browser text size is raised).
 - F-110: DESIGN.md said the header shows the mark alone only on phones. It now records the two desktop ranges as well (homepage up to 1000px, other pages up to 820px).
 - F-109: two stylesheet comments still described the colours from before the contrast change (the button fill token and the link underline). Comments only.
 - F-108: where a browser shows a classic scrollbar (the default on Windows), the page is about 15px narrower than the width the stylesheet tests, so the homepage header still wrapped to two rows from 981 to 995px, and at 769 to 772px; GTM workflows wrapped at 811 to 812px. The homepage now shows the mark alone up to 1000px (was 980px), the other pages up to 820px (was 810px), and the homepage row is slightly tighter from 769 to 790px. One 68px row at every width from 769px up, with and without a scrollbar.

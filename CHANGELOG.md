@@ -129,6 +129,8 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- X-07: the `case-studies.html` redirect stub has a viewport tag, so a phone that shows it for a moment before the redirect lays it out at the phone width, not 980px.
+- E-01: `sitemap.xml` gave 2026-11-21 as the last change for Selected work, Field program, and GTM workflows. Each was last edited on 2026-12-15, so the three `lastmod` values now say so.
 - The GTM systems page no longer names the self-hosted n8n host. Play 01 and the event page now say one panelist was a design partner and three were industry leaders from outside the program, matching play 03 and the record.
 - The 404 page's header linked to a homepage anchor that does not exist ("Go-to-market"); it now carries the same three links as the other utility pages. Inline code on the GTM page rendered at 12.6px and the Decision systems caret at 20.8px; both now sit on the type scale.
 - Header links no longer touch on desktops between 900px and 1050px wide. The gap has a 0.6rem floor, and below 1024px the wordmark keeps only its mark.

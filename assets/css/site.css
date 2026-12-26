@@ -762,7 +762,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 .site-footer__pages a, .site-footer__identity a, .legal-links a { transition: color 0.2s ease; }
 .site-footer__pages a:hover { color: var(--ink); }
-.site-footer__identity a:hover { color: var(--blue-deep); }
+.site-footer__identity a:hover { color: var(--ink); }
 /* the page you are on: plain ink, not a link colour */
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }

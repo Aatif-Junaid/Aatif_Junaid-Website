@@ -1813,7 +1813,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 /* ---------- shorter homepage on phones, 2026-12-26 ---------- */
 @media (max-width: 768px) {
   /* Selected work: three title rows; each case page carries the detail */
-  .selected-work__grid { gap: 0.6rem; }
+  .selected-work__grid { gap: 0.75rem; }
   .selected-work__card { padding: 0.85rem 1rem; }
   .selected-work__card h3 { font-size: var(--text-18); line-height: 1.25; }
   .selected-work__card p { display: none; }

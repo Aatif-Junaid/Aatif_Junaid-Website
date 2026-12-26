@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-11: on phones the three Selected work rows on the homepage were 9.6px apart. Neighbouring targets should be 12px apart, so the gap is now 12px.
 - A-06: when the Tab key scrolled the page, a focused item could land flush with the bottom of the window and lose the bottom edge of its focus ring. The page now keeps 16px below it.
 - A-10: on phones the two "Show more" buttons on the Quantum and Peepal cards had the same name. Each is now described by its role title, so a screen reader can tell them apart. The visible words are unchanged.
 - A-09: the comet control changed both its label and its pressed state, so a screen reader said "Play the comet, pressed". It now changes only its label, "Pause the comet" or "Play the comet". The comet itself is untouched. `site.js?v=19`, `homepage.js?v=36`.

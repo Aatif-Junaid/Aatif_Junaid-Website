@@ -194,6 +194,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- P-01: the three Poppins font files and their licence notice. No stylesheet, page, or script has referenced them since the 2026-11-04 homepage design was replaced, so no visitor ever downloaded them; they were 24 KB of unused files on the public site.
 - `AI.md` and `docs/ai/`, whose content duplicated the README, `AGENTS.md`, and `docs/development.md` and had gone stale.
 
 ## 2026-08-22

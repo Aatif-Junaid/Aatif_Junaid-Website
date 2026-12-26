@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-101: the Acharya logo was made smaller in the last pass but kept the same address, so the edge cache went on serving the old 256px file. Its address now carries `?v=2`, so visitors get the 120px file.
 - V-13 (rest): with Reduce transparency on, the diagram tracks, workflow steps, toolkit groups, tool chips, phone folds, and the outline buttons in the page heroes stayed see-through. They now get the same solid backing as the cards. Two flat items that the setting had wrongly filled, the contact intro and the evidence figures, are flat again. Filled buttons stay blue.
 - V-20, A-08: on Selected work the keyboard focus ring on the quote author name lost its left edge, clipped by the quote block. The block no longer clips, so the whole ring shows.
 - A-02: if a reader widens text spacing (a standard accessibility setting), the five rows at the top of Selected work were cut off with an ellipsis on phones. They now wrap to a second line in that case. At normal spacing they are still five single-line rows.

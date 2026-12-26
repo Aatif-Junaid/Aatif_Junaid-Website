@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- Lab0 card brought up to date from the brain's weekly Lab0 work log (Aatif, 2026-12-26; brain `main` at f6b7573 plus the open 2026-12-23 log, PR 299): three bullets of about 25 words become four of about 14, 75 words to 57. New in scope: scoring integrators, pre-call briefs and call recaps, product demos, proposals and RFP responses, decks and one-pagers. Still scope only, in the present tense, with no results, counts, account names, or financials, because no Lab0 outcome is rated in the brain yet. The CRM line is gone: the log shows the CRM records are written by a teammate's agent, not by him. No style or script change.
 - Field program trim (Aatif, 2026-12-15, after a line-by-line review by three readers): 450 words to 355, 3.8 desktop screens to 3.4, 4.5 phone screens to 3.9, six headings to five. No style or script change.
   - His role is stated once, in the hero. The 28-word My responsibility section is gone, and the third lesson no longer says he "led" the program, a larger claim than "organized" and "worked with a colleague on promotion".
   - The bet reaches "the right 30 people" sooner: the setup paragraph is one sentence, and "not a pitch" is no longer restated in the next sentence. The second lesson's first two sentences are one.

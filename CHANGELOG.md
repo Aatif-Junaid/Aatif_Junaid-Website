@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- S-18: three statements in the runbooks no longer matched reality. The deployment runbook said to push to `main` and that pull requests were optional; it now describes the pull-request flow the ruleset requires. The security-headers runbook gains a dated note: Enforce HTTPS is off, plain HTTP is served without a redirect, and the `n8n` record no longer exists. Documents only.
 - P-13 (part): the Acharya logo file was 256px for a 30px slot. It is now 120px, four times the size shown, and 4 KB smaller. It looks the same. The two evidence screenshots could not be re-exported larger, because the originals are not in the repository.
 - P-14: the event photo (three sizes), the workflow video still, and the two evidence screenshots are saved as WebP at quality 80 in place of JPEG. Field program loads about 47 KB less, Selected work up to 83 KB less once its folds are opened, and GTM workflows 30 KB less. Measured similarity to the originals is 0.97 to 0.99 (1.0 is identical). Same dimensions, same pictures.
 - S-12 (first half): the seven inline `style="..."` attributes on the homepage and GTM workflows moved into the stylesheet, so no page carries a style attribute any more. Nothing looks different. This is what would let the security policy drop its inline-style allowance later, together with the Cloudflare header.

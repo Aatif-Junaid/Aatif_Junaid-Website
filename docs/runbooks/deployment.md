@@ -5,7 +5,7 @@
 GitHub Pages deploys the repository root from `main`. Cloudflare serves `https://aatifmulla.me` in front of Pages.
 
 ```text
-validated change -> push to main -> Pages -> Cloudflare
+validated change -> pull request -> merge to main -> Pages -> Cloudflare
 ```
 
 ## Before pushing
@@ -18,7 +18,7 @@ validated change -> push to main -> Pages -> Cloudflare
 
 ## Deployment
 
-Push the validated commit to `main`. GitHub Pages starts automatically and normally completes within several minutes. Pull requests remain optional for changes that benefit from review.
+Open a pull request against `main`. The `protect-main` ruleset requires one, with the `Site integrity` and `TruffleHog secrets` checks passing, and the owner merges. GitHub Pages starts automatically after the merge and normally completes within several minutes.
 
 ## Verification
 
@@ -34,7 +34,7 @@ All should return HTTP 200. Confirm the changed asset has the expected cache ver
 
 ## Rollback
 
-Create and validate a revert commit, then push it to `main`. Do not force-push `main`.
+Create and validate a revert commit on a branch and merge it through a pull request. Do not force-push `main`.
 
 ## Escalation
 

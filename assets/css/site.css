@@ -815,6 +815,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   background: #1a1a1a; line-height: 0;
 }
 .systems-clip__frame video { display: block; width: 100%; height: auto; }
+/* the frame clips overflow, so the focus ring is drawn inside it */
+.systems-clip__frame video:focus-visible { outline-offset: -3px; }
 .systems-clip__caption {
   margin-top: 0.7rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.6;
 }

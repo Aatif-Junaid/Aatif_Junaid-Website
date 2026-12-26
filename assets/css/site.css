@@ -1279,7 +1279,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .tile:where(:not(.edu-card)), .site-header, .btn:where(:not(.btn--primary)), .contact-bubble, .artifact-proof {
+  .tile:where(:not(.edu-card)), .site-header, .btn:where(:not(.btn--primary)) {
     -webkit-backdrop-filter: none; backdrop-filter: none; background: #f7f5f0;
   }
 }
@@ -1866,3 +1866,14 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .logo-chip--sm { width: 44px; height: 44px; }
   .site-footer__pages a { min-width: 44px; }
 }
+
+/* ---------- reduced transparency: the remaining see-through surfaces, 2026-12-26 ----------
+   Each selector here has a translucent background at the widths named. Flat items
+   (Education rows, the contact intro, evidence figures) get no fill. */
+@media (prefers-reduced-transparency: reduce) {
+  .eng-track, .toolkit__group, .tool-chip,
+  .hero__actions .btn.btn--hero-profile:where(:not(.btn--primary)),
+  .case-page--wide .case-hero__actions .btn:where(:not(.btn--primary)) { background: #f7f5f0; }
+}
+@media (prefers-reduced-transparency: reduce) and (min-width: 769px) { .systems-step { background: #f7f5f0; } }
+@media (prefers-reduced-transparency: reduce) and (max-width: 768px) { .fold:where(:not(.fold--play)) { background: #f7f5f0; } }

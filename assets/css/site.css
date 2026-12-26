@@ -424,7 +424,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-head .logo-chip { width: 7rem; }
 .tl-headtext { min-width: 0; }
 .tl-date { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
-.tl-role { font-family: var(--serif); font-weight: 500; font-size: clamp(1.1rem, 2.4vw, 1.5rem); line-height: 1.15; }
+.tl-role { font-family: var(--serif); font-weight: 500; font-size: var(--text-24); line-height: 1.15; }
 .tl-org { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.25rem; }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
 /* text links carry a sky underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */

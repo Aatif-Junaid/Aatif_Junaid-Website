@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-17: on desktop, buttons were the same height but had two different side paddings (16px on the homepage hero, Selected work, and GTM workflows; 22.4px on the homepage contact button, Field program, and the error page). All now use 8px by 16px, so those three are a little narrower.
 - V-23, A-14: the underline under text links is the cue for readers who cannot rely on colour, and it was very faint (1.48:1 against the page). It now uses the accent blue, 3.7:1, on every text link.
 - X-05, A-04: in Windows High Contrast mode the list bullets vanished and the "Show more" controls looked like plain text. Bullets are now drawn in the system text colour and those controls are underlined in that mode. No change for anyone else.
 - X-09: between 769 and 806px wide the GTM workflows header wrapped to two rows. From 769 to 810px every page now shows the mark without the name, as the homepage does up to 980px, so the header stays one row.

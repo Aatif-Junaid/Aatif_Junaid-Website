@@ -312,7 +312,7 @@ body::before {
   font-family: var(--sans);
   font-size: var(--text-14);
   color: var(--blue-deep);
-  padding: 0.72rem 1.4rem;
+  padding: 0.5rem 1rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.55);

@@ -1754,3 +1754,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-evidence > .artifact-proof { grid-row: 1 / span 2; margin-top: 0; }
 }
 
+
+/* ---------- phone line breaks, 2026-12-26 ----------
+   Under 768px body text wraps the plain way. "pretty" left short ragged lines in the
+   middle of three- and four-line paragraphs and broke differently on Android and iPhone.
+   Headings and the hero's years line keep their balance. Line counts do not change. */
+@media (max-width: 768px) {
+  p, li, blockquote, .framework p, .hero__statement strong, .dp-slide blockquote { text-wrap: wrap; }
+  .hero__years { text-wrap: balance; }
+}

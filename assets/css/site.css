@@ -1393,7 +1393,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .contact-privacy { max-width: 56ch; }
 @media (max-width: 768px) {
   /* the two hero buttons stay on one row at 375 */
-  .hero__actions .btn.btn--hero-profile { padding: 0.4rem 0.65rem; min-height: 44px; gap: 0.4rem; }
+  .hero__actions .btn.btn--hero-profile { padding: 0.4rem 0.65rem; min-height: 48px; gap: 0.4rem; }
   .hero__profile-links { gap: 0.45rem; }
 }
 
@@ -1522,7 +1522,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   .case-page--wide .case-hero__title { font-size: var(--text-32); }
   .case-page--wide .case-hero__lede { font-size: var(--text-24); }
-  .case-page--wide .case-hero__actions .btn { min-height: 44px; padding: 0.4rem 0.8rem; }
+  .case-page--wide .case-hero__actions .btn { min-height: 48px; padding: 0.4rem 0.8rem; }
   /* neighbouring targets sit at least 12px apart on phones */
   .case-page--wide .case-hero__actions, .case-cta__links, .site-footer__socials { gap: 0.75rem; }
   .site-footer__pages { row-gap: 0.75rem; }

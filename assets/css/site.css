@@ -1324,7 +1324,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-study .systems-subhead { font-size: var(--text-18); }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 372px) {
   .site-header { column-gap: 8px; padding-inline: 8px; }
   .site-nav { gap: 8px; }
   .site-nav .nav-page { padding-inline: 0.3125rem; }
@@ -1480,6 +1480,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 /* below 350px three chips cannot share the row; LinkedIn stays in the hero and the footer */
 @media (max-width: 349px) { .site-nav .nav-page.nav-page--linkedin { display: none; } }
+/* the policy pages carry one more chip, so theirs goes at 358px */
+@media (max-width: 358px) { .site-header--utility .site-nav .nav-page.nav-page--linkedin { display: none; } }
 
 /* ---------- refinement pass, 2026-12-15 ---------- */
 /* policy pages: the first paragraph sits one section gap under the date line, not two */

@@ -125,6 +125,8 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 /* bold text is the loaded 600 in the main ink, at the size of its sentence; neither font ships a 700 */
 strong, b { color: var(--ink); font-weight: 600; }
+/* keeps a hyphenated term such as go-to-market from splitting across two lines at a hyphen */
+.nowrap { white-space: nowrap; }
 a, button, summary { touch-action: manipulation; }
 img { display: block; max-width: 100%; }
 

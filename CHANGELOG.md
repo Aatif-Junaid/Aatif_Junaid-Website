@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- P-06: GTM workflows downloaded 41 small icons that sit inside closed folds before anyone opened them. They are now lazy-loaded, so they load when a fold is opened. About 20 fewer requests and 42 KB less on first load.
 - F-01: in Safari, clicking or tapping a link to a section (Experience, Education, Contact, the Selected work index rows) drew a 3px blue ring round the whole section. A section or card that only receives focus from such a link no longer shows a ring. Links, buttons, and other controls keep theirs, and focus still moves to the section, so the next Tab continues from there.
 - X-02: between 861 and 977px wide (including large phones held sideways) the homepage header wrapped to two rows, 109px tall. It now shows the mark without the name up to 980px, as it already did up to 860px, so the header stays one 68px row.
 - V-03: links and other small blue text are darker, `#226aa0` to `#194e76` (same hue, lightness 38% to 28%). Contrast on paper goes from 4.93:1 to 7.49:1. Filled buttons and workflow markers keep `#226aa0` through a new `--blue-fill` token, so they look the same. Because the new link blue is as dark as the deep blue it used to turn to on hover, a text link now turns to the main ink on hover.

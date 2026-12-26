@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- E-04: the error page carries `noindex, follow` again and no longer names itself as canonical. The tag was lost in a CSS cleanup on 2026-08-31, which left `/404.html` indexable under the title "Page Not Found".
 - V-13: with Reduce transparency on, the flat Education rows turned into filled boxes with the logo flush against the edge. They stay flat rows on hairlines, as they are for everyone else.
 - X-03: Safari before version 16 does not know `overflow-x: clip`, so the homepage could scroll sideways by 161 to 462px on desktop, where the hero drawing runs past the right edge. `overflow-x: hidden` now sits in front of it as the fallback; current browsers still use `clip`.
 - X-01: in Firefox and desktop Safari, between 769 and 1100px wide, the LinkedIn chip dropped to a second row, so the header was 109px tall instead of 68px on every page. The chip now has an explicit 44px width and the header is one row in all three engines.

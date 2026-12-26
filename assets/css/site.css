@@ -1271,7 +1271,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .tile, .site-header, .btn, .contact-bubble, .artifact-proof {
+  .tile, .site-header, .btn:not(.btn--primary), .contact-bubble, .artifact-proof {
     -webkit-backdrop-filter: none; backdrop-filter: none; background: #f7f5f0;
   }
 }

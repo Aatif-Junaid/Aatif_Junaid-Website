@@ -194,6 +194,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- P-09 (speed, nothing removed): the photo on the Field program page, the largest element in its first screen, is marked `fetchpriority="high"` so the browser requests it at high priority, not low.
 - P-04 (speed, nothing removed): Selected work and GTM workflows show an italic serif line in the first screen, but its font was found only after the stylesheet arrived, 270 to 370 ms late. It is preloaded on those two pages.
 - P-08 (accuracy, nothing removed): the hero drawing declared 560 by 540 but the file is 1498 by 560. The attributes now state its real size. It renders the same, because its box is sized by the stylesheet.
 - P-03 (speed, nothing removed): on desktop the largest element painted on the homepage is the hero drawing, which the browser only discovered after the stylesheet loaded. It is now preloaded from 769px up, so it starts with the fonts. Phones, which never show it, still never fetch it.

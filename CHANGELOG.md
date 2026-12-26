@@ -137,6 +137,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 - The testimonials control on the homepage is clickable again. A later base rule was cancelling its pointer events.
 - Experience cards no longer show a dead "Show 0 more" control. The script hid the button, but a `display` declaration overrode the browser's `[hidden]` rule.
 - The Playbook hero keeps its colour in the descenders of "playbook". The gradient is clipped to the text box, and the tails of the p and y fell outside it.
+- S-05: the contact address on the privacy, terms, and accessibility pages is wrapped in `email_off` comments, as it already is on the other pages. Cloudflare had been replacing it with a placeholder that only JavaScript could decode, and adding a render-blocking script to do it.
 
 ### Changed
 

@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- S-14: the secret scanner in CI ran version 3.97.0 inside a wrapper pinned to 3.100.1. The scanner version is now 3.100.1, the same release as the pinned wrapper. It stays pinned.
 - V-30, F-06: the design guide disagreed with itself, and with the site as built, in five places. Each statement now matches what is built: body line spacing 1.6, the name size formula, item titles at weight 500, 8px button corners with no pills, and full-width text on a card without tiles. It also records that the three column lists under Three Google Sheets tabs stay folded. Document only.
 - S-18: three statements in the runbooks no longer matched reality. The deployment runbook said to push to `main` and that pull requests were optional; it now describes the pull-request flow the ruleset requires. The security-headers runbook gains a dated note: Enforce HTTPS is off, plain HTTP is served without a redirect, and the `n8n` record no longer exists. Documents only.
 - P-13 (part): the Acharya logo file was 256px for a 30px slot. It is now 120px, four times the size shown, and 4 KB smaller. It looks the same. The two evidence screenshots could not be re-exported larger, because the originals are not in the repository.

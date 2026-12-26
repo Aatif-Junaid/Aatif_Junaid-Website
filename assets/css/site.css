@@ -1482,7 +1482,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 /* below 350px three chips cannot share the row; LinkedIn stays in the hero and the footer */
 @media (max-width: 349px) { .site-nav .nav-page.nav-page--linkedin { display: none; } }
-/* the policy pages carry one more chip, so theirs goes at 358px */
+/* the policy pages show the wider Selected work chip where the others show Home, so theirs goes at 358px */
 @media (max-width: 358px) { .site-header--utility .site-nav .nav-page.nav-page--linkedin { display: none; } }
 
 /* ---------- refinement pass, 2026-12-15 ---------- */

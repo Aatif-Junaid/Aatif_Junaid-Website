@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-102 (revert of P-03): the preload for the homepage hero drawing is removed. Safari's engine did not reuse it for the lazy image, so it fetched the drawing twice and logged a warning, and Firefox logged a warning on phones. The drawing loads as it did before the last pass.
 - F-101: the Acharya logo was made smaller in the last pass but kept the same address, so the edge cache went on serving the old 256px file. Its address now carries `?v=2`, so visitors get the 120px file.
 - V-13 (rest): with Reduce transparency on, the diagram tracks, workflow steps, toolkit groups, tool chips, phone folds, and the outline buttons in the page heroes stayed see-through. They now get the same solid backing as the cards. Two flat items that the setting had wrongly filled, the contact intro and the evidence figures, are flat again. Filled buttons stay blue.
 - V-20, A-08: on Selected work the keyboard focus ring on the quote author name lost its left edge, clipped by the quote block. The block no longer clips, so the whole ring shows.

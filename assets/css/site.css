@@ -123,6 +123,10 @@ h1, h2, h3, .systems-subhead { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
+/* bold text is the loaded 600 in the main ink, at the size of its sentence; neither font ships a 700 */
+strong, b { color: var(--ink); font-weight: 600; }
+/* keeps a hyphenated term such as go-to-market from splitting across two lines at a hyphen */
+.nowrap { white-space: nowrap; }
 a, button, summary { touch-action: manipulation; }
 img { display: block; max-width: 100%; }
 
@@ -157,7 +161,8 @@ body::before {
 .site-header {
   position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between;
   gap: 1rem; min-height: 68px; padding: 0 var(--gutter);
-  background: rgba(238, 237, 232, 0.7);
+  /* 0.86, not 0.7: over a dark screenshot the 14px links fell to 3.44:1; at 0.86 the lowest is 5.13:1 and the blur still shows */
+  background: rgba(238, 237, 232, 0.86);
   -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
   border-bottom: 1px solid var(--line);
 }
@@ -188,12 +193,12 @@ body::before {
   border: 1px solid rgba(47, 127, 179, 0.48);
   border-radius: var(--radius-control);
   background: rgba(143, 205, 238, 0.17);
-  color: var(--blue-deep);
+  color: var(--blue-text);
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 .site-nav .nav-page--linkedin img { width: 16px; height: 16px; border-radius: 3px; }
 .site-nav .nav-page:hover {
-  color: var(--blue-deep); border-color: var(--blue-fill); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
+  color: var(--blue-text); border-color: var(--blue-fill); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
 }
 
 @media (min-width: 769px) {
@@ -365,7 +370,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 /* every experience logo sits in one chip size, so the card headers share a left edge and the logos read at one scale */
 .tl-head .logo-chip { width: 7rem; }
 .tl-headtext { min-width: 0; }
-.tl-date { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+.tl-date { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--blue-text); margin-bottom: 0.3rem; }
 .tl-role { font-family: var(--serif); font-weight: 500; font-size: var(--text-24); line-height: 1.15; }
 .tl-org { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.25rem; }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
@@ -375,7 +380,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;
 }
 .tl-link:hover { color: var(--ink); }
-.tl-desc { font-size: var(--text-14); color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.1rem; }
+.tl-desc { font-size: var(--text-16); color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.1rem; }
 
 /* MBA interlude: a slim row between two hairlines, deliberately lighter than a job card */
 .tl-gapcard {
@@ -468,7 +473,7 @@ a.dp-name:hover { color: var(--ink); }
 .case-index a:last-child { border-right: 0; }
 .case-index a:hover { background: rgba(255,255,255,0.45); }
 .case-index span { display: block; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
-.case-index strong { display: block; margin-top: 0.35rem; font-family: var(--serif); font-size: var(--text-16); line-height: 1.15; text-wrap: balance; }
+.case-index strong { display: block; margin-top: 0.35rem; font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; text-wrap: balance; }
 .case-index small { display: block; margin-top: 0.35rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
 .case-section { padding-top: var(--space-12); padding-bottom: var(--space-12); }
 .case-section__head { max-width: 52rem; margin-bottom: var(--space-12); }
@@ -533,13 +538,13 @@ a.dp-name:hover { color: var(--ink); }
    inherit the browser's 700 unless told otherwise, which renders a smeared,
    synthesized bold. Pin every serif heading to the loaded 600. */
 .dp-slide blockquote, .deeper__title { font-weight: 500; }
-.policy h2, .case-index strong, .case-study__header h2, .case-study__grid h3, .artifact-proof h3, .systems-subhead { font-weight: 500; }
-.activation-result > strong, .eng-node strong, .case-study strong { font-weight: 600; }
+.policy h2, .case-study__header h2, .case-study__grid h3, .artifact-proof h3, .systems-subhead { font-weight: 500; }
+.activation-result > strong, .eng-node strong, .case-study strong, .systems-step strong { font-weight: 600; }
 .systems-subhead { font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; margin: 2.2rem 0 0.9rem; }
 .systems-stack { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .systems-step {
-  min-width: 0; padding: clamp(1.1rem, 2.4vw, 1.45rem); border: 1px solid var(--line);
-  border-radius: var(--radius-card); background: rgba(255,255,255,0.38);
+  min-width: 0; padding: clamp(1.1rem, 2.4vw, 1.45rem); border: 1px solid var(--tile-border);
+  border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.55);
 }
 .systems-step span { display: block; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; margin-bottom: 0.45rem; }
 .systems-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); line-height: 1.15; }
@@ -549,7 +554,7 @@ a.dp-name:hover { color: var(--ink); }
 .toolkit { margin-top: clamp(1.8rem, 3.2vw, 2.6rem); padding-top: 1.6rem; border-top: 1px solid var(--line-strong); }
 .toolkit__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; align-items: stretch; text-align: left; }
 .toolkit__group { min-width: 0; padding: 0.9rem 0.9rem 1rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.55); }
-.toolkit__group h3 { margin-bottom: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--blue-deep); font-family: var(--sans); font-size: var(--text-label); font-weight: 600; }
+.toolkit__group h3 { margin-bottom: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--blue-text); font-family: var(--sans); font-size: var(--text-label); font-weight: 600; }
 .toolkit__list { display: grid; gap: 0.2rem; }
 .tool-row { display: flex; align-items: center; gap: 0.6rem; min-height: 40px; padding: 0.2rem 0; border-radius: var(--radius-inner); color: var(--ink); font-size: var(--text-14); font-weight: 500; line-height: 1.15; transition: background 0.2s ease; }
 .tool-row .tool-chip__logo { width: 30px; height: 30px; }
@@ -585,8 +590,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
 .eng-points strong { color: var(--ink); font-weight: 600; }
 .eng { margin-top: 1.6rem; }
-.eng-track { padding: 1.1rem 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.34); }
-.eng-track__label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.1rem; color: var(--blue-deep); font-size: var(--text-micro); font-weight: 600; }
+.eng-track { padding: 1.1rem 1rem 1.25rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.55); }
+.eng-track__label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.1rem; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
 .eng-track__label img { width: 16px; height: 16px; filter: var(--logo-blue); }
 .eng-nodes { position: relative; }
 .eng-nodes ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.6rem; }
@@ -606,7 +611,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-node--act .eng-node__icon img { filter: brightness(0) invert(1); }
 .eng-node--act .eng-node__icon svg { color: #fff; }
 
-.eng code, .eng-step code, .systems-step code, .systems-lead code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--blue-deep); background: rgba(143, 205, 238, 0.2); padding: 0 0.3em; border-radius: var(--radius-control); overflow-wrap: anywhere; }
+.eng code, .eng-step code, .systems-step code, .systems-lead code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--ink); background: rgba(143, 205, 238, 0.2); padding: 0 0.3em; border-radius: var(--radius-control); overflow-wrap: anywhere; }
 .eng-node--wait .eng-node__icon { position: relative; }
 .eng-node--wait .eng-node__icon::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed var(--blue); opacity: 0.7; }
 .eng-node--wait .eng-clock .hand { transform-origin: 12px 12px; transform-box: view-box; }
@@ -667,10 +672,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-more:hover { color: var(--blue-deep); }
 .eng-step::before { content: ""; position: absolute; left: calc(-1.7rem + 1px); top: 0.28rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
 .eng-step--gate::before { background: var(--blue); }
-.eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-deep); }
+.eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-text); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
 .eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; }
 .eng-step p { margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
+/* bold inside a card's sentence stays in the sentence; the serif block style is for the card title only */
+.eng-node small strong, .eng-step p strong, .systems-step p strong { display: inline; margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
 .systems-lead { max-width: 68ch; margin: -0.3rem 0 1rem; color: var(--ink-soft); font-size: var(--text-14); }
 
 .systems-subhead--mark { display: flex; align-items: center; gap: 0.55rem; }
@@ -680,8 +687,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-step .fold--always > summary { margin-top: 0; }
 .systems-step summary { cursor: pointer; padding: 0.78rem 0; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; line-height: 1.4; }
 .eng-cols { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
-.eng-cols li { max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--blue-deep); background: rgba(143, 205, 238, 0.2); padding: 0.1rem 0.4rem; border-radius: var(--radius-control); }
-.case-cta__sub { display: block; margin-top: 1.6rem; color: var(--blue-deep); font-size: var(--text-micro); font-weight: 600; }
+.eng-cols li { max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--ink); background: rgba(143, 205, 238, 0.2); padding: 0.1rem 0.4rem; border-radius: var(--radius-control); }
+.case-cta__sub { display: block; margin-top: 1.6rem; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
 .case-cta__links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; margin-top: 0.6rem; }
 
 /* The running system itself, so the diagram above is provably not a mockup.
@@ -767,7 +774,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }
 .site-footer__socials { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.6rem; }
-.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-deep); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
+.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-text); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
 .footer-social:hover { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); transform: translateY(-2px); }
 
 /* ---------- scroll reveal ---------- */
@@ -966,7 +973,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .edu-grid { gap: 0; }
   .edu-card { padding: 0.85rem 0; }
   .edu-card__head { margin-bottom: 0.4rem; align-items: center; }
-  .edu-card__deg { font-size: var(--text-16); }
+  .edu-card__deg { font-size: var(--text-18); }
   .edu-card__school { font-size: var(--text-14); margin-top: 0.15rem; }
   .edu-card__points { font-size: var(--text-16); line-height: 1.55; gap: 0.5rem; }
   .stack { margin-top: 1.4rem; padding-top: 1rem; }
@@ -1323,7 +1330,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .edu-card__points .tl-link, .tl-desc .tl-link, .tl-points .tl-link, .tl-gaptext .tl-link, p .tl-link { min-height: 0; display: inline; }
   /* section titles are 24px on phones, the Toolkit included; card sub-heads match the 18px card title */
   
-  .case-study .systems-subhead { font-size: var(--text-18); }
+  .systems-subhead { font-size: var(--text-18); }
 }
 
 @media (max-width: 372px) {
@@ -1406,7 +1413,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .hero--profile > .hero__identity { grid-area: 1 / 1; }
 .hero--profile > .hero__copy { grid-area: 2 / 1; }
 .hero--profile > .hero__geometry { opacity: 0.85; }
-.hero__label { margin-top: 0.35rem; color: var(--ink-soft); font-weight: 500; }
+.hero__label { margin-top: 0.35rem; color: var(--ink); font-size: var(--text-18); font-weight: 500; }
 .hero__headline {
   max-width: 24ch;
   color: var(--blue-deep);
@@ -1421,7 +1428,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .hero__years { max-width: 72ch; margin-bottom: var(--space-2); color: var(--ink-soft); text-wrap: balance; }
 /* 769 to 1024px: the hero geometry sits beside the text, so the line keeps the body measure */
 @media (min-width: 769px) and (max-width: 1024px) { .hero__years { max-width: 56ch; } }
-.hero__proof-line { max-width: 56ch; color: var(--blue-deep); font-weight: 500; }
+.hero__proof-line { max-width: 56ch; color: var(--blue-text); font-weight: 500; }
 .hero--profile .hero__actions { margin-top: var(--space-6); }
 
 .selected-work { position: relative; z-index: 1; padding-top: var(--space-8); }
@@ -1549,6 +1556,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* a fold inside a card, and a card inside a fold, lose their own frames: no boxes inside boxes */
   .systems-step .fold { margin-top: 0.55rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .fold .systems-step { padding: 0.9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  /* the Toolkit groups inside their fold: the group heading's hairline is the only frame */
+  .fold .toolkit__group { padding: 0.6rem 0 0; border: 0; border-radius: 0; background: none; }
 }
 /* 404 on phones: three full-width buttons, not three ragged ones */
 @media (max-width: 480px) { .case-hero__actions--stack { flex-direction: column; align-items: stretch; } }
@@ -1646,7 +1655,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* reading text: role descriptions at body size, and body copy in the main ink.
      Labels, dates, and company lines stay 14px and soft. */
   .tl-desc { font-size: var(--text-16); color: var(--ink); }
-  .tl-points li, .edu-card__points li, .selected-work__card p, .framework p { color: var(--ink); }
+  .tl-points li, .edu-card__points li, .selected-work__card p, .framework p,
+  .eng-points li, .case-study__grid p, .case-actions li, .systems-step p, .eng-step p { color: var(--ink); }
 
   /* header: 56px, and on the homepage a Contact chip beside the page chips */
   .site-header { min-height: 56px; }

@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-01 and V-13, follow-up: the two exclusions added to the reduced-transparency rule made it more specific, so with that setting on, cards stopped brightening on hover and the focused case on Selected work lost its lighter background. `:where()` keeps the exclusions at the old weight, so both behave as before, while the filled button and the Education rows stay fixed. `site.css?v=133`.
 - A-05: on Selected work one caption heading was a level 4 directly under a level 2. It now reports as level 3 to screen readers (`aria-level="3"`); it looks the same.
 - E-04: the error page carries `noindex, follow` again and no longer names itself as canonical. The tag was lost in a CSS cleanup on 2026-08-31, which left `/404.html` indexable under the title "Page Not Found".
 - V-13: with Reduce transparency on, the flat Education rows turned into filled boxes with the logo flush against the edge. They stay flat rows on hairlines, as they are for everyone else.
@@ -34,7 +35,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 - V-10: on phones the two rows of footer page links touched (0px apart). They are 12px apart, the minimum between neighbouring targets.
 - V-09: on phones the section headings on the homepage and GTM workflows sat 24px above their content; the design rule is 32px. They now sit 32px above it. Selected work on the homepage and the event article keep their own 24px.
 - V-08: on phones the role sentence in the Field program hero was 14px soft grey over five lines. It now reads in the main ink, like the other phone descriptions.
-- V-07: on desktop the role descriptions on the Aiseberg, POLITICO, Quantum, and Peepal cards ran 84 to 93 characters a line. They now keep the 56ch measure, like the bullets under them. The Lab0 card, which has no tiles, is unchanged.
+- V-07: on desktop the role descriptions on the Aiseberg, POLITICO, Quantum, and Peepal cards ran 84 to 93 characters a line. They now keep the 56ch measure, about 70 characters a line. The Lab0 card, which has no tiles, is unchanged.
 - V-06: the single quote on Selected work ran to 94 characters a line and ended on one word. Its column is 32rem instead of 40rem, about 70 characters a line.
 - V-05: between 1001 and 1024px wide the hero years line ran under the hero geometry, where its contrast fell to 3.66:1 in places. In that band it now keeps the 56ch measure and wraps before the drawing.
 - V-04: the keyboard focus ring on the workflow video was cut off by its frame and could not be seen. It is now drawn inside the frame.

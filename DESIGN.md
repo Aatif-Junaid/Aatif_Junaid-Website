@@ -20,7 +20,7 @@ Preserve:
 
 - warm paper surfaces (`#EEEDE8`, `#E7E3DA`)
 - warm ink (`#26241f`) and muted text (`#534e46` since 2026-12-26, when Aatif approved darkening it from `#6b655b` so it reaches 7:1 on paper)
-- blue accent (`#2f7fb3`) with accessible dark variants (`#226aa0` for filled buttons and markers, `#1f5575` for display type and numbers), the link blue (`#194e76` since 2026-12-26, darkened from `#226aa0` so links reach 7:1 on paper; a text link turns to the main ink on hover), and the label ink (`#063c82`, `--blue-ink`) for eyebrows and kickers
+- blue accent (`#2f7fb3`) with accessible dark variants (`#226aa0` for filled buttons and markers, `#1f5575` for display type and numbers), the link blue (`#194e76` since 2026-12-26, darkened from `#226aa0` so links reach 7:1 on paper; a text link turns to the main ink on hover), and the label ink (`#063c82`, `--blue-ink`), defined but used by no rule since 2026-12-26; kickers use the muted text colour
 - Playfair Display for editorial headings and Inter for clear body text
 - the comet timeline as the signature visual
 - glass-like tiles as a web approximation, used only where elevation communicates grouping
@@ -50,7 +50,7 @@ The type scale, on every page:
 - Experience logos sit centred in one 112px chip, 50px tall (44px on phones), so every card header shares a left edge.
 - Two radii: 16px for cards, 8px for controls. Circles only for real markers and the headshot.
 - One shadow, `--tile-shadow`, on cards only. Icons, buttons, chips, and node circles carry none. Metric tiles carry no icons.
-- Two buttons: filled and outline, both 48px tall, 14px at weight 500. Outline text is the deep blue on every page, and every outline button fills with the primary blue on hover. Every closing call to action has one filled primary, Email me; the Selected work and GTM workflows heroes stay outline only. Carousel arrows and the comet toggle are quiet text controls.
+- Two buttons: filled and outline, both 48px tall, 14px at weight 500. Outline text is the deep blue on every page, and every outline button fills with the primary blue on hover. Every closing call to action has one filled primary, Email me; the Selected work and GTM workflows heroes stay outline only. The comet toggle is a quiet text control.
 - Motion budget: the comet is the one continuous movement on the site. Reveal-on-scroll runs once; buttons and chips lift by a pixel or two on hover, but cards never move: they brighten on hover, and the Experience card the comet passes glows in place, so nothing hops while the page scrolls. (The hero name's glint, a light band that once crossed the name, was removed with the unused styles on 2026-12-26; it had not run since the hero became a profile card.) No looping or repeated sweeping gradients, travelling dots, spinning rings, or icon entrances.
 - Experience cards are two columns on desktop: description and bullets on the left at about 75 characters, number tiles two-across on the right. A card without tiles runs its text the full card width, so the tile column does not read as an empty gap. Phones stack.
 
@@ -134,7 +134,7 @@ Every page uses the self-hosted Inter and Playfair Display fonts and the warm pa
 The rules below came out of a full review against premium, minimal design. They override anything earlier in this file that disagrees.
 
 - No title is gradient-filled or glows. Every title is solid, the homepage name and case-page titles in the deep blue.
-- No boxes inside boxes. Inside a card, a metric is a Playfair number over a hairline, not a tile; the event strip is a row under a hairline; panelists are a comma list; the MBA gap entry sits between two hairlines. The playbook result blocks put the number on paper with a hairline above, never white on a gradient. The contact intro is plain text beside the photo.
+- No boxes inside boxes. Inside a card, a metric is a Playfair number over a hairline, not a tile; panelists are a comma list; the MBA gap entry sits between two hairlines. The playbook result blocks put the number on paper with a hairline above, never white on a gradient. The contact intro is plain text.
 - Motion: sections fade in, they do not rise, and nothing staggers. Every transition runs 0.2s ease. The comet is the one continuous movement.
 - One spacing system on every page: 48px section padding on desktop, 40px on phones, including case pages. Play cards use 48px inside.
 - Playbook and GTM Systems follow the homepage: its 1280px frame and left edge, the same solid deep-blue title as the homepage name, at the same size (60px at 1440; since 2026-12-15, when the gradient and glow came off), an italic serif tagline at 32, its outline buttons and hero spacing. The event and policy pages read in a 1040px frame, footer included. An experience card without number tiles runs its text the full card width (since 2026-11; before that it kept one 56ch column, and a two-column split was tried on 2026-09-16 and withdrawn). Education rows carry no shadow, and their points are 14px in the wider right column. A metric whose value is a word (Splunk, Peepal Centennial) keeps value over label at 24px. The case-page call to action is left-aligned: heading, buttons, and repository chips share one edge.
@@ -153,7 +153,7 @@ Phones are not a scaled-down desktop. Below 768px:
 - Body text is 16px with a 1.55 line-height, never 14px. Captions, footnotes, descriptions, and labels may be 14px. Since 2026-12-26 (Aatif, after the phone audit) the role description on each Experience card is 16px, and descriptions, bullets, and card copy read in the main ink; dates, company lines, and number labels stay 14px and soft. Section titles are 24px, role titles 18px, metric numbers 24px, the tagline 18px.
 - Cards keep their frames and glass on phones, the same tiles as on desktop. A frameless version was tried on 2026-09-16 and withdrawn the same day: it read as plain. Only the backdrop blur is off below 768px, where the flat background gives it nothing to blur; the sticky header keeps its blur.
 - Neighbouring targets sit at least 12px apart; every target is 44px, the header mark included.
-- Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play starts open on phones (`data-phone-open`).
+- Fold rows use short labels from `data-short`; the full title stays in the accessibility tree. The first play starts open on phones (`data-phone-open`).
 - The playbook index is five single-line rows. Below 600px, where topic and result no longer fit one line, each row shows only its result; the topic stays in the link name. The toolkit keeps its four logo groups, two across. The contact action fills the width. Note labels read inline with their sentence.
 - Metric labels are two or three words.
 - A fold inside a card, and a card inside a fold, carry no frame of their own on phones.

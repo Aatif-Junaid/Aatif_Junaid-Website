@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- DESIGN.md and docs/architecture.md no longer describe components whose styles were deleted with the unused rules: carousel arrows, the event strip, the contact photo and fold thumbnails. The label ink `--blue-ink` is recorded as defined but unused (D4).
 - DESIGN.md: the accessibility line about always seeing focus now states the one exception, a section reached through an in-page link, which takes focus without a ring (D3).
 - DESIGN.md now names four blues, not three: the fill blue used by filled buttons since the contrast change is listed, and the note says links are told apart by their underline (D1).
 - S-14: the secret scanner in CI ran version 3.97.0 inside a wrapper pinned to 3.100.1. The scanner version is now 3.100.1, the same release as the pinned wrapper. It stays pinned.

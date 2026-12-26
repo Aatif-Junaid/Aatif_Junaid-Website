@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- A-13: the header menu label on six pages ended in "navigation", a word screen readers already announce, so it was heard twice. The labels are now "Selected work", "Article", and "Site".
 - A-12: two links on Selected work both read "Archived page (original site offline)" but go to different pages. Screen readers now hear which is which: "...: Aisepedia design partner page" and "...: PMM 2.0 event page". The visible words are unchanged.
 - E-15: three links on the homepage were written without the leading slash every other internal link uses. They point to the same places as before.
 - E-12: three optional sharing tags are now on every page: `og:site_name` ("Aatif Junaid Mulla"), `og:locale` (`en_US`), and `twitter:image:alt`, which repeats the existing image description.

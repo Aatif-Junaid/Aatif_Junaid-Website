@@ -13,7 +13,7 @@
 .policy h2 { margin: 1.8rem 0 0.6rem; font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; }
 .policy p + p { margin-top: 0.8rem; }
 .policy a, .contact-privacy a { color: var(--blue-text); text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; transition: color 0.2s ease; }
-.policy a:hover, .contact-privacy a:hover { color: var(--blue-deep); }
+.policy a:hover, .contact-privacy a:hover { color: var(--ink); }
 .policy code { font: inherit; }
 .contact-privacy { margin: 24px 0 12px; color: var(--ink-soft); font-size: var(--text-small); }
 .legal-links { display: flex; flex-wrap: wrap; gap: 0 1.2rem; }
@@ -45,7 +45,8 @@
 
   --blue: #2f7fb3;           /* brand accent: buttons, dots, icons, hero gradient */
   --blue-deep: #1f5575;
-  --blue-text: #226aa0;      /* AA-safe accent for small text and links (>=4.5:1 on paper and glass) */
+  --blue-text: #194e76;      /* links and small blue text: 7.49:1 on paper (was #226aa0, 4.93:1, until 2026-12-26) */
+  --blue-fill: #226aa0;      /* filled buttons and markers; white on it is 5.77:1 */
   --sky: #8fcdee;
   --sky-deep: #4f9fd4;
   --sky-bright: #cdebfb;
@@ -192,7 +193,7 @@ body::before {
 }
 .site-nav .nav-page--linkedin img { width: 16px; height: 16px; border-radius: 3px; }
 .site-nav .nav-page:hover {
-  color: var(--blue-deep); border-color: var(--blue-text); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
+  color: var(--blue-deep); border-color: var(--blue-fill); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
 }
 
 @media (min-width: 769px) {
@@ -321,9 +322,9 @@ body::before {
 }
 .btn:hover { transform: translateY(-2px); }
 /* --blue-text, not --blue: white on var(--blue) is 4.37:1 and fails AA. */
-.btn--primary { background: var(--blue-text); color: #fff; border-color: var(--blue-text); }
+.btn--primary { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); }
 .btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
-.btn:not(.btn--primary):hover { background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
+.btn:not(.btn--primary):hover { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
 .hero__actions .btn { display: inline-flex; align-items: center; gap: 0.72rem; border-radius: 8px; }
 .hero__actions .btn--primary { min-width: 17.8rem; justify-content: space-between; padding: 0.88rem 1.5rem; font-size: var(--text-18); }
 .hero__actions .btn[hidden] { display: none; }
@@ -347,7 +348,7 @@ body::before {
   gap: 0.5rem;
 }
 .hero__actions .btn.btn--hero-profile .btn__icon { color: var(--blue-text); }
-.hero__actions .btn.btn--hero-profile:hover { transform: translateY(-2px); background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
+.hero__actions .btn.btn--hero-profile:hover { transform: translateY(-2px); background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
 .hero__actions .btn.btn--hero-profile:hover .btn__icon { color: currentColor; }
 .btn__icon { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .btn__icon--fill { fill: currentColor; stroke: none; }
@@ -432,7 +433,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
   text-decoration: underline; text-decoration-color: var(--sky); text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;
 }
-.tl-link:hover { color: var(--blue-deep); }
+.tl-link:hover { color: var(--ink); }
 .tl-desc { font-size: var(--text-14); color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.1rem; }
 .tl-note { display: flex; align-items: baseline; gap: 0.5rem; font-size: var(--text-14); color: var(--ink-soft); line-height: 1.6; margin: -0.35rem 0 1.1rem; }
 .tl-note__badge {
@@ -446,7 +447,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-promotion__role + .tl-promotion__role { border-top: 1px solid var(--line); }
 .tl-promotion__role::before {
   content: ""; position: absolute; top: 1.15rem; left: -4px; width: 7px; height: 7px; border-radius: 50%;
-  background: var(--paper); border: 1.5px solid var(--blue-text);
+  background: var(--paper); border: 1.5px solid var(--blue-fill);
 }
 .tl-promotion__date { display: block; color: var(--blue-deep); font-size: var(--text-micro); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 .tl-promotion__role h4 { margin-top: 0.18rem; font-family: var(--serif); font-size: var(--text-18); font-weight: 500; line-height: 1.15; color: var(--ink); }
@@ -496,7 +497,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 /* design partner testimonial carousel (inside the Aisepedia card) */
 /* PMM 2.0 event strip: hosted-event proof inside the Aisepedia card */
 .event-strip { display: block; margin-top: 1.4rem; padding: 1rem 0 0; border-top: 1px solid var(--line); }
-.event-strip:hover .event-strip__link { color: var(--blue-deep); }
+.event-strip:hover .event-strip__link { color: var(--ink); }
 .event-strip__head { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 0.45rem; }
 .event-strip__badge { font-size: var(--text-micro); font-weight: 600; color: var(--blue-deep); background: rgba(143, 205, 238, 0.3); border: 1px solid rgba(143, 205, 238, 0.55); border-radius: var(--radius-control); padding: 0.18rem 0.6rem; }
 .event-strip__meta { font-size: var(--text-14); color: var(--ink-soft); }
@@ -634,7 +635,7 @@ a.dp-name:hover { color: var(--ink); }
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
 }
 .artifact-proof .artifact-proof__archive:hover { color: var(--blue-deep); }
-.artifact-proof a:hover { color: var(--blue-deep); }
+.artifact-proof a:hover { color: var(--ink); }
 .case-results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 1.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .case-results p { padding: 1.1rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; border-right: 1px solid var(--line); }
 .case-results p:last-child { border-right: 0; }
@@ -643,7 +644,7 @@ a.dp-name:hover { color: var(--ink); }
 .case-note h3 { color: var(--ink); }
 .case-readmore { margin-top: 1rem; }
 .case-readmore a { display: inline-flex; align-items: center; min-height: 44px; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; }
-.case-readmore a:hover { color: var(--blue-deep); }
+.case-readmore a:hover { color: var(--ink); }
 .activation-result { display: flex; align-items: center; gap: 1.5rem; padding: 1.25rem 0 0; border-top: 1px solid var(--line); color: var(--ink); }
 .activation-result > strong { flex: 0 0 auto; font-family: var(--serif); font-size: var(--text-48); line-height: 0.9; color: var(--blue-deep); }
 .activation-result span { display: block; font-family: var(--serif); font-size: var(--text-18); font-weight: 500; line-height: 1.15; }
@@ -724,7 +725,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-node strong { display: block; margin-top: 0.65rem; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); line-height: 1.15; }
 .eng-node small { display: block; margin-top: 0.3rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
 /* activation points: where something leaves the system (email, post, CRM write) */
-.eng-node--act .eng-node__icon { background: var(--blue-text); border-color: var(--blue-text); }
+.eng-node--act .eng-node__icon { background: var(--blue-fill); border-color: var(--blue-fill); }
 .eng-node--act .eng-node__icon img { filter: brightness(0) invert(1); }
 .eng-node--act .eng-node__icon svg { color: #fff; }
 .eng-loopnote { display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 1.1rem; color: var(--blue-deep); font-size: var(--text-14); font-weight: 500; }
@@ -744,7 +745,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 
 /* ---------- experience bullets: Show more control (three visible on desktop, two on phones) ---------- */
 .tl-more { display: inline-flex; align-items: center; min-height: 44px; margin: -0.8rem 0 0.9rem; padding: 0; border: 0; background: none; color: var(--blue-text); font: inherit; font-size: var(--text-14); font-weight: 600; cursor: pointer; }
-.tl-more:hover { color: var(--blue-deep); }
+.tl-more:hover { color: var(--ink); }
 /* display on .tl-more overrides the browser's [hidden] rule, so restate it */
 .tl-more[hidden] { display: none; }
 @media (min-width: 769px) { .tl-points.is-collapsed li:nth-child(n+4) { display: none; } }
@@ -754,7 +755,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
 .fold > summary > .fold__hint { display: inline-block; flex: 0 0 auto; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; letter-spacing: 0; white-space: nowrap; }
-.fold > summary:hover > .fold__hint { color: var(--blue-deep); }
+.fold > summary:hover > .fold__hint { color: var(--ink); }
 .fold:not([open]) > summary > .fold__hint::after { content: "Show more"; }
 .fold[open] > summary > .fold__hint::after { content: "Hide"; }
 .fold--always > summary { min-height: 44px; margin-top: 1.1rem; }
@@ -791,7 +792,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-more:hover { color: var(--blue-deep); }
 .eng-step::before { content: ""; position: absolute; left: calc(-1.7rem + 1px); top: 0.28rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
 .eng-step--gate::before { background: var(--blue); }
-.eng-step--act::before { background: var(--blue-text); border-color: var(--blue-text); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-deep); }
+.eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-deep); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
 .eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; }
 .eng-step p { margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
@@ -830,7 +831,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .deeper__title { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-18); line-height: 1.15; }
 .deeper__line { display: block; margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
 .deeper__cta { color: var(--blue-text); font-size: var(--text-14); font-weight: 600; white-space: nowrap; transition: color 0.2s ease; }
-.deeper__row:hover .deeper__cta { color: var(--blue-deep); }
+.deeper__row:hover .deeper__cta { color: var(--ink); }
 
 /* ---------- approach: four glass cards, the same tile as Experience and What I built ---------- */
 .framework-grid {
@@ -864,7 +865,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .contact__mark { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: var(--blue-text); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .contact__mark--img { stroke: none; }
 .contact-list a { justify-self: start; color: var(--blue-text); transition: color 0.2s ease; }
-.contact-list a:hover { color: var(--blue-deep); }
+.contact-list a:hover { color: var(--ink); }
 
 /* ---------- footer ---------- */
 .site-footer {
@@ -897,13 +898,14 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   text-underline-offset: 0.2em;
 }
 .site-footer__pages a, .site-footer__identity a, .legal-links a { transition: color 0.2s ease; }
-.site-footer__pages a:hover, .site-footer__identity a:hover { color: var(--blue-deep); }
+.site-footer__pages a:hover { color: var(--ink); }
+.site-footer__identity a:hover { color: var(--blue-deep); }
 /* the page you are on: plain ink, not a link colour */
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }
 .site-footer__socials { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.6rem; }
 .footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-deep); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
-.footer-social:hover { background: var(--blue-text); color: #fff; border-color: var(--blue-text); transform: translateY(-2px); }
+.footer-social:hover { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); transform: translateY(-2px); }
 
 /* ---------- scroll reveal ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -1376,7 +1378,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .site-nav .nav-page { font-weight: 500; }
 .tl-more, .eng-more, .fold__hint, .stack__more, .motion-toggle, .case-readmore a, .deeper__cta { font-weight: 500; }
 .dp-arrow { width: 44px; height: 44px; border: 0; background: none; font-size: var(--text-24); color: var(--blue-text); }
-.dp-arrow:hover { color: var(--blue-deep); background: none; }
+.dp-arrow:hover { color: var(--ink); background: none; }
 .motion-toggle { opacity: 1; }
 
 /* the last few responsive sizes, pinned to the scale */
@@ -1510,9 +1512,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   background: rgba(255, 255, 255, 0.55); color: var(--blue-deep);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.case-page--wide .case-hero__actions .btn:hover { transform: translateY(-2px); background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
+.case-page--wide .case-hero__actions .btn:hover { transform: translateY(-2px); background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
 /* the closing call to action keeps its one filled primary, as on the homepage contact and the other pages */
-.case-page--wide .case-cta .btn--primary { background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
+.case-page--wide .case-cta .btn--primary { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
 .case-page--wide .case-cta .btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
 @media (max-width: 768px) {
   .case-page--wide .case-hero__title { font-size: var(--text-32); }
@@ -1525,7 +1527,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 
 /* ---------- hero: one primary action (LinkedIn), then Email me and the resume ---------- */
-.hero__actions .btn.btn--hero-profile.btn--primary { background: var(--blue-text); border-color: var(--blue-text); color: #fff; }
+.hero__actions .btn.btn--hero-profile.btn--primary { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
 .hero__actions .btn.btn--hero-profile.btn--primary .btn__icon { color: currentColor; }
 .hero__actions .btn.btn--hero-profile.btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
 .hero__statement strong { max-width: 56ch; text-wrap: pretty; }

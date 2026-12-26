@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-03: links and other small blue text are darker, `#226aa0` to `#194e76` (same hue, lightness 38% to 28%). Contrast on paper goes from 4.93:1 to 7.49:1. Filled buttons and workflow markers keep `#226aa0` through a new `--blue-fill` token, so they look the same. Because the new link blue is as dark as the deep blue it used to turn to on hover, a text link now turns to the main ink on hover.
 - V-02: the soft grey used for bullets, notes, labels, and the footer is darker, `#6b655b` to `#534e46` (same hue, lightness 39% to 30%). Its contrast on the paper background goes from 4.92:1 to 7.04:1. `site.css?v=134`.
 - S-06: the repository's internal documents and scripts (`AGENTS.md`, `CLAUDE.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `DESIGN.md`, `README.md`, `SECURITY.md`, `docs/`, `scripts/`) are no longer published on aatifmulla.me. They were being served both as files and as rendered pages. They remain public in the repository. `LICENSE`, `security.txt`, and the font and logo credit files are still published.
 - V-01 and V-13, follow-up: the two exclusions added to the reduced-transparency rule made it more specific, so with that setting on, cards stopped brightening on hover and the focused case on Selected work lost its lighter background. `:where()` keeps the exclusions at the old weight, so both behave as before, while the filled button and the Education rows stay fixed. `site.css?v=133`.

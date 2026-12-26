@@ -19,8 +19,8 @@ The site combines a warm paper canvas with one cool blue accent. It should read 
 Preserve:
 
 - warm paper surfaces (`#EEEDE8`, `#E7E3DA`)
-- warm ink (`#26241f`) and muted text (`#6b655b`)
-- blue accent (`#2f7fb3`) with accessible dark variants (`#226aa0`, `#1f5575`) and the label ink (`#063c82`, `--blue-ink`) for eyebrows and kickers
+- warm ink (`#26241f`) and muted text (`#534e46` since 2026-12-26, when Aatif approved darkening it from `#6b655b` so it reaches 7:1 on paper)
+- blue accent (`#2f7fb3`) with accessible dark variants (`#226aa0` for filled buttons and markers, `#1f5575` for display type and numbers), the link blue (`#194e76` since 2026-12-26, darkened from `#226aa0` so links reach 7:1 on paper; a text link turns to the main ink on hover), and the label ink (`#063c82`, `--blue-ink`) for eyebrows and kickers
 - Playfair Display for editorial headings and Inter for clear body text
 - the comet timeline as the signature visual
 - glass-like tiles as a web approximation, used only where elevation communicates grouping

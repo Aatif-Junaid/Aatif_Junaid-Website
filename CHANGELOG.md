@@ -129,6 +129,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- X-07: the `case-studies.html` redirect stub has a viewport tag, so a phone that shows it for a moment before the redirect lays it out at the phone width, not 980px.
 - E-04: the error page carries `noindex, follow` again and no longer names itself as canonical. The tag was lost in a CSS cleanup on 2026-08-31, which left `/404.html` indexable under the title "Page Not Found".
 - E-01: `sitemap.xml` gave 2026-11-21 as the last change for Selected work, Field program, and GTM workflows. Each was last edited on 2026-12-15, so the three `lastmod` values now say so.
 - The GTM systems page no longer names the self-hosted n8n host. Play 01 and the event page now say one panelist was a design partner and three were industry leaders from outside the program, matching play 03 and the record.

@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-20, A-08: on Selected work the keyboard focus ring on the quote author name lost its left edge, clipped by the quote block. The block no longer clips, so the whole ring shows.
 - A-02: if a reader widens text spacing (a standard accessibility setting), the five rows at the top of Selected work were cut off with an ellipsis on phones. They now wrap to a second line in that case. At normal spacing they are still five single-line rows.
 - V-25: on phones, text in the toolkit groups on GTM workflows sat 8px from the group border. It now sits 13px in. At 375 wide one tool name wraps to a second line, as it already did at 360 wide.
 - V-21: on touch screens wider than a phone (a phone held sideways, a tablet), the contact links, the quote author link, the archive links, the repository chips, and one small logo chip were under the 44px target size. They are 44px there now. Mouse screens are unchanged.

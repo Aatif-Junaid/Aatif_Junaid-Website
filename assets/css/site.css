@@ -1410,7 +1410,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .hero--profile > .hero__identity { grid-area: 1 / 1; }
 .hero--profile > .hero__copy { grid-area: 2 / 1; }
 .hero--profile > .hero__geometry { opacity: 0.85; }
-.hero__label { margin-top: 0.35rem; color: var(--ink-soft); font-weight: 500; }
+.hero__label { margin-top: 0.35rem; color: var(--ink); font-size: var(--text-18); font-weight: 500; }
 .hero__headline {
   max-width: 24ch;
   color: var(--blue-deep);

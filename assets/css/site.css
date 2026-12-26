@@ -377,7 +377,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;
 }
 .tl-link:hover { color: var(--ink); }
-.tl-desc { font-size: var(--text-14); color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.1rem; }
+.tl-desc { font-size: var(--text-16); color: var(--ink-soft); line-height: 1.6; margin-bottom: 1.1rem; }
 
 /* MBA interlude: a slim row between two hairlines, deliberately lighter than a job card */
 .tl-gapcard {

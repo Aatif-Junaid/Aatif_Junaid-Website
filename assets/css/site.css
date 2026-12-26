@@ -949,10 +949,10 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
     right: calc(-1 * var(--gutter)); width: 58%; margin: 0;
   }
 }
-/* Nav labels stay on one line. Below 860px the homepage's six links and the full name do not
-   fit side by side, so its header shows the mark alone there, as it does on phones. */
+/* Nav labels stay on one line. Up to 980px the homepage's seven header items and the full name do
+   not fit side by side, so its header shows the mark alone there, as it does on phones. */
 .site-nav a { white-space: nowrap; }
-@media (min-width: 769px) and (max-width: 860px) { .site-header--home .wordmark__name { display: none; } }
+@media (min-width: 769px) and (max-width: 980px) { .site-header--home .wordmark__name { display: none; } }
 /* Phones and portrait tablets: no hexagon field; the hero is the text alone. */
 @media (max-width: 768px) { .hero__geometry { display: none; } }
 @media (max-width: 900px) {

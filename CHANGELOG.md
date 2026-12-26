@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- X-05, A-04: in Windows High Contrast mode the list bullets vanished and the "Show more" controls looked like plain text. Bullets are now drawn in the system text colour and those controls are underlined in that mode. No change for anyone else.
 - X-09: between 769 and 806px wide the GTM workflows header wrapped to two rows. From 769 to 810px every page now shows the mark without the name, as the homepage does up to 980px, so the header stays one row.
 - V-22: two line spacings on phones sat outside the documented set. The Selected work row titles go from 1.25 to 1.15, the heading value, and tool names that wrap to two lines go from 1.15 to 1.4, the compact-label value.
 - V-11: on phones the three Selected work rows on the homepage were 9.6px apart. Neighbouring targets should be 12px apart, so the gap is now 12px.

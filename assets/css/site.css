@@ -1556,6 +1556,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   text-wrap: balance;
 }
 .hero__now { margin-top: 0.15rem; color: var(--ink-soft); }
+.hero__years { max-width: 72ch; margin-bottom: var(--space-2); color: var(--ink-soft); text-wrap: balance; }
 .hero__proof-line { max-width: 56ch; color: var(--blue-deep); font-weight: 500; }
 .hero--profile .hero__actions { margin-top: var(--space-6); }
 

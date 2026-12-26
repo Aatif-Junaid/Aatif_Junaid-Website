@@ -637,13 +637,14 @@
 (function () {
   // Bullets: three visible on desktop, two on phones, the rest behind Show more.
   // Desktop only folds when it saves at least two lines. Without this script
-  // every bullet renders, so nothing is ever lost.
+  // every bullet renders, so nothing is ever lost. A list marked data-show-all
+  // (the current role) never folds.
   var phone = window.matchMedia('(max-width: 768px)');
   var lists = document.querySelectorAll('#experience .tl-points');
   if (!lists.length) return;
   lists.forEach(function (list) {
     var total = list.querySelectorAll('li').length;
-    if (total < 3) return;
+    if (total < 3 || list.hasAttribute('data-show-all')) return;
     var expanded = false;
     var button = document.createElement('button');
     button.type = 'button';

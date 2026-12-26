@@ -793,7 +793,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-step--gate::before { background: var(--blue); }
 .eng-step--act::before { background: var(--blue-text); border-color: var(--blue-text); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-deep); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
-.eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); line-height: 1.15; }
+.eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; }
 .eng-step p { margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
 .systems-lead { max-width: 68ch; margin: -0.3rem 0 1rem; color: var(--ink-soft); font-size: var(--text-14); }
 .systems-stack--auth { grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr)); }

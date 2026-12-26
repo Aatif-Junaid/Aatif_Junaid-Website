@@ -190,12 +190,12 @@ body::before {
   border: 1px solid rgba(47, 127, 179, 0.48);
   border-radius: var(--radius-control);
   background: rgba(143, 205, 238, 0.17);
-  color: var(--blue-deep);
+  color: var(--blue-text);
   transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
 }
 .site-nav .nav-page--linkedin img { width: 16px; height: 16px; border-radius: 3px; }
 .site-nav .nav-page:hover {
-  color: var(--blue-deep); border-color: var(--blue-fill); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
+  color: var(--blue-text); border-color: var(--blue-fill); background: rgba(143, 205, 238, 0.28); transform: translateY(-1px);
 }
 
 @media (min-width: 769px) {
@@ -367,7 +367,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 /* every experience logo sits in one chip size, so the card headers share a left edge and the logos read at one scale */
 .tl-head .logo-chip { width: 7rem; }
 .tl-headtext { min-width: 0; }
-.tl-date { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--blue-deep); margin-bottom: 0.3rem; }
+.tl-date { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: var(--blue-text); margin-bottom: 0.3rem; }
 .tl-role { font-family: var(--serif); font-weight: 500; font-size: var(--text-24); line-height: 1.15; }
 .tl-org { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.25rem; }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
@@ -551,7 +551,7 @@ a.dp-name:hover { color: var(--ink); }
 .toolkit { margin-top: clamp(1.8rem, 3.2vw, 2.6rem); padding-top: 1.6rem; border-top: 1px solid var(--line-strong); }
 .toolkit__groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.9rem; align-items: stretch; text-align: left; }
 .toolkit__group { min-width: 0; padding: 0.9rem 0.9rem 1rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.55); }
-.toolkit__group h3 { margin-bottom: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--blue-deep); font-family: var(--sans); font-size: var(--text-label); font-weight: 600; }
+.toolkit__group h3 { margin-bottom: 0.55rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--line); color: var(--blue-text); font-family: var(--sans); font-size: var(--text-label); font-weight: 600; }
 .toolkit__list { display: grid; gap: 0.2rem; }
 .tool-row { display: flex; align-items: center; gap: 0.6rem; min-height: 40px; padding: 0.2rem 0; border-radius: var(--radius-inner); color: var(--ink); font-size: var(--text-14); font-weight: 500; line-height: 1.15; transition: background 0.2s ease; }
 .tool-row .tool-chip__logo { width: 30px; height: 30px; }
@@ -588,7 +588,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-points strong { color: var(--ink); font-weight: 600; }
 .eng { margin-top: 1.6rem; }
 .eng-track { padding: 1.1rem 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.34); }
-.eng-track__label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.1rem; color: var(--blue-deep); font-size: var(--text-micro); font-weight: 600; }
+.eng-track__label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.1rem; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
 .eng-track__label img { width: 16px; height: 16px; filter: var(--logo-blue); }
 .eng-nodes { position: relative; }
 .eng-nodes ol { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 0.6rem; }
@@ -669,7 +669,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-more:hover { color: var(--blue-deep); }
 .eng-step::before { content: ""; position: absolute; left: calc(-1.7rem + 1px); top: 0.28rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
 .eng-step--gate::before { background: var(--blue); }
-.eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-deep); }
+.eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-text); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
 .eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; }
 .eng-step p { margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
@@ -685,7 +685,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-step summary { cursor: pointer; padding: 0.78rem 0; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; line-height: 1.4; }
 .eng-cols { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.5rem; }
 .eng-cols li { max-width: 100%; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--blue-deep); background: rgba(143, 205, 238, 0.2); padding: 0.1rem 0.4rem; border-radius: var(--radius-control); }
-.case-cta__sub { display: block; margin-top: 1.6rem; color: var(--blue-deep); font-size: var(--text-micro); font-weight: 600; }
+.case-cta__sub { display: block; margin-top: 1.6rem; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; }
 .case-cta__links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; margin-top: 0.6rem; }
 
 /* The running system itself, so the diagram above is provably not a mockup.
@@ -771,7 +771,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }
 .site-footer__socials { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.6rem; }
-.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-deep); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
+.footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-text); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
 .footer-social:hover { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); transform: translateY(-2px); }
 
 /* ---------- scroll reveal ---------- */
@@ -1425,7 +1425,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .hero__years { max-width: 72ch; margin-bottom: var(--space-2); color: var(--ink-soft); text-wrap: balance; }
 /* 769 to 1024px: the hero geometry sits beside the text, so the line keeps the body measure */
 @media (min-width: 769px) and (max-width: 1024px) { .hero__years { max-width: 56ch; } }
-.hero__proof-line { max-width: 56ch; color: var(--blue-deep); font-weight: 500; }
+.hero__proof-line { max-width: 56ch; color: var(--blue-text); font-weight: 500; }
 .hero--profile .hero__actions { margin-top: var(--space-6); }
 
 .selected-work { position: relative; z-index: 1; padding-top: var(--space-8); }

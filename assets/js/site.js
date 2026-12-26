@@ -89,7 +89,6 @@
   var motionButton = document.querySelector('.motion-toggle');
   if (motionButton) motionButton.addEventListener('click', function () {
     var paused = document.documentElement.classList.toggle('animations-paused');
-    motionButton.setAttribute('aria-pressed', String(paused));
     motionButton.textContent = paused ? 'Play the comet' : 'Pause the comet';
   });
 

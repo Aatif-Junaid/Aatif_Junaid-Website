@@ -14,7 +14,11 @@ default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; sty
 
 On deployment, align the Cloudflare header with this policy and retain `frame-ancestors 'self'`. Keep automatic Web Analytics injection and Zaraz off; the beacon is loaded from the page source, so injection would only duplicate it. See the [audit record](../security/privacy-accessibility-audit.md).
 
-## Preferred Sources button, September 24, 2026
+## Preferred Sources button removed, December 26, 2026
+
+The button, its script, and the wider home page policy were removed from `index.html` (owner decision). All eight styled pages carry the same meta policy again, the one in the privacy update above, and the Cloudflare header already matches it plus `frame-ancestors 'self'`. No Cloudflare change is needed for the policy. The section below is kept for history only; do not apply it.
+
+## Preferred Sources button, September 24, 2026 (superseded)
 
 `index.html` loads Google's Preferred Sources button, so that one page carries a wider policy than the other eight:
 
@@ -75,6 +79,16 @@ _github-pages-challenge-Aatif-Junaid.aatifmulla.me
 ```
 
 Do not delete that record when tidying DNS. Removing it lets the verification lapse. It is the only purpose that hostname serves, so it looks disposable and is not.
+
+## State observed on 2026-12-26
+
+Checked from outside with public lookups and the GitHub API. Three statements elsewhere in this file no longer match what was found:
+
+- **Enforce HTTPS is off.** `repos/Aatif-Junaid/Aatif_Junaid-Website/pages` reports `https_enforced: false` and no Pages certificate, and the origin answers with GitHub's default `*.github.io` certificate. The "Resolved on 2026-08-23" paragraph below describes the earlier state.
+- **Plain HTTP is served.** `http://aatifmulla.me/` answers 200 with no redirect to HTTPS. HSTS only protects a visitor who has already loaded the site over HTTPS. The fix is in Cloudflare: turn on Always Use HTTPS.
+- **The `n8n` record no longer exists.** `n8n.aatifmulla.me` returns NXDOMAIN, so the notes about keeping that record DNS-only are history.
+
+Nothing was changed in Cloudflare, DNS, or GitHub settings. These are the owner's to settle; update this section when they are.
 
 ## GitHub Pages origin certificate
 

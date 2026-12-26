@@ -37,7 +37,7 @@ ADA Title III applicability depends on the business and service context. WCAG 2.
 | `assets/logos/tools/` | Existing README identifies Simple Icons, gilbarbara/logos, devicon, vscode-icons, and vendor favicons | Preserve collection licenses and attribution; collection licenses do not grant trademark endorsement rights |
 | `assets/logos/tools/excel.svg` | README identifies vscode-icons, CC BY 4.0 | Credit vscode-icons with source and license; disclose styling transformations |
 | Employer, university, PMI and vendor marks | Used to identify named organizations | Confirm each brand's usage conditions; nominative purpose alone is not a universal permission |
-| `assets/evidence/*.jpg` | Screenshots of Aisepedia pages | Confirm permission to reproduce the pages, portraits and quotations, or replace with outbound links |
+| `assets/evidence/*.webp` | Screenshots of Aisepedia pages | Confirm permission to reproduce the pages, portraits and quotations, or replace with outbound links |
 | `assets/headshot.jpg`, `og-image.jpg` | Existing portfolio assets | Confirm photographer/designer license; being the pictured person does not establish copyright ownership |
 | AM mark, hero geometry, proof icons | Existing design assets; some supplied by the owner or generated during design work | Retain source/provenance and confirm any third-party inputs; do not assert exclusive rights without evidence |
 | `assets/media/gtm-lifecycle-engine.mp4` and poster | Existing workflow demonstration | Confirm recording rights and review every frame for private records, credentials or third-party confidential material |

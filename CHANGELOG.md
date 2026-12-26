@@ -21,6 +21,13 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- S-14: the secret scanner in CI ran version 3.97.0 inside a wrapper pinned to 3.100.1. The scanner version is now 3.100.1, the same release as the pinned wrapper. It stays pinned.
+- V-30, F-06: the design guide disagreed with itself, and with the site as built, in five places. Each statement now matches what is built: body line spacing 1.6, the name size formula, item titles at weight 500, 8px button corners with no pills, and full-width text on a card without tiles. It also records that the three column lists under Three Google Sheets tabs stay folded. Document only.
+- S-18: three statements in the runbooks no longer matched reality. The deployment runbook said to push to `main` and that pull requests were optional; it now describes the pull-request flow the ruleset requires. The security-headers runbook gains a dated note: Enforce HTTPS is off, plain HTTP is served without a redirect, and the `n8n` record no longer exists. Documents only.
+- P-13 (part): the Acharya logo file was 256px for a 30px slot. It is now 120px, four times the size shown, and 4 KB smaller. It looks the same. The two evidence screenshots could not be re-exported larger, because the originals are not in the repository.
+- P-14: the event photo (three sizes), the workflow video still, and the two evidence screenshots are saved as WebP at quality 80 in place of JPEG. Field program loads about 47 KB less, Selected work up to 83 KB less once its folds are opened, and GTM workflows 30 KB less. Measured similarity to the originals is 0.97 to 0.99 (1.0 is identical). Same dimensions, same pictures.
+- S-12 (first half): the seven inline `style="..."` attributes on the homepage and GTM workflows moved into the stylesheet, so no page carries a style attribute any more. Nothing looks different. This is what would let the security policy drop its inline-style allowance later, together with the Cloudflare header.
+- P-06: GTM workflows downloaded 41 small icons that sit inside closed folds before anyone opened them. They are now lazy-loaded, so they load when a fold is opened. About 20 fewer requests and 42 KB less on first load.
 - F-01: in Safari, clicking or tapping a link to a section (Experience, Education, Contact, the Selected work index rows) drew a 3px blue ring round the whole section. A section or card that only receives focus from such a link no longer shows a ring. Links, buttons, and other controls keep theirs, and focus still moves to the section, so the next Tab continues from there.
 - X-02: between 861 and 977px wide (including large phones held sideways) the homepage header wrapped to two rows, 109px tall. It now shows the mark without the name up to 980px, as it already did up to 860px, so the header stays one 68px row.
 - V-03: links and other small blue text are darker, `#226aa0` to `#194e76` (same hue, lightness 38% to 28%). Contrast on paper goes from 4.93:1 to 7.49:1. Filled buttons and workflow markers keep `#226aa0` through a new `--blue-fill` token, so they look the same. Because the new link blue is as dark as the deep blue it used to turn to on hover, a text link now turns to the main ink on hover.
@@ -159,6 +166,29 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-13 (rest): with Reduce transparency on, the diagram tracks, workflow steps, toolkit groups, tool chips, phone folds, and the outline buttons in the page heroes stayed see-through. They now get the same solid backing as the cards. Two flat items that the setting had wrongly filled, the contact intro and the evidence figures, are flat again. Filled buttons stay blue.
+- V-20, A-08: on Selected work the keyboard focus ring on the quote author name lost its left edge, clipped by the quote block. The block no longer clips, so the whole ring shows.
+- A-02: if a reader widens text spacing (a standard accessibility setting), the five rows at the top of Selected work were cut off with an ellipsis on phones. They now wrap to a second line in that case. At normal spacing they are still five single-line rows.
+- V-25: on phones, text in the toolkit groups on GTM workflows sat 8px from the group border. It now sits 13px in. At 375 wide one tool name wraps to a second line, as it already did at 360 wide.
+- V-21: on touch screens wider than a phone (a phone held sideways, a tablet), the contact links, the quote author link, the archive links, the repository chips, and one small logo chip were under the 44px target size. They are 44px there now. Mouse screens are unchanged.
+- V-19: on desktop the Selected work title on the homepage sat 24px above its cards, half the 48px every other section uses. It now sits 48px above them. Experience starts 24px lower as a result.
+- V-18: on phones, buttons were 44px tall on the homepage hero, Selected work, and GTM workflows, and 48px on the other pages. The design guide says 48px, and all are now 48px.
+- V-17: on desktop, buttons were the same height but had two different side paddings (16px on the homepage hero, Selected work, and GTM workflows; 22.4px on the homepage contact button, Field program, and the error page). All now use 8px by 16px, so those three are a little narrower.
+- V-23, A-14: the underline under text links is the cue for readers who cannot rely on colour, and it was very faint (1.48:1 against the page). It now uses the accent blue, 3.7:1, on every text link.
+- X-05, A-04: in Windows High Contrast mode the list bullets vanished and the "Show more" controls looked like plain text. Bullets are now drawn in the system text colour and those controls are underlined in that mode. No change for anyone else.
+- X-09: between 769 and 806px wide the GTM workflows header wrapped to two rows. From 769 to 810px every page now shows the mark without the name, as the homepage does up to 980px, so the header stays one row.
+- V-22: two line spacings on phones sat outside the documented set. The Selected work row titles go from 1.25 to 1.15, the heading value, and tool names that wrap to two lines go from 1.15 to 1.4, the compact-label value.
+- V-11: on phones the three Selected work rows on the homepage were 9.6px apart. Neighbouring targets should be 12px apart, so the gap is now 12px.
+- A-06: when the Tab key scrolled the page, a focused item could land flush with the bottom of the window and lose the bottom edge of its focus ring. The page now keeps 16px below it.
+- A-10: on phones the two "Show more" buttons on the Quantum and Peepal cards had the same name. Each is now described by its role title, so a screen reader can tell them apart. The visible words are unchanged.
+- A-09: the comet control changed both its label and its pressed state, so a screen reader said "Play the comet, pressed". It now changes only its label, "Pause the comet" or "Play the comet". The comet itself is untouched. `site.js?v=19`, `homepage.js?v=36`.
+- A-13: the header menu label on six pages ended in "navigation", a word screen readers already announce, so it was heard twice. The labels are now "Selected work", "Article", and "Site".
+- A-12: two links on Selected work both read "Archived page (original site offline)" but go to different pages. Screen readers now hear which is which: "...: Aisepedia design partner page" and "...: PMM 2.0 event page". The visible words are unchanged.
+- E-15: three links on the homepage were written without the leading slash every other internal link uses. They point to the same places as before.
+- E-12: three optional sharing tags are now on every page: `og:site_name` ("Aatif Junaid Mulla"), `og:locale` (`en_US`), and `twitter:image:alt`, which repeats the existing image description.
+- E-10: the description of the sharing image used a vertical bar on three pages and a comma on five. All eight use the comma form, "Aatif Junaid Mulla, GTM & Enterprise Growth".
+- E-13: Field program and GTM workflows are shared as articles but carried no article dates. Each now has `article:published_time` and `article:modified_time`, with the same values as its structured data.
+- E-08: the profile data on the homepage now carries a "date created", 2026-06-22, the day the page was first committed, beside its "date modified". Search engines ask for both.
 - E-07: on Field program and GTM workflows the publisher was described as a separate person with no identifier. It now carries the same `@id` as the author and the homepage profile, so search engines read one person, not two.
 - E-06: the structured data gave the site address as `https://aatifmulla.me` in seven places, while the canonical address and the sitemap use `https://aatifmulla.me/`. All seven now end with the slash.
 - E-05: on Field program and GTM workflows the breadcrumb sat on the article itself, where search engines do not read it. It now sits on the page node (`mainEntityOfPage`), unchanged.
@@ -231,6 +261,9 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- P-10 (rest): fourteen files that no page, stylesheet, or script references: two unused event photos (249 KB), an old Peepal logo, eight `proof-*` images, `am-mark-flat.svg`, `codex.svg`, and `mobile-proof-sequence.css`. About 270 KB less in the published site. No page loaded them, so nothing looks or loads differently.
+- P-05: 161 stylesheet rules and one animation that no page uses any more (old hero, carousel, event strip, promotion list, and similar). The stylesheet goes from 116 KB to 100 KB, about 2.8 KB less on the wire for every page. This includes the one-time "glint" across the hero name, which had not run since the hero became a profile card; the design guide no longer describes it. Nothing looks different: 54 full-page screenshots, with folds closed and open, are pixel-identical before and after.
+- S-04: the Google Preferred Sources button is gone from the homepage, with its script and the wider security policy that page carried for it. The response header had blocked the button since it was added, so no visitor ever saw it. The privacy page loses the paragraph that described it and its "Last updated" line now reads December 26, 2026. The homepage loads nothing from Google. `site.css?v=135`.
 - P-10 (part): the three Poppins font files and their licence notice. No stylesheet, page, or script has referenced them since the 2026-11-04 homepage design was replaced, so no visitor ever downloaded them; they were 24 KB of unused files on the public site.
 - `AI.md` and `docs/ai/`, whose content duplicated the README, `AGENTS.md`, and `docs/development.md` and had gone stale.
 

@@ -102,7 +102,6 @@ ok("external links use noopener")
 # privacy.html. Adding to this list is a deliberate act, not a formality.
 REVIEWED_EMBEDS = (
     "static.cloudflareinsights.com/beacon.min.js",   # cookieless page-view beacon
-    "news.google.com/swg/js/v1/publisher.js",        # Google Preferred Sources button, home page only
 )
 
 # Portfolio privacy boundary and accessible image alternatives.

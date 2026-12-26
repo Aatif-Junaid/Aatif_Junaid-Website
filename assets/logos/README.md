@@ -7,7 +7,6 @@ The AM mark is the approved Aatif Junaid Mulla monogram. The A is the outer fram
 | File | Use it for | Do not use it for |
 | --- | --- | --- |
 | `am-mark-glossy.svg` | Website headers, hero surfaces, presentations, social graphics, and other large digital placements | Very small marks, black-and-white print, stamps, or laser engraving |
-| `am-mark-flat.svg` | Documents, black-and-white print, stamps, laser engraving, embroidery, and small digital placements | Surfaces where the glossy web finish is part of the intended visual treatment |
 
 Both are vector SVGs with a 128 by 128 viewbox. They are resolution-independent, so they can be used at high resolution without raster upscaling.
 

@@ -38,6 +38,7 @@
       fold.appendChild(close);
       function sync() { close.hidden = !fold.open || fold.offsetHeight < window.innerHeight * 0.7; }
       fold.addEventListener('toggle', sync);
+      window.addEventListener('resize', sync);
       close.addEventListener('click', function () {
         fold.open = false;
         summary.scrollIntoView({ block: 'center', behavior: 'instant' });

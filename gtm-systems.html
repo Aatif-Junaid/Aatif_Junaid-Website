@@ -87,7 +87,7 @@
   <a class="skip-link" href="#top">Skip to content</a>
 
   <!-- Generic stroke icons for the engine diagram. Brand marks live in assets/logos/tools/. -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <svg class="svg-sprite" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="ei-filter" viewBox="0 0 24 24"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5z"/></symbol>
     <symbol id="ei-check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 7"/></symbol>
     <symbol id="ei-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></symbol>
@@ -156,7 +156,7 @@
       <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with disconnected LinkedIn and HubSpot integrations.">
         <div class="eng-track">
           <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1 &middot; Intake to approval queue</span>
-          <div class="eng-nodes" style="--n: 5">
+          <div class="eng-nodes eng-nodes--5">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. 3 items a run.</small></li>
@@ -177,7 +177,7 @@
 
         <div class="eng-track">
           <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check, email, log</span>
-          <div class="eng-nodes" style="--n: 7">
+          <div class="eng-nodes eng-nodes--7">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
               <li class="eng-node"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path d="M12 12V6.5"/></svg></span><strong>Schedule check</strong><small>Reads the queue every 5 minutes.</small></li>
@@ -216,7 +216,7 @@
             <li class="eng-step"><span class="eng-step__type">Limit &middot; 3</span><strong>Limit Demo Intake</strong><p>Enough to prove the loop, small enough to watch in one recording.</p></li>
             <li class="eng-step"><span class="eng-step__type">Set</span><strong>Normalize GTM Signal</strong><p>Link becomes <code>source_url</code>, title becomes <code>topic</code>, the date is cut to YYYY-MM-DD, and every row is stamped <code>source_quality</code> High, <code>source_verified</code> Yes, <code>status</code> New.</p></li>
             <li class="eng-step"><span class="eng-step__type">Remove Duplicates</span><strong>Deduplicate Signals</strong><p>Keyed on <code>source_url</code>. One signal cannot draft twice in a run.</p></li>
-            <li class="eng-step eng-step--gate"><span class="eng-step__type"><svg aria-hidden="true" width="12" height="12" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round"><use href="#ei-filter"/></svg>If</span><strong>Require Named Source</strong><p>source_url, summary, company, and source_quality must exist, status must be New, and source_verified must be Yes. The false branch runs Log Suppressed Signal, which writes a <code>source_rejected</code> row to the log. Nothing is dropped silently.</p></li>
+            <li class="eng-step eng-step--gate"><span class="eng-step__type"><svg class="icon-line" aria-hidden="true" width="12" height="12"><use href="#ei-filter"/></svg>If</span><strong>Require Named Source</strong><p>source_url, summary, company, and source_quality must exist, status must be New, and source_verified must be Yes. The false branch runs Log Suppressed Signal, which writes a <code>source_rejected</code> row to the log. Nothing is dropped silently.</p></li>
             <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Save Source Evidence</strong><p>Append or update on <code>source_signals</code>, matched on source_url. The evidence row exists before the model runs.</p></li>
             <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/anthropic.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LLM chain</span><strong>AI Model</strong><p>Claude Opus 5 through the Anthropic chat model subnode. The prompt passes only the normalized fields, forbids invented facts, and requires a citation with the source name and URL. A structured output parser forces a 16-field JSON shape.</p></li>
             <li class="eng-step"><span class="eng-step__type">Code</span><strong>Draft From Cited Inputs</strong><p>Flattens the parsed output into one row per draft, with channel LinkedIn, confidence High, and approval_status Pending as the defaults.</p></li>
@@ -288,8 +288,8 @@
 
       <div class="eng" role="group" aria-label="The Aiseberg lifecycle loop: acquisition automated across n8n, HubSpot, and Calendly; activation instrumented as an eight-stage funnel with 11 events; engagement diagnosed through 12 abandonment stages mapped to recovery actions; retention measured with 22 lifecycle KPIs; recovery actions feed the next cycle.">
         <div class="eng-track">
-          <span class="eng-track__label"><svg aria-hidden="true" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><use href="#ei-loop"/></svg>The Aiseberg lifecycle loop</span>
-          <div class="eng-nodes" style="--n: 4">
+          <span class="eng-track__label"><svg class="icon-line icon-line--round" aria-hidden="true" width="16" height="16"><use href="#ei-loop"/></svg>The Aiseberg lifecycle loop</span>
+          <div class="eng-nodes eng-nodes--4">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>9 lifecycle emails across n8n, HubSpot, and Calendly.</small></li>

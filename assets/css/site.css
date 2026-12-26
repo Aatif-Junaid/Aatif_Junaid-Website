@@ -1836,3 +1836,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (prefers-reduced-motion: reduce) {
   .site-nav .nav-page:hover, .hero__actions .btn.btn--hero-profile:hover, .case-page--wide .case-hero__actions .btn:hover { transform: none; }
 }
+
+/* ---------- former inline styles, 2026-12-26 ----------
+   Kept in the stylesheet so no page needs a style attribute. */
+.svg-sprite { position: absolute; }
+.eng-nodes--4 { --n: 4; }
+.eng-nodes--5 { --n: 5; }
+.eng-nodes--7 { --n: 7; }
+.icon-line { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.icon-line--round { stroke-linecap: round; }

@@ -17,6 +17,9 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- Shorter homepage on phones (Aatif, 2026-12-26, "Shorten it"). At 360 wide the page goes from 9.5 screens to 8.4 (7,636px to 6,738px) and Experience starts 0.5 screens sooner. Desktop is unchanged. `homepage.js?v=35`.
+  - Selected work: three title rows, no description. Each case page carries the detail.
+  - Quantum and Peepal: the card opens as its header and first row of numbers; the description, bullets, and third number sit behind Show more. Lab0, Aiseberg, and POLITICO stay open, and EnCloudEn was already one row.
 - Phone fixes three to five from the audit (Aatif, 2026-12-26, "Apply 3 to 5"). Desktop is unchanged. `site.css?v=131`, `site.js?v=17`.
   - Reading text: the role description on each Experience card goes from 14px soft grey to 16px in the main ink; bullets, Education points, Selected work card copy, and the approach lines read in the main ink. Dates, company lines, and number labels stay 14px and soft. The homepage grows by 74px at 360 wide.
   - Header: 68px to 56px on phones. The homepage gains a Contact chip before LinkedIn; under 481px the page chips read Workflows and Work so all four fit one row (LinkedIn still drops under 350px).

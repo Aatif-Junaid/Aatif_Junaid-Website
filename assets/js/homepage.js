@@ -642,3 +642,35 @@
     if (phone.addEventListener) phone.addEventListener('change', apply); else phone.addListener(apply);
   });
 })();
+
+(function () {
+  // Older roles: on phones a card marked data-phone-fold opens as its header and
+  // first row of numbers, with the rest behind Show more. Without this script the
+  // card renders in full.
+  var phone = window.matchMedia('(max-width: 768px)');
+  var items = document.querySelectorAll('.tl-item[data-phone-fold]');
+  if (!items.length) return;
+  items.forEach(function (item) {
+    var card = item.querySelector('.tl-card');
+    if (!card) return;
+    var expanded = false;
+    var button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tl-more tl-more--card';
+    card.appendChild(button);
+    function apply() {
+      var fold = phone.matches;
+      button.hidden = !fold;
+      card.classList.toggle('is-folded', fold && !expanded);
+      button.setAttribute('aria-expanded', String(expanded));
+      button.textContent = expanded ? 'Show less' : 'Show more';
+    }
+    button.addEventListener('click', function () {
+      expanded = !expanded;
+      apply();
+      if (!expanded) button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
+    apply();
+    if (phone.addEventListener) phone.addEventListener('change', apply); else phone.addListener(apply);
+  });
+})();

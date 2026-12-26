@@ -1290,8 +1290,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   outline: 3px solid var(--blue-deep);
   outline-offset: 4px;
 }
-/* a section or card that only receives focus from a link to it shows no ring; controls keep theirs */
-[tabindex="-1"]:focus-visible { outline: none; }
 /* a focused card keeps its own corners; the generic ring radius is for links and controls */
 .tile:focus-visible { border-radius: var(--radius-card); }
 /* fallback for engines without :focus-visible support */

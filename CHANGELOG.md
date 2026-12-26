@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-08: the profile data on the homepage now carries a "date created", 2026-06-22, the day the page was first committed, beside its "date modified". Search engines ask for both.
 - E-07: on Field program and GTM workflows the publisher was described as a separate person with no identifier. It now carries the same `@id` as the author and the homepage profile, so search engines read one person, not two.
 - E-06: the structured data gave the site address as `https://aatifmulla.me` in seven places, while the canonical address and the sitemap use `https://aatifmulla.me/`. All seven now end with the slash.
 - E-05: on Field program and GTM workflows the breadcrumb sat on the article itself, where search engines do not read it. It now sits on the page node (`mainEntityOfPage`), unchanged.

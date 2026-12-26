@@ -26,7 +26,7 @@ Cloudflare and aatifmulla.me
 | `assets/css/site.css` | Shared visual system and responsive behavior |
 | `assets/js/site.js` | Footer year and shared in-page navigation behavior |
 | `assets/js/playbook.js` | Play focus behavior on the playbook page |
-| `assets/js/homepage.js` | Homepage-only canvas, timeline, carousel, and reveal behavior |
+| `assets/js/homepage.js` | Homepage-only canvas, timeline, and reveal behavior |
 | `assets/` media | Headshot, organization logos, and public case-study evidence |
 | `DESIGN.md` | Permanent visual direction, component, motion, and accessibility rules |
 | Root media | Social image, icons, and public resume required at stable URLs |

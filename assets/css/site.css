@@ -1634,7 +1634,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-study__grid--even { grid-template-columns: minmax(0, 1fr); }
   .activation-result { align-items: flex-start; }
   /* four footer links as two rows of two, not three and an orphan */
-  .site-footer__pages { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; row-gap: 0; }
+  .site-footer__pages { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; row-gap: 0.75rem; }
   .dp-slide blockquote { text-wrap: pretty; }
 }
 /* event and policy titles: two balanced lines on desktop, on the type scale on phones */

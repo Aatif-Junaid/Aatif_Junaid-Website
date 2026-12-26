@@ -1828,6 +1828,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   /* the event hero role sentence reads in the main ink, like other phone descriptions */
   #overview .case-hero__context { color: var(--ink); }
+  /* 56px including the hairline: 44px chips, 5.5px above and below, 1px line */
+  .site-header { padding-top: 5.5px; padding-bottom: 5.5px; }
 }
 /* reduced motion: the chip and hero button lifts that later rules reintroduced */
 @media (prefers-reduced-motion: reduce) {

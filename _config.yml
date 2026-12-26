@@ -1,3 +1,16 @@
 # GitHub Pages builds this repository with Jekyll, which skips folders that start with a dot.
-# The only thing this file does is include .well-known so security.txt is published.
+# include: publishes .well-known so security.txt is served.
 include: [".well-known"]
+# exclude: keeps repository-internal documents and scripts off the public site. They stay
+# readable in the repository on GitHub. LICENSE and the font and logo credit files are
+# still published, because they travel with the assets they describe.
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - CHANGELOG.md
+  - CONTRIBUTING.md
+  - DESIGN.md
+  - README.md
+  - SECURITY.md
+  - docs
+  - scripts

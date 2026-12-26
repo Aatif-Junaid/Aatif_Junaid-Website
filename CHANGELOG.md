@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-08: on phones the role sentence in the Field program hero was 14px soft grey over five lines. It now reads in the main ink, like the other phone descriptions.
 - V-07: on desktop the role descriptions on the Aiseberg, POLITICO, Quantum, and Peepal cards ran 84 to 93 characters a line. They now keep the 56ch measure, like the bullets under them. The Lab0 card, which has no tiles, is unchanged.
 - V-06: the single quote on Selected work ran to 94 characters a line and ended on one word. Its column is 32rem instead of 40rem, about 70 characters a line.
 - V-05: between 1001 and 1024px wide the hero years line ran under the hero geometry, where its contrast fell to 3.66:1 in places. In that band it now keeps the 56ch measure and wraps before the drawing.

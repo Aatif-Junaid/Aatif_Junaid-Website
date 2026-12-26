@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- F-113 (decision D7, Aatif 2026-12-26: keep Cloudflare's automatic beacon): the homepage no longer carries its own Web Analytics tag. Cloudflare already adds one to every page at the edge, so the homepage was loading the script twice and its visits were counted under a different property from the rest of the site. After this, every page loads one beacon and all visits land in one property. The security-headers runbook records the decision.
 - DESIGN.md and docs/architecture.md no longer describe components whose styles were deleted with the unused rules: carousel arrows, the event strip, the contact photo and fold thumbnails. The label ink `--blue-ink` is recorded as defined but unused (D4).
 - DESIGN.md: the accessibility line about always seeing focus now states the one exception, a section reached through an in-page link, which takes focus without a ring (D3).
 - DESIGN.md now names four blues, not three: the fill blue used by filled buttons since the contrast change is listed, and the note says links are told apart by their underline (D1).
@@ -169,6 +170,18 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-112: wording corrected after an independent re-test of this branch: a stylesheet comment and a DESIGN.md sentence said the policy pages carry one more header chip (they carry a wider one), and two entries above gave slightly off figures.
+- F-111: two header statements in DESIGN.md corrected after review: the header LinkedIn chip hides at 358px and under on the policy and 404 pages, and the one-row promise is stated for the default text size only (the row still wraps when the browser text size is raised).
+- F-110: DESIGN.md said the header shows the mark alone only on phones. It now records the two desktop ranges as well (homepage up to 1000px, other pages up to 820px).
+- F-109: two stylesheet comments still described the colours from before the contrast change (the button fill token and the link underline). Comments only.
+- F-108: where a browser shows a classic scrollbar (the default on Windows), the page is about 15px narrower than the width the stylesheet tests, so the homepage header still wrapped to two rows from 981 to 996px, and at 769 to 772px; GTM workflows wrapped at 811 to 812px. The homepage now shows the mark alone up to 1000px (was 980px), the other pages up to 820px (was 810px), and the homepage row is slightly tighter from 769 to 790px. One 68px row at every width from 769px up, with and without a scrollbar.
+- F-107: in Windows High Contrast, the Gmail and n8n marks in the workflow diagram on GTM workflows vanished (white on white), because their blue fill is removed in that mode while the marks stayed forced to white. They now show in their own colours there. Nothing changes outside that mode.
+- F-106: the name link in the footer showed no change on hover, because its hover colour was the colour it already had. It now darkens to ink like the other text links.
+- F-105: with Reduce transparency on, the "See the workflow" button at the top of GTM workflows stayed see-through while the button beside it turned solid. It is now solid too. Filled buttons keep their blue.
+- F-104: the phone header wrapped to two rows (108 to 112px tall) at a few uncommon widths: 361 to 372px on the policy and 404 pages, 361 to 367px on the homepage, and 350 to 358px on the policy pages. The tighter chip spacing now applies up to 372px, and the policy pages drop the LinkedIn chip from the header at 358px and under (it stays in the footer). The header is 56px at every width from 308px up on all eight pages.
+- F-103: on Selected work, between 601 and 768px wide (a tablet upright, a phone sideways), the two quotes still ran up to 94 characters a line. They now keep the same 32rem column as on desktop, at most 76 characters. Line breaks on phones under 600px are unchanged. `site.css?v=136`.
+- F-102 (revert of P-03): the preload for the homepage hero drawing is removed. Safari's engine did not reuse it for the lazy image, so it fetched the drawing twice and logged a warning, and Firefox logged a warning on phones. The drawing loads as it did before the last pass.
+- F-101: the Acharya logo was made smaller in the last pass but kept the same address, so the edge cache went on serving the old 256px file. Its address now carries `?v=2`, so visitors get the 120px file.
 - V-13 (rest): with Reduce transparency on, the diagram tracks, workflow steps, toolkit groups, tool chips, phone folds, and the outline buttons in the page heroes stayed see-through. They now get the same solid backing as the cards. Two flat items that the setting had wrongly filled, the contact intro and the evidence figures, are flat again. Filled buttons stay blue.
 - V-20, A-08: on Selected work the keyboard focus ring on the quote author name lost its left edge, clipped by the quote block. The block no longer clips, so the whole ring shows.
 - A-02: if a reader widens text spacing (a standard accessibility setting), the five rows at the top of Selected work were cut off with an ellipsis on phones. They now wrap to a second line in that case. At normal spacing they are still five single-line rows.

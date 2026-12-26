@@ -272,7 +272,7 @@ body::before {
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-/* --blue-text, not --blue: white on var(--blue) is 4.37:1 and fails AA. */
+/* --blue-fill, not --blue: white on var(--blue) is 4.37:1 and fails AA. */
 .btn--primary { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); }
 .btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
 .btn:not(.btn--primary):hover { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
@@ -369,7 +369,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-role { font-family: var(--serif); font-weight: 500; font-size: var(--text-24); line-height: 1.15; }
 .tl-org { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.25rem; }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
-/* text links carry a sky underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */
+/* text links carry an underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */
 .tl-link, a.dp-name, .case-readmore a, .contact-list a {
   text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;
@@ -762,7 +762,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 .site-footer__pages a, .site-footer__identity a, .legal-links a { transition: color 0.2s ease; }
 .site-footer__pages a:hover { color: var(--ink); }
-.site-footer__identity a:hover { color: var(--blue-deep); }
+.site-footer__identity a:hover { color: var(--ink); }
 /* the page you are on: plain ink, not a link colour */
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
 .site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }
@@ -812,12 +812,14 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
     right: calc(-1 * var(--gutter)); width: 58%; margin: 0;
   }
 }
-/* Nav labels stay on one line. Up to 980px the homepage's seven header items and the full name do
+/* Nav labels stay on one line. Up to 1000px the homepage's seven header items and the full name do
    not fit side by side, so its header shows the mark alone there, as it does on phones. */
 .site-nav a { white-space: nowrap; }
-@media (min-width: 769px) and (max-width: 980px) { .site-header--home .wordmark__name { display: none; } }
-/* 769 to 810px: the other pages show the mark alone too, so their chips stay on one row */
-@media (min-width: 769px) and (max-width: 810px) { .site-header .wordmark__name { display: none; } }
+@media (min-width: 769px) and (max-width: 1000px) { .site-header--home .wordmark__name { display: none; } }
+/* 769 to 820px: the other pages show the mark alone too, so their chips stay on one row */
+@media (min-width: 769px) and (max-width: 820px) { .site-header .wordmark__name { display: none; } }
+/* the first few pixels of the desktop layout, where a classic scrollbar or a touch screen leaves the homepage row short */
+@media (min-width: 769px) and (max-width: 790px) { .site-header--home { gap: 0.625rem; } }
 /* Phones and portrait tablets: no hexagon field; the hero is the text alone. */
 @media (max-width: 768px) { .hero__geometry { display: none; } }
 @media (max-width: 900px) {
@@ -868,7 +870,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-dot { visibility: hidden; }
   .tl-item { padding-left: 0; }
   .tl-points li, .tl-desc { max-width: 100%; }
-  .dp-slide { flex: 0 0 100%; min-width: 100%; }
+  .dp-slide { flex: 0 0 100%; min-width: 0; max-width: 32rem; }
   
 
   .edu-grid { grid-template-columns: 1fr; gap: var(--space-6); }
@@ -1324,7 +1326,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-study .systems-subhead { font-size: var(--text-18); }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 372px) {
   .site-header { column-gap: 8px; padding-inline: 8px; }
   .site-nav { gap: 8px; }
   .site-nav .nav-page { padding-inline: 0.3125rem; }
@@ -1480,6 +1482,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 /* below 350px three chips cannot share the row; LinkedIn stays in the hero and the footer */
 @media (max-width: 349px) { .site-nav .nav-page.nav-page--linkedin { display: none; } }
+/* the policy pages show the wider Selected work chip where the others show Home, so theirs goes at 358px */
+@media (max-width: 358px) { .site-header--utility .site-nav .nav-page.nav-page--linkedin { display: none; } }
 
 /* ---------- refinement pass, 2026-12-15 ---------- */
 /* policy pages: the first paragraph sits one section gap under the date line, not two */
@@ -1711,6 +1715,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (forced-colors: active) {
   .tl-points li::before, .edu-card__points li::before, .eng-points li::before { forced-color-adjust: none; background: CanvasText; }
   .tl-more, .eng-more { text-decoration: underline; }
+  /* the filled diagram icons lose their fill here, so the white mark must go back to its own colours */
+  .eng-node--act .eng-node__icon img { filter: none; }
 }
 
 /* ---------- touch screens wider than a phone, 2026-12-26 ----------
@@ -1728,7 +1734,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (prefers-reduced-transparency: reduce) {
   .eng-track, .toolkit__group, .tool-chip,
   .hero__actions .btn.btn--hero-profile:where(:not(.btn--primary)),
-  .case-page--wide .case-hero__actions .btn:where(:not(.btn--primary)) { background: #f7f5f0; }
+  .case-page--wide .case-hero__actions .btn:where(:not(.btn--primary), .case-hero .btn--primary) { background: #f7f5f0; }
 }
 @media (prefers-reduced-transparency: reduce) and (min-width: 769px) { .systems-step { background: #f7f5f0; } }
 @media (prefers-reduced-transparency: reduce) and (max-width: 768px) { .fold:where(:not(.fold--play)) { background: #f7f5f0; } }

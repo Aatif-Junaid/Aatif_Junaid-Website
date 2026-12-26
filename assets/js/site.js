@@ -38,6 +38,7 @@
       fold.appendChild(close);
       function sync() { close.hidden = !fold.open || fold.offsetHeight < window.innerHeight * 0.7; }
       fold.addEventListener('toggle', sync);
+      window.addEventListener('resize', sync);
       close.addEventListener('click', function () {
         fold.open = false;
         summary.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -48,7 +49,9 @@
 
     // A link to something inside a closed fold opens that fold on arrival.
     function openForHash() {
-      var id = decodeURIComponent(window.location.hash.slice(1));
+      var id = '';
+      // A hash with broken percent-encoding is not a target; it must not stop the rest of this file.
+      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch (error) { return; }
       var target = id ? document.getElementById(id) : null;
       var fold = target ? target.closest('details') : null;
       if (!fold) return;

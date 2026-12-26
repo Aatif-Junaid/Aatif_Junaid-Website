@@ -17,6 +17,26 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- A-05: on Selected work one caption heading was a level 4 directly under a level 2. It now reports as level 3 to screen readers (`aria-level="3"`); it looks the same.
+- E-04: the error page carries `noindex, follow` again and no longer names itself as canonical. The tag was lost in a CSS cleanup on 2026-08-31, which left `/404.html` indexable under the title "Page Not Found".
+- V-13: with Reduce transparency on, the flat Education rows turned into filled boxes with the logo flush against the edge. They stay flat rows on hairlines, as they are for everyone else.
+- X-03: Safari before version 16 does not know `overflow-x: clip`, so the homepage could scroll sideways by 161 to 462px on desktop, where the hero drawing runs past the right edge. `overflow-x: hidden` now sits in front of it as the fallback; current browsers still use `clip`.
+- X-01: in Firefox and desktop Safari, between 769 and 1100px wide, the LinkedIn chip dropped to a second row, so the header was 109px tall instead of 68px on every page. The chip now has an explicit 44px width and the header is one row in all three engines.
+- V-15: between 769 and 999px wide the role titles on the Experience cards were sized fluidly, 18.5 to 23px, off the type scale. They are 24px there, as on wider screens. Phones keep 18px.
+- F-08: the phone header measured 57px, one more than the 56px in the design guide, because the hairline was added on top. It is 56px including the hairline.
+- V-16: with Reduce motion on, the header chips still lifted 1px and the hero buttons 2px on hover. They now stay still, like the other buttons.
+- V-14: the workflow step titles on GTM workflows asked for weight 700, which the Playfair file does not have. They now ask for 600, the weight already drawn, so no browser can synthesise a bold. No visible change in Chrome.
+- V-12: on phones the Selected work quote was indented 13.6px from the text above it, left over from when it had a frame. It now starts on the same edge as the card text.
+- V-10: on phones the two rows of footer page links touched (0px apart). They are 12px apart, the minimum between neighbouring targets.
+- V-09: on phones the section headings on the homepage and GTM workflows sat 24px above their content; the design rule is 32px. They now sit 32px above it. Selected work on the homepage and the event article keep their own 24px.
+- V-08: on phones the role sentence in the Field program hero was 14px soft grey over five lines. It now reads in the main ink, like the other phone descriptions.
+- V-07: on desktop the role descriptions on the Aiseberg, POLITICO, Quantum, and Peepal cards ran 84 to 93 characters a line. They now keep the 56ch measure, like the bullets under them. The Lab0 card, which has no tiles, is unchanged.
+- V-06: the single quote on Selected work ran to 94 characters a line and ended on one word. Its column is 32rem instead of 40rem, about 70 characters a line.
+- V-05: between 1001 and 1024px wide the hero years line ran under the hero geometry, where its contrast fell to 3.66:1 in places. In that band it now keeps the 56ch measure and wraps before the drawing.
+- V-04: the keyboard focus ring on the workflow video was cut off by its frame and could not be seen. It is now drawn inside the frame.
+- V-01: with the system setting Reduce transparency on, the filled Email me button (homepage and Field program) and the error page button showed a white label on a near-white fill, 1.09:1. The solid fallback no longer overrides the filled button, so the label is back on the blue at 5.77:1. `site.css?v=132`.
+- F-07: the Close control at the end of a long fold is re-checked when the screen is resized or rotated, not only when the fold opens.
+- F-02: a link whose hash has broken percent-encoding (for example `#%E0%A4%A`) no longer stops `site.js` on Selected work and GTM workflows. It used to throw, which left the workflow video paused and the header offset unset. `site.js?v=18`.
 - Shorter homepage on phones (Aatif, 2026-12-26, "Shorten it"). At 360 wide the page goes from 9.5 screens to 8.4 (7,636px to 6,738px) and Experience starts 0.5 screens sooner. Desktop is unchanged. `homepage.js?v=35`.
   - Selected work: three title rows, no description. Each case page carries the detail.
   - Quantum and Peepal: the card opens as its header and first row of numbers; the description, bullets, and third number sit behind Show more. Lab0, Aiseberg, and POLITICO stay open, and EnCloudEn was already one row.

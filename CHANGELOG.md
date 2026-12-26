@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-107: in Windows High Contrast, the Gmail and n8n marks in the workflow diagram on GTM workflows vanished (white on white), because their blue fill is removed in that mode while the marks stayed forced to white. They now show in their own colours there. Nothing changes outside that mode.
 - F-106: the name link in the footer showed no change on hover, because its hover colour was the colour it already had. It now darkens to ink like the other text links.
 - F-105: with Reduce transparency on, the "See the workflow" button at the top of GTM workflows stayed see-through while the button beside it turned solid. It is now solid too. Filled buttons keep their blue.
 - F-104: the phone header wrapped to two rows (108 to 112px tall) at a few uncommon widths: 361 to 372px on the policy and 404 pages, 361 to 367px on the homepage, and 350 to 358px on the policy pages. The tighter chip spacing now applies up to 372px, and the policy pages drop the LinkedIn chip from the header at 358px and under (it stays in the footer). The header is 56px at every width from 308px up on all eight pages.

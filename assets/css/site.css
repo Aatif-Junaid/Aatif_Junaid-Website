@@ -1713,6 +1713,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (forced-colors: active) {
   .tl-points li::before, .edu-card__points li::before, .eng-points li::before { forced-color-adjust: none; background: CanvasText; }
   .tl-more, .eng-more { text-decoration: underline; }
+  /* the filled diagram icons lose their fill here, so the white mark must go back to its own colours */
+  .eng-node--act .eng-node__icon img { filter: none; }
 }
 
 /* ---------- touch screens wider than a phone, 2026-12-26 ----------

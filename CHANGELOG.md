@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- X-01: in Firefox and desktop Safari, between 769 and 1100px wide, the LinkedIn chip dropped to a second row, so the header was 109px tall instead of 68px on every page. The chip now has an explicit 44px width and the header is one row in all three engines.
 - V-15: between 769 and 999px wide the role titles on the Experience cards were sized fluidly, 18.5 to 23px, off the type scale. They are 24px there, as on wider screens. Phones keep 18px.
 - F-08: the phone header measured 57px, one more than the 56px in the design guide, because the hairline was added on top. It is 56px including the hairline.
 - F-01: in Safari, clicking or tapping a link to a section (Experience, Education, Contact, the Selected work index rows) drew a 3px blue ring round the whole section. Sections and cards that only receive focus from such a link no longer show a ring; links, buttons, and other controls keep theirs.

@@ -868,7 +868,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-dot { visibility: hidden; }
   .tl-item { padding-left: 0; }
   .tl-points li, .tl-desc { max-width: 100%; }
-  .dp-slide { flex: 0 0 100%; min-width: 100%; }
+  .dp-slide { flex: 0 0 100%; min-width: 0; max-width: 32rem; }
   
 
   .edu-grid { grid-template-columns: 1fr; gap: var(--space-6); }

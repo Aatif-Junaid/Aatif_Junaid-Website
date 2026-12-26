@@ -194,6 +194,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- P-03 (speed, nothing removed): on desktop the largest element painted on the homepage is the hero drawing, which the browser only discovered after the stylesheet loaded. It is now preloaded from 769px up, so it starts with the fonts. Phones, which never show it, still never fetch it.
 - P-01: the three Poppins font files and their licence notice. No stylesheet, page, or script has referenced them since the 2026-11-04 homepage design was replaced, so no visitor ever downloaded them; they were 24 KB of unused files on the public site.
 - `AI.md` and `docs/ai/`, whose content duplicated the README, `AGENTS.md`, and `docs/development.md` and had gone stale.
 

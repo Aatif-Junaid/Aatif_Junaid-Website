@@ -953,6 +953,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
    not fit side by side, so its header shows the mark alone there, as it does on phones. */
 .site-nav a { white-space: nowrap; }
 @media (min-width: 769px) and (max-width: 980px) { .site-header--home .wordmark__name { display: none; } }
+/* 769 to 810px: the other pages show the mark alone too, so their chips stay on one row */
+@media (min-width: 769px) and (max-width: 810px) { .site-header .wordmark__name { display: none; } }
 /* Phones and portrait tablets: no hexagon field; the hero is the text alone. */
 @media (max-width: 768px) { .hero__geometry { display: none; } }
 @media (max-width: 900px) {

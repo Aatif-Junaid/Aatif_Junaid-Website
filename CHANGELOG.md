@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- The security-headers runbook records two Cloudflare settings changed on 2026-12-26: Always Use HTTPS is on (plain HTTP now redirects with a 301), and Minimum TLS Version is 1.2 (TLS 1.0 and 1.1 are refused). Document only.
 - F-113 (decision D7, Aatif 2026-12-26: keep Cloudflare's automatic beacon): the homepage no longer carries its own Web Analytics tag. Cloudflare already adds one to every page at the edge, so the homepage was loading the script twice and its visits were counted under a different property from the rest of the site. After this, every page loads one beacon and all visits land in one property. The security-headers runbook records the decision.
 - DESIGN.md and docs/architecture.md no longer describe components whose styles were deleted with the unused rules: carousel arrows, the event strip, the contact photo and fold thumbnails. The label ink `--blue-ink` is recorded as defined but unused (D4).
 - DESIGN.md: the accessibility line about always seeing focus now states the one exception, a section reached through an in-page link, which takes focus without a ring (D3).

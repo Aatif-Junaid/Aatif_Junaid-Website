@@ -1380,7 +1380,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 /* the last few responsive sizes, pinned to the scale */
 .case-hero__title { font-size: var(--text-48); line-height: 1.05; }
 .contact__lead, .contact-bubble .contact__lead, .activation-result span { font-size: var(--text-18); }
-.dp-slide blockquote { font-size: var(--text-16); }
+.dp-slide blockquote { font-size: var(--text-16); text-wrap: pretty; }
 .metric__num--text { font-size: var(--text-24); line-height: 1.15; }
 .toolkit__title { font-size: var(--text-32); }
 .contact-privacy { max-width: 56ch; }
@@ -1745,7 +1745,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .case-study > .activation-result { border-top: 0; padding-top: 0; margin-top: 1.5rem; }
 .case-study > .case-note { margin-top: 0.9rem; }
 .case-study > .case-readmore { margin-top: 0.2rem; }
-.dp-slide--solo { max-width: 40rem; margin-top: 1.4rem; }
+.dp-slide--solo { max-width: 32rem; margin-top: 1.4rem; }
 .case-study > .fold--play { margin-top: 1.5rem; border-top: 1px solid var(--line); border-radius: 0; }
 .case-study .fold--play .case-study__grid--even { align-items: start; }
 .case-study > .fold--play > summary { margin-top: 0; padding-top: 0.6rem; }

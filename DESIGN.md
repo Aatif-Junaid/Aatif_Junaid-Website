@@ -110,7 +110,7 @@ Other motion supports hierarchy or feedback only:
 - section anchors account for the sticky header
 - every meaningful image has alt text and explicit dimensions
 - decorative visuals are hidden from assistive technology
-- keyboard users can reach every action and always see focus
+- keyboard users can reach every action and always see focus on links, buttons, and controls (a section reached through an in-page link or the skip link takes focus without a ring)
 - browser zoom remains enabled
 - no horizontal page scroll at 375px
 - preserve semantic headings, skip links, and reduced-motion support

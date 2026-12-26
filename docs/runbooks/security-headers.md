@@ -85,7 +85,8 @@ Do not delete that record when tidying DNS. Removing it lets the verification la
 Checked from outside with public lookups and the GitHub API. Three statements elsewhere in this file no longer match what was found:
 
 - **Enforce HTTPS is off.** `repos/Aatif-Junaid/Aatif_Junaid-Website/pages` reports `https_enforced: false` and no Pages certificate, and the origin answers with GitHub's default `*.github.io` certificate. The "Resolved on 2026-08-23" paragraph below describes the earlier state.
-- **Plain HTTP is served.** `http://aatifmulla.me/` answers 200 with no redirect to HTTPS. HSTS only protects a visitor who has already loaded the site over HTTPS. The fix is in Cloudflare: turn on Always Use HTTPS.
+- **Plain HTTP now redirects.** Until the evening of 2026-12-26 `http://aatifmulla.me/` answered 200 with no redirect. Always Use HTTPS was turned on in Cloudflare (SSL/TLS, Edge Certificates) that evening: `http://aatifmulla.me/` answers 301 to `https://aatifmulla.me/`, and `http://www.aatifmulla.me/` reaches the apex over HTTPS in two hops. No redirect loop, because the origin does not force HTTPS itself (see the item above).
+- **Minimum TLS Version is 1.2.** Set in Cloudflare the same evening (it was the default, 1.0). A TLS 1.0 or 1.1 handshake is refused with a protocol version alert; 1.2 and 1.3 connect.
 - **The `n8n` record no longer exists.** `n8n.aatifmulla.me` returns NXDOMAIN, so the notes about keeping that record DNS-only are history.
 
 Nothing was changed in Cloudflare, DNS, or GitHub settings. These are the owner's to settle; update this section when they are.

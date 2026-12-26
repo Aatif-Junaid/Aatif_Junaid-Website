@@ -1144,7 +1144,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tool-chip { min-height: 44px; }
   /* gtm-systems: the toolkit table two tools per row, the engine copy at phone size */
   .toolkit__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-  .toolkit__group { padding: 0.6rem 0.45rem 0.65rem; }
+  .toolkit__group { padding: 0.6rem 0.75rem 0.65rem; }
   .toolkit__list { grid-template-columns: 1fr; gap: 0.05rem; }
   .tool-row { min-height: 40px; padding: 0.1rem 0; gap: 0.35rem; font-size: var(--text-14); line-height: 1.4; }
   .tool-row .tool-chip__logo { width: 26px; height: 26px; }

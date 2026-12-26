@@ -154,6 +154,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-06: the structured data gave the site address as `https://aatifmulla.me` in seven places, while the canonical address and the sitemap use `https://aatifmulla.me/`. All seven now end with the slash.
 - E-05: on Field program and GTM workflows the breadcrumb sat on the article itself, where search engines do not read it. It now sits on the page node (`mainEntityOfPage`), unchanged.
 - E-02: the structured data on Field program and GTM workflows said each page was last modified on 2026-11-27. Both were last edited on 2026-12-15, so `dateModified` now gives that edit time, in step with the sitemap.
 - X-07: the `case-studies.html` redirect stub has a viewport tag, so a phone that shows it for a moment before the redirect lays it out at the phone width, not 980px.

@@ -27,7 +27,7 @@ Codex and Claude Code follow this file. `CLAUDE.md` imports it and adds nothing 
 
 - Aiseberg / Aisepedia ended in October 2026 (Aatif, 2026-10-23, matching LinkedIn). Every page, the resume, and structured data show **Sept 2025 to Oct 2026** in the past tense. Never "Present", never a `worksFor` Aiseberg, never "current role". The brain's `profile/identity.md` is the authority.
 - The public portfolio leads with **GTM & Enterprise Growth**, covering enterprise technology sales, revenue operations, customer discovery, and AI workflows with human review. Preserve **GTM and Product Growth** as the historical Aiseberg title. The owner controls when later roles appear on the public site or downloadable resume.
-- Since 2026-11-27 (Aatif) the site and the resume show the current role, **Founding GTM at Lab0**, Nov 2026 to Present, San Francisco, CA and Bengaluru, as the first Experience entry; structured data says jobTitle Founding GTM, worksFor Lab0. Lab0 copy states scope in the present tense, with no results, account names, or company financials until the brain records them. The headline positioning stays GTM & Enterprise Growth.
+- Since 2026-11-27 (Aatif) the site and the resume show the current role, **Founding GTM at Lab0**, Nov 2026 to Present, San Francisco, CA and Bengaluru, India (the word India added 2026-12-26, Aatif), as the first Experience entry; structured data says jobTitle Founding GTM, worksFor Lab0. Lab0 copy states scope in the present tense, with no results, account names, or company financials until the brain records them. The headline positioning stays GTM & Enterprise Growth.
 
 - Use no em dashes and no empty buzzwords.
 - Lead experience bullets with numbers.

@@ -1222,7 +1222,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-head .logo-chip { height: 44px; min-width: 44px; padding: 4px 8px; }
   .tl-head .logo-chip img { height: 24px; }
   .event-strip__title { font-size: var(--text-14); }
-  .dp-slide { padding: 0.75rem 0.85rem 0.7rem; }
+  .dp-slide { padding: 0.75rem 0 0.7rem; }
   .dp-slide blockquote { font-size: var(--text-16); line-height: 1.55; }
   .dp-role { font-size: var(--text-14); }
   /* the MBA marker: a quiet line on the timeline, not a card */

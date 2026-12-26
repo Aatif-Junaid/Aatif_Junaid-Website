@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-12: on phones the Selected work quote was indented 13.6px from the text above it, left over from when it had a frame. It now starts on the same edge as the card text.
 - V-10: on phones the two rows of footer page links touched (0px apart). They are 12px apart, the minimum between neighbouring targets.
 - V-09: on phones the section headings on the homepage and GTM workflows sat 24px above their content; the design rule is 32px. They now sit 32px above it. Selected work on the homepage and the event article keep their own 24px.
 - V-08: on phones the role sentence in the Field program hero was 14px soft grey over five lines. It now reads in the main ink, like the other phone descriptions.

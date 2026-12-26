@@ -1064,7 +1064,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-hero { padding-bottom: 40px; }
   /* an inline link inside the hero copy is exempt from the 44px target rule; the tall flex box was stretching its line */
   .case-hero__context .tl-link { min-height: 0; display: inline; }
-  .section-head, .case-section__head { margin-bottom: var(--space-6); }
+  .section-head, .case-section__head { margin-bottom: var(--space-8); }
   /* Phones: the hero sizes to its content instead of filling three quarters of the screen,
      and the desktop "click" spacing eases to 8px, so nothing floats in empty space. */
   :root { --hero-nudge: 0.5rem; }

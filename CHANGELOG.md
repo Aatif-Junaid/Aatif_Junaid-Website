@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-09: on phones the section headings on the homepage and GTM workflows sat 24px above their content; the design rule is 32px. They now sit 32px above it. Selected work on the homepage and the event article keep their own 24px.
 - V-08: on phones the role sentence in the Field program hero was 14px soft grey over five lines. It now reads in the main ink, like the other phone descriptions.
 - V-07: on desktop the role descriptions on the Aiseberg, POLITICO, Quantum, and Peepal cards ran 84 to 93 characters a line. They now keep the 56ch measure, like the bullets under them. The Lab0 card, which has no tiles, is unchanged.
 - V-06: the single quote on Selected work ran to 94 characters a line and ended on one word. Its column is 32rem instead of 40rem, about 70 characters a line.

@@ -1605,7 +1605,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 599px) {
   .case-index a { grid-template-columns: minmax(0, 1fr); min-height: 44px; align-content: center; }
   .case-index span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .case-index strong { text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* no nowrap or ellipsis: at normal spacing each result fits one line, and with a reader's wider text spacing it wraps instead of being cut */
+  .case-index strong { text-align: left; }
 }
 
 /* ---------- header LinkedIn chip ----------

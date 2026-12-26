@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- F-01: in Safari, clicking or tapping a link to a section (Experience, Education, Contact, the Selected work index rows) drew a 3px blue ring round the whole section. Sections and cards that only receive focus from such a link no longer show a ring; links, buttons, and other controls keep theirs.
 - V-16: with Reduce motion on, the header chips still lifted 1px and the hero buttons 2px on hover. They now stay still, like the other buttons.
 - V-14: the workflow step titles on GTM workflows asked for weight 700, which the Playfair file does not have. They now ask for 600, the weight already drawn, so no browser can synthesise a bold. No visible change in Chrome.
 - V-12: on phones the Selected work quote was indented 13.6px from the text above it, left over from when it had a frame. It now starts on the same edge as the card text.

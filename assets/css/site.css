@@ -1553,6 +1553,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* a fold inside a card, and a card inside a fold, lose their own frames: no boxes inside boxes */
   .systems-step .fold { margin-top: 0.55rem; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
   .fold .systems-step { padding: 0.9rem 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; }
+  /* the Toolkit groups inside their fold: the group heading's hairline is the only frame */
+  .fold .toolkit__group { padding: 0.6rem 0 0; border: 0; border-radius: 0; background: none; }
 }
 /* 404 on phones: three full-width buttons, not three ragged ones */
 @media (max-width: 480px) { .case-hero__actions--stack { flex-direction: column; align-items: stretch; } }

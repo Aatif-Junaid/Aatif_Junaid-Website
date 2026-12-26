@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- E-10: the description of the sharing image used a vertical bar on three pages and a comma on five. All eight use the comma form, "Aatif Junaid Mulla, GTM & Enterprise Growth".
 - E-13: Field program and GTM workflows are shared as articles but carried no article dates. Each now has `article:published_time` and `article:modified_time`, with the same values as its structured data.
 - E-08: the profile data on the homepage now carries a "date created", 2026-06-22, the day the page was first committed, beside its "date modified". Search engines ask for both.
 - E-07: on Field program and GTM workflows the publisher was described as a separate person with no identifier. It now carries the same `@id` as the author and the homepage profile, so search engines read one person, not two.

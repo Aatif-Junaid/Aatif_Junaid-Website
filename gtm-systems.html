@@ -139,7 +139,7 @@
       <div class="case-section__head">
         <h2 class="section-title" id="portfolio-demo">The workflow</h2>
       </div>
-      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. It is a <strong>demonstration, not a production system</strong>: inactive between demos, and every run is one I start on purpose. It emails only my own inbox, and the LinkedIn and HubSpot nodes are in the export but disconnected.</p></div>
+      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. It is a <strong>demonstration, not a production system</strong>. It stays inactive between demos, and I start every run myself. It emails only my own inbox. The LinkedIn and HubSpot nodes are in the export but disconnected.</p></div>
 
       <figure class="systems-clip">
         <div class="systems-clip__frame">
@@ -176,7 +176,7 @@
         </div>
 
         <div class="eng-track">
-          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check, email, log</span>
+          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check, test email, log</span>
           <div class="eng-nodes eng-nodes--7">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
@@ -258,7 +258,7 @@
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />
           <span>lifecycle_log</span><strong>The event trail</strong>
-          <p>Records source rejections and email outcomes. Its fields also show how a connected channel could report one.</p>
+          <p>Records source rejections and email outcomes. Its fields also show how a connected channel could report an outcome.</p>
           <details class="fold fold--always"><summary><span class="fold__title">15 columns + 8 carried through</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>event_time</li><li>run_id</li><li>company</li><li>channel</li><li>action_taken</li><li>journey_stage</li><li>hubspot_status</li><li>analytics_event</li><li>outcome</li><li>source_url</li><li>source_verified</li><li>notes</li><li>approved_for_distribution</li><li>distribution_logged</li><li>crm_log_ready</li></ul></details>
         </li>
       </ol>

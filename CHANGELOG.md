@@ -17,6 +17,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- V-05: between 1001 and 1024px wide the hero years line ran under the hero geometry, where its contrast fell to 3.66:1 in places. In that band it now keeps the 56ch measure and wraps before the drawing.
 - V-04: the keyboard focus ring on the workflow video was cut off by its frame and could not be seen. It is now drawn inside the frame.
 - V-01: with the system setting Reduce transparency on, the filled Email me button (homepage and Field program) and the error page button showed a white label on a near-white fill, 1.09:1. The solid fallback no longer overrides the filled button, so the label is back on the blue at 5.77:1. `site.css?v=132`.
 - F-07: the Close control at the end of a long fold is re-checked when the screen is resized or rotated, not only when the fold opens.

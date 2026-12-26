@@ -231,6 +231,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- S-04: the Google Preferred Sources button is gone from the homepage, with its script and the wider security policy that page carried for it. The response header had blocked the button since it was added, so no visitor ever saw it. The privacy page loses the paragraph that described it and its "Last updated" line now reads December 26, 2026. The homepage loads nothing from Google. `site.css?v=135`.
 - P-10 (part): the three Poppins font files and their licence notice. No stylesheet, page, or script has referenced them since the 2026-11-04 homepage design was replaced, so no visitor ever downloaded them; they were 24 KB of unused files on the public site.
 - `AI.md` and `docs/ai/`, whose content duplicated the README, `AGENTS.md`, and `docs/development.md` and had gone stale.
 

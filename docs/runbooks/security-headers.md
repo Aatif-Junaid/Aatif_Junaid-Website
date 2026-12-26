@@ -14,7 +14,11 @@ default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; sty
 
 On deployment, align the Cloudflare header with this policy and retain `frame-ancestors 'self'`. Keep automatic Web Analytics injection and Zaraz off; the beacon is loaded from the page source, so injection would only duplicate it. See the [audit record](../security/privacy-accessibility-audit.md).
 
-## Preferred Sources button, September 24, 2026
+## Preferred Sources button removed, December 26, 2026
+
+The button, its script, and the wider home page policy were removed from `index.html` (owner decision). All eight styled pages carry the same meta policy again, the one in the privacy update above, and the Cloudflare header already matches it plus `frame-ancestors 'self'`. No Cloudflare change is needed for the policy. The section below is kept for history only; do not apply it.
+
+## Preferred Sources button, September 24, 2026 (superseded)
 
 `index.html` loads Google's Preferred Sources button, so that one page carries a wider policy than the other eight:
 

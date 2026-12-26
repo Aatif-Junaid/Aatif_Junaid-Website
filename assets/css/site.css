@@ -1335,7 +1335,6 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-hero__actions,
   .contact__actions,
   .site-footer__note,
-  .preferred-source,
   .site-footer__socials { display: none !important; }
 
   /* Remove interactive styles */

@@ -970,7 +970,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .edu-grid { gap: 0; }
   .edu-card { padding: 0.85rem 0; }
   .edu-card__head { margin-bottom: 0.4rem; align-items: center; }
-  .edu-card__deg { font-size: var(--text-16); }
+  .edu-card__deg { font-size: var(--text-18); }
   .edu-card__school { font-size: var(--text-14); margin-top: 0.15rem; }
   .edu-card__points { font-size: var(--text-16); line-height: 1.55; gap: 0.5rem; }
   .stack { margin-top: 1.4rem; padding-top: 1rem; }
@@ -1327,7 +1327,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .edu-card__points .tl-link, .tl-desc .tl-link, .tl-points .tl-link, .tl-gaptext .tl-link, p .tl-link { min-height: 0; display: inline; }
   /* section titles are 24px on phones, the Toolkit included; card sub-heads match the 18px card title */
   
-  .case-study .systems-subhead { font-size: var(--text-18); }
+  .systems-subhead { font-size: var(--text-18); }
 }
 
 @media (max-width: 372px) {

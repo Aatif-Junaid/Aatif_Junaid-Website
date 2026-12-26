@@ -26,6 +26,26 @@
     }
     if (phone.addEventListener) phone.addEventListener('change', applyFolds); else phone.addListener(applyFolds);
 
+    // A long open fold ends with Close, so a phone reader does not scroll back up to its summary.
+    folds.forEach(function (fold) {
+      var summary = fold.querySelector('summary');
+      if (!summary) return;
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'fold__close';
+      close.textContent = 'Close';
+      close.hidden = true;
+      fold.appendChild(close);
+      function sync() { close.hidden = !fold.open || fold.offsetHeight < window.innerHeight * 0.7; }
+      fold.addEventListener('toggle', sync);
+      close.addEventListener('click', function () {
+        fold.open = false;
+        summary.scrollIntoView({ block: 'center', behavior: 'instant' });
+        summary.focus({ preventScroll: true });
+      });
+      sync();
+    });
+
     // A link to something inside a closed fold opens that fold on arrival.
     function openForHash() {
       var id = decodeURIComponent(window.location.hash.slice(1));
@@ -75,6 +95,9 @@
       image.style.display = 'none';
     });
   });
+
+  // Mobile Safari applies :active only once a touch listener exists.
+  document.addEventListener('touchstart', function () {}, { passive: true });
 
   var header = document.querySelector('.site-header');
   if (header) {

@@ -656,6 +656,12 @@
     var button = document.createElement('button');
     button.type = 'button';
     button.className = 'tl-more tl-more--card';
+    // Two cards carry this button; the role title tells a screen reader which is which.
+    var role = card.querySelector('.tl-role');
+    if (role) {
+      if (!role.id) role.id = 'role-' + Array.prototype.indexOf.call(document.querySelectorAll('.tl-item'), item);
+      button.setAttribute('aria-describedby', role.id);
+    }
     card.appendChild(button);
     function apply() {
       var fold = phone.matches;

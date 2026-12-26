@@ -159,6 +159,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- A-10: on phones the two "Show more" buttons on the Quantum and Peepal cards had the same name. Each is now described by its role title, so a screen reader can tell them apart. The visible words are unchanged.
 - A-09: the comet control changed both its label and its pressed state, so a screen reader said "Play the comet, pressed". It now changes only its label, "Pause the comet" or "Play the comet". The comet itself is untouched. `site.js?v=19`, `homepage.js?v=36`.
 - A-13: the header menu label on six pages ended in "navigation", a word screen readers already announce, so it was heard twice. The labels are now "Selected work", "Article", and "Site".
 - A-12: two links on Selected work both read "Archived page (original site offline)" but go to different pages. Screen readers now hear which is which: "...: Aisepedia design partner page" and "...: PMM 2.0 event page". The visible words are unchanged.

@@ -166,6 +166,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- F-108: where a browser shows a classic scrollbar (the default on Windows), the page is about 15px narrower than the width the stylesheet tests, so the homepage header still wrapped to two rows from 981 to 995px, and at 769 to 772px; GTM workflows wrapped at 811 to 812px. The homepage now shows the mark alone up to 1000px (was 980px), the other pages up to 820px (was 810px), and the homepage row is slightly tighter from 769 to 790px. One 68px row at every width from 769px up, with and without a scrollbar.
 - F-107: in Windows High Contrast, the Gmail and n8n marks in the workflow diagram on GTM workflows vanished (white on white), because their blue fill is removed in that mode while the marks stayed forced to white. They now show in their own colours there. Nothing changes outside that mode.
 - F-106: the name link in the footer showed no change on hover, because its hover colour was the colour it already had. It now darkens to ink like the other text links.
 - F-105: with Reduce transparency on, the "See the workflow" button at the top of GTM workflows stayed see-through while the button beside it turned solid. It is now solid too. Filled buttons keep their blue.

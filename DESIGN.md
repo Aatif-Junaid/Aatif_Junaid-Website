@@ -150,13 +150,17 @@ The rules below came out of a full review against premium, minimal design. They 
 
 Phones are not a scaled-down desktop. Below 768px:
 
-- Body text is 16px with a 1.55 line-height, never 14px. Captions, footnotes, descriptions, and labels may be 14px. Section titles are 24px, role titles 18px, metric numbers 24px, the tagline 18px.
+- Body text is 16px with a 1.55 line-height, never 14px. Captions, footnotes, descriptions, and labels may be 14px. Since 2026-12-26 (Aatif, after the phone audit) the role description on each Experience card is 16px, and descriptions, bullets, and card copy read in the main ink; dates, company lines, and number labels stay 14px and soft. Section titles are 24px, role titles 18px, metric numbers 24px, the tagline 18px.
 - Cards keep their frames and glass on phones, the same tiles as on desktop. A frameless version was tried on 2026-09-16 and withdrawn the same day: it read as plain. Only the backdrop blur is off below 768px, where the flat background gives it nothing to blur; the sticky header keeps its blur.
 - Neighbouring targets sit at least 12px apart; every target is 44px, the header mark included.
 - Fold rows use short labels from `data-short` and keep their thumbnails; the full title stays in the accessibility tree. The first play starts open on phones (`data-phone-open`).
 - The playbook index is five single-line rows. Below 600px, where topic and result no longer fit one line, each row shows only its result; the topic stays in the link name. The toolkit keeps its four logo groups, two across. The contact action fills the width. Note labels read inline with their sentence.
 - Metric labels are two or three words.
 - A fold inside a card, and a card inside a fold, carry no frame of their own on phones.
+- The phone header is 56px (2026-12-26). On the homepage it carries a Contact chip before LinkedIn; under 481px its two page chips read Workflows and Work so the four fit one row, with the full names kept as the links' accessible names.
+- An odd last number tile takes the full row on phones, so no tile sits beside an empty cell.
+- A fold that opens taller than 70% of the screen ends with a Close control on phones; it shuts the fold and returns to its summary.
+- Buttons, chips, and card links dim slightly while pressed on touch screens.
 - The header Home chip is the word Home at every width, never an icon. The LinkedIn chip is the one exception: its mark is recognised on its own.
 - The four approach cards are a title and one line each, in a single column on phones. Nothing in that section folds.
 

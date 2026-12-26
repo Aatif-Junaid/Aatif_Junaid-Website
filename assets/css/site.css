@@ -123,6 +123,8 @@ h1, h2, h3, .systems-subhead { text-wrap: balance; }
 p, li { text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
+/* bold text is the loaded 600 in the main ink, at the size of its sentence; neither font ships a 700 */
+strong, b { color: var(--ink); font-weight: 600; }
 a, button, summary { touch-action: manipulation; }
 img { display: block; max-width: 100%; }
 
@@ -671,6 +673,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
 .eng-step strong { display: block; color: var(--ink); font-family: var(--serif); font-size: var(--text-16); font-weight: 600; line-height: 1.15; }
 .eng-step p { margin-top: 0.2rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
+/* bold inside a card's sentence stays in the sentence; the serif block style is for the card title only */
+.eng-node small strong, .eng-step p strong, .systems-step p strong { display: inline; margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
 .systems-lead { max-width: 68ch; margin: -0.3rem 0 1rem; color: var(--ink-soft); font-size: var(--text-14); }
 
 .systems-subhead--mark { display: flex; align-items: center; gap: 0.55rem; }

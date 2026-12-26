@@ -161,6 +161,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Fixed
 
+- V-22: two line spacings on phones sat outside the documented set. The Selected work row titles go from 1.25 to 1.15, the heading value, and tool names that wrap to two lines go from 1.15 to 1.4, the compact-label value.
 - V-11: on phones the three Selected work rows on the homepage were 9.6px apart. Neighbouring targets should be 12px apart, so the gap is now 12px.
 - A-06: when the Tab key scrolled the page, a focused item could land flush with the bottom of the window and lose the bottom edge of its focus ring. The page now keeps 16px below it.
 - A-10: on phones the two "Show more" buttons on the Quantum and Peepal cards had the same name. Each is now described by its role title, so a screen reader can tell them apart. The visible words are unchanged.

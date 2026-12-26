@@ -1144,7 +1144,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .toolkit__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
   .toolkit__group { padding: 0.6rem 0.45rem 0.65rem; }
   .toolkit__list { grid-template-columns: 1fr; gap: 0.05rem; }
-  .tool-row { min-height: 40px; padding: 0.1rem 0; gap: 0.35rem; font-size: var(--text-14); line-height: 1.15; }
+  .tool-row { min-height: 40px; padding: 0.1rem 0; gap: 0.35rem; font-size: var(--text-14); line-height: 1.4; }
   .tool-row .tool-chip__logo { width: 26px; height: 26px; }
   .tool-row .tool-chip__logo img { width: 15px; height: 15px; }
   .eng-track { padding: 0.9rem 0.8rem 1rem; }
@@ -1815,7 +1815,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* Selected work: three title rows; each case page carries the detail */
   .selected-work__grid { gap: 0.75rem; }
   .selected-work__card { padding: 0.85rem 1rem; }
-  .selected-work__card h3 { font-size: var(--text-18); line-height: 1.25; }
+  .selected-work__card h3 { font-size: var(--text-18); line-height: 1.15; }
   .selected-work__card p { display: none; }
 
   /* older roles: header and the first row of numbers until Show more */

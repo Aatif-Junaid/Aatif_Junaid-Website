@@ -6,6 +6,10 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Added
 
+- P-03: on desktop the largest element painted on the homepage is the hero drawing, which the browser only discovered after the stylesheet loaded. It is now preloaded from 769px up, so it starts with the fonts. Phones, which never show it, still never fetch it.
+- P-04: Selected work and GTM workflows show an italic serif line in the first screen, but its font was found only after the stylesheet arrived, 270 to 370 ms late. It is preloaded on those two pages.
+- P-08: the hero drawing declared 560 by 540 but the file is 1498 by 560. The attributes now state its real size. It renders the same, because its box is sized by the stylesheet.
+- P-09: the photo on the Field program page, the largest element in its first screen, is marked `fetchpriority="high"` so the browser requests it at high priority, not low.
 - One photograph on the event page: Aatif opening the room at PMM 2.0 in San Francisco, microphone in hand, the audience in frame, full width under the hero, with a one-line caption naming the date and the headcount. The other pages stay as they are.
 - Dependabot version updates for the pinned GitHub Actions.
 - Architecture, development, security, contribution, and focused operational runbooks.
@@ -217,6 +221,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Removed
 
+- P-10 (part): the three Poppins font files and their licence notice. No stylesheet, page, or script has referenced them since the 2026-11-04 homepage design was replaced, so no visitor ever downloaded them; they were 24 KB of unused files on the public site.
 - `AI.md` and `docs/ai/`, whose content duplicated the README, `AGENTS.md`, and `docs/development.md` and had gone stale.
 
 ## 2026-08-22

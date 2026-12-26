@@ -272,7 +272,7 @@ body::before {
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-/* --blue-text, not --blue: white on var(--blue) is 4.37:1 and fails AA. */
+/* --blue-fill, not --blue: white on var(--blue) is 4.37:1 and fails AA. */
 .btn--primary { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); }
 .btn--primary:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
 .btn:not(.btn--primary):hover { background: var(--blue-fill); border-color: var(--blue-fill); color: #fff; }
@@ -369,7 +369,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-role { font-family: var(--serif); font-weight: 500; font-size: var(--text-24); line-height: 1.15; }
 .tl-org { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.25rem; }
 .tl-link { color: var(--blue-text); transition: color 0.2s ease; }
-/* text links carry a sky underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */
+/* text links carry an underline drawn by text-decoration, so it stays on the text when a phone target grows to 44px */
 .tl-link, a.dp-name, .case-readmore a, .contact-list a {
   text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px;
   text-underline-offset: 0.25em; text-decoration-skip-ink: none;

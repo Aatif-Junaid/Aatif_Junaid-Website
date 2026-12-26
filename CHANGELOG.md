@@ -21,6 +21,7 @@ All notable user-facing and repository-maintenance changes are recorded here. Th
 
 ### Changed
 
+- F-113 (decision D7, Aatif 2026-12-26: keep Cloudflare's automatic beacon): the homepage no longer carries its own Web Analytics tag. Cloudflare already adds one to every page at the edge, so the homepage was loading the script twice and its visits were counted under a different property from the rest of the site. After this, every page loads one beacon and all visits land in one property. The security-headers runbook records the decision.
 - S-14: the secret scanner in CI ran version 3.97.0 inside a wrapper pinned to 3.100.1. The scanner version is now 3.100.1, the same release as the pinned wrapper. It stays pinned.
 - V-30, F-06: the design guide disagreed with itself, and with the site as built, in five places. Each statement now matches what is built: body line spacing 1.6, the name size formula, item titles at weight 500, 8px button corners with no pills, and full-width text on a card without tiles. It also records that the three column lists under Three Google Sheets tabs stay folded. Document only.
 - S-18: three statements in the runbooks no longer matched reality. The deployment runbook said to push to `main` and that pull requests were optional; it now describes the pull-request flow the ruleset requires. The security-headers runbook gains a dated note: Enforce HTTPS is off, plain HTTP is served without a redirect, and the `n8n` record no longer exists. Documents only.

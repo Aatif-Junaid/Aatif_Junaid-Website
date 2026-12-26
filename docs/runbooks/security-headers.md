@@ -12,7 +12,7 @@ The privacy/accessibility branch hosts fonts locally and keeps only the cookiele
 default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'none'; object-src 'none'; frame-src 'none'
 ```
 
-On deployment, align the Cloudflare header with this policy and retain `frame-ancestors 'self'`. Keep automatic Web Analytics injection and Zaraz off; the beacon is loaded from the page source, so injection would only duplicate it. See the [audit record](../security/privacy-accessibility-audit.md).
+On deployment, align the Cloudflare header with this policy and retain `frame-ancestors 'self'`. Cloudflare adds the Web Analytics beacon to every page at the edge through its automatic setup, which stays on (Aatif, 2026-12-26). No page carries the beacon in its own source: adding it there would load it twice and split the visit counts across two properties, as happened on the homepage until that date. The policy above must keep allowing `https://static.cloudflareinsights.com`, because the injected script is still subject to it. Keep Zaraz off. See the [audit record](../security/privacy-accessibility-audit.md).
 
 ## Preferred Sources button removed, December 26, 2026
 

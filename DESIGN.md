@@ -163,7 +163,7 @@ Phones are not a scaled-down desktop. Below 768px:
 - Buttons, chips, and card links dim slightly while pressed on touch screens.
 - On the phone homepage (2026-12-26) the three Selected work cards are title rows at 18px with no description; each case page carries the detail. The Quantum and Peepal cards open as their header and first row of numbers, with the description, bullets, and third number behind Show more (`data-phone-fold`). Lab0, Aiseberg, and POLITICO stay open.
 - The header Home chip is the word Home at every width, never an icon. The LinkedIn chip is the one exception: its mark is recognised on its own.
-- The four approach cards are a title and one line each, in a single column on phones. Nothing in that section folds.
+- The two approach cards are a title and one line each, in a single column on phones. Nothing in that section folds. (2026-12-27: there were four; the two cards that named frameworks were removed.)
 
 ## Refinement rules (2026-12-15)
 

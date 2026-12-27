@@ -101,6 +101,13 @@
   // Mobile Safari applies :active only once a touch listener exists.
   document.addEventListener('touchstart', function () {}, { passive: true });
 
+  // In-page links scroll smoothly only after load, so a page opened on a #hash lands at once.
+  function allowSmoothScroll() {
+    requestAnimationFrame(function () { document.documentElement.classList.add('is-loaded'); });
+  }
+  if (document.readyState === 'complete') allowSmoothScroll();
+  else window.addEventListener('load', allowSmoothScroll, { once: true });
+
   var header = document.querySelector('.site-header');
   if (header) {
     var measureHeader = function () {

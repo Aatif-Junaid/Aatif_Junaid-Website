@@ -12,7 +12,7 @@
 .policy { padding-top: 0.5rem; }
 .policy h2 { margin: 1.8rem 0 0.6rem; font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; }
 .policy p + p { margin-top: 0.8rem; }
-.policy a, .contact-privacy a { color: var(--blue-text); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; transition: color 0.2s ease; }
+.policy a, .contact-privacy a { color: var(--blue-text); text-decoration: underline; text-decoration-color: var(--blue); text-decoration-thickness: 1.5px; text-underline-offset: 0.25em; text-decoration-skip-ink: none; transition: color 0.2s ease; }
 .policy a:hover, .contact-privacy a:hover { color: var(--ink); }
 .policy code { font: inherit; }
 .contact-privacy { margin: 24px 0 12px; color: var(--ink-soft); font-size: var(--text-small); }
@@ -111,7 +111,11 @@
 
 /* ---------- reset ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: max(6rem, calc(var(--site-header-height, 68px) + var(--space-4))); scroll-padding-bottom: var(--space-4); color-scheme: light; overflow-x: hidden; overflow-x: clip; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--site-header-height, 68px) + var(--space-6)); scroll-padding-bottom: var(--space-4); color-scheme: light; overflow-x: hidden; overflow-x: clip; }
+/* Smooth scrolling starts once the page has loaded (site.js adds the class), so a page opened on a #hash lands at once instead of sweeping down from the top. */
+@media (prefers-reduced-motion: no-preference) { html.is-loaded { scroll-behavior: smooth; } }
+/* a link to the heading lands where a link to its section does */
+#portfolio-demo { scroll-margin-top: var(--space-12); }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
   font-family: var(--sans); font-size: var(--text-body); line-height: 1.6;
@@ -129,6 +133,8 @@ strong, b { color: var(--ink); font-weight: 600; }
 .nowrap { white-space: nowrap; }
 a, button, summary { touch-action: manipulation; }
 img { display: block; max-width: 100%; }
+/* selected text in the palette: ink on the sky tint, 12.46:1 */
+::selection { background: var(--sky-bright); color: var(--ink); }
 
 /* soft drifting color field */
 body::before {
@@ -145,16 +151,14 @@ body::before {
 .tile {
   position: relative;
   background: var(--tile-bg);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid var(--tile-border);
   border-radius: var(--radius);
   box-shadow: var(--tile-shadow), var(--tile-inset);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  /* Cards brighten on hover but never move, so nothing hops as they pass under the pointer while scrolling. */
-  .tile:hover { background: var(--tile-bg-hover); box-shadow: var(--tile-shadow-hover), var(--tile-inset); }
+  /* Only a card that is a link brightens on hover, and it never moves, so nothing hops as cards pass under the pointer while scrolling. */
+  a.tile:hover { background: var(--tile-bg-hover); box-shadow: var(--tile-shadow-hover), var(--tile-inset); }
 }
 
 /* ---------- header ---------- */
@@ -169,11 +173,11 @@ body::before {
 .wordmark { display: inline-flex; align-items: center; gap: 0.56rem; font-size: var(--text-16); letter-spacing: -0.02em; font-weight: 600; color: var(--ink); }
 .wordmark__mark { width: 28px; height: 28px; flex: 0 0 auto; }
 .wordmark__name {
-  color: var(--blue-deep); font-family: var(--serif); font-size: var(--text-16); line-height: 1;
+  color: var(--blue-text); font-family: var(--serif); font-size: var(--text-16); line-height: 1;
   font-weight: 600; letter-spacing: -0.02em; white-space: nowrap;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.75);
 }
-.wordmark:hover { color: var(--blue-text); }
+.wordmark:hover .wordmark__name { color: var(--ink); }
 .site-nav { display: flex; gap: clamp(0.8rem, 2.4vw, 1.7rem); }
 .site-nav a {
   display: inline-flex; align-items: center; min-height: 44px;
@@ -203,6 +207,8 @@ body::before {
 
 @media (min-width: 769px) {
   .site-header { padding-block: 0.375rem; }
+  /* the wordmark and the last chip sit on the content column above 1280px; the hairline stays full width */
+  .site-header { padding-inline: calc(var(--gutter) + max(0px, (100% - var(--maxw)) / 2)); }
   .site-header .wordmark { flex: none; }
   .site-nav { min-width: 0; flex-wrap: wrap; justify-content: flex-end; row-gap: 0.5rem; }
   .site-nav .nav-page { margin-block: 0; }
@@ -312,8 +318,10 @@ body::before {
 .section { max-width: var(--maxw); margin: 0 auto; padding-top: var(--space-12); padding-bottom: var(--space-12); }
 /* Keep the signature Experience composition at its established width so the comet geometry does not shift. */
 #experience { max-width: 1380px; padding-left: clamp(1.25rem, 5vw, 3.5rem); padding-right: clamp(1.25rem, 5vw, 3.5rem); }
+/* Experience on the page column (2026-12-27): from 769px its right edge, and from 1381px its left edge too, meet the other sections'. The 1380px box the comet is drawn in does not change. */
+@media (min-width: 769px) { #experience { padding-right: calc(var(--gutter) + clamp(0px, (100% - 1280px) / 2, 50px)); } }
+@media (min-width: 1381px) { #experience { padding-left: calc(var(--gutter) - 14px); } }
 .section-head { max-width: 52rem; margin-bottom: var(--space-12); }
-.eyebrow--active { color: var(--blue-text); text-shadow: 0 0 22px rgba(47, 127, 179, 0.55); }
 .section-title { font-family: var(--serif); font-weight: 500; font-size: var(--text-display); line-height: 1.15; letter-spacing: -0.02em; }
 
 /* ---------- shared logo chip ---------- */
@@ -325,7 +333,7 @@ body::before {
 .logo-chip img { height: 30px; width: auto; max-width: 100%; object-fit: contain; }
 .logo-chip--mark { padding: 5px; }
 .logo-chip--text { color: var(--blue-deep); font-weight: 600; }
-a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
+a.logo-chip:hover { transform: translateY(-2px); }
 
 /* ---------- experience timeline: particle comet ---------- */
 .timeline { position: relative; padding-left: 0; }
@@ -355,7 +363,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 .tl-item { position: relative; padding-left: 64px; margin-bottom: 1.5rem; }
 .tl-item:last-child { margin-bottom: 0; }
 .tl-dot {
-  position: absolute; left: 4px; top: 30px; width: 16px; height: 16px; border-radius: 50%; z-index: 2;
+  position: absolute; left: 4px; top: calc(clamp(1.4rem, 3vw, 2rem) + var(--space-1)); width: 16px; height: 16px; border-radius: 50%; z-index: 2;
   background: var(--paper); border: 2px solid var(--line-strong);
   transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
@@ -397,7 +405,7 @@ a.logo-chip:hover { transform: translateY(-2px) scale(1.04); }
 /* Readability: the timeline card runs to 1380px, which pushed body copy to about
    97 characters per line. Cap the measure without narrowing the tiles themselves. */
 .tl-desc, .tl-points li { max-width: 76ch; }
-.tl-points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.tl-points li::before { content: ""; position: absolute; left: 0; top: calc(0.6em + 1px); width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 
 /* metrics with tiny animated icons */
 .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem 1.5rem; margin-bottom: 0.2rem; }
@@ -440,11 +448,12 @@ a.dp-name:hover { color: var(--ink); }
 .edu-card:last-child { border-bottom: 1px solid var(--line-strong); }
 .edu-card:hover { transform: none; background: transparent; box-shadow: none; }
 .edu-card__head { display: flex; align-items: flex-start; gap: 0.8rem; margin-bottom: 0.9rem; }
+.edu-card__head .logo-chip { padding-left: 9px; padding-right: 9px; }
 .edu-card__deg { font-family: var(--serif); font-weight: 500; font-size: var(--text-heading); line-height: 1.15; }
 .edu-card__school { font-size: var(--text-14); color: var(--ink-soft); margin-top: 0.3rem; }
 .edu-card__points { display: grid; gap: 0.5rem; margin: 0; padding: 0; list-style: none; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.6; }
 .edu-card__points li { position: relative; padding-left: 1.1rem; }
-.edu-card__points li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; border-radius: 50%; background: var(--sky); }
+.edu-card__points li::before { content: ""; position: absolute; left: 0; top: calc(0.6em + 1px); width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 
 /* ---------- toolkit: flat grouped evidence ---------- */
 
@@ -481,19 +490,15 @@ a.dp-name:hover { color: var(--ink); }
   position: relative; isolation: isolate; padding: clamp(1.5rem, 3.4vw, 3rem); margin-bottom: 1.5rem;
   transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
-.case-study.is-focus {
-  border-color: rgba(79,159,212,0.78);
-  background: rgba(255,255,255,0.78);
-  box-shadow: 0 0 0 1px rgba(79,159,212,0.34),
-              0 0 32px 8px rgba(143,205,238,0.22),
-              0 22px 54px rgba(40,70,95,0.12);
-}
+.case-study.is-focus { border-color: rgba(143, 205, 238, 0.6); box-shadow: var(--tile-shadow), 0 0 0 1px rgba(143, 205, 238, 0.4); }
 .case-study__header { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1.1rem; align-items: start; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 
 .case-study__header h2 { font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; max-width: 40ch; }
 
 .case-study__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr); gap: clamp(1.5rem, 4vw, 3rem); padding: 1.8rem 0; }
 .case-study__grid h3 { font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; margin-bottom: 0.5rem; }
+/* the last block of an open fold ends on the card's own padding */
+@media (min-width: 769px) { .fold--play > .case-study__grid:last-of-type { padding-bottom: 0; } }
 .case-study__grid p { color: var(--ink-soft); }
 .case-actions { display: grid; gap: 0.75rem; }
 .case-actions li { display: grid; grid-template-columns: min(7rem, 40%) minmax(0, 1fr); gap: 0.8rem; color: var(--ink-soft); }
@@ -508,7 +513,7 @@ a.dp-name:hover { color: var(--ink); }
 .artifact-proof__media--event { aspect-ratio: 16 / 9; }
 .artifact-proof__media--partners { aspect-ratio: 4 / 3; }
 .artifact-proof figcaption { min-width: 0; }
-.artifact-proof__label { display: block; color: var(--blue-text); font-size: var(--text-micro); font-weight: 600; margin: 0; text-wrap: balance; }
+.artifact-proof__label { display: block; color: var(--ink-soft); font-size: var(--text-micro); font-weight: 600; margin: 0; text-wrap: balance; }
 .artifact-proof h3 { font-family: var(--serif); font-size: var(--text-heading); line-height: 1.15; }
 .artifact-proof p { margin-top: 0.65rem; color: var(--ink-soft); font-size: var(--text-body); }
 .artifact-proof a { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.65rem; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; }
@@ -519,7 +524,7 @@ a.dp-name:hover { color: var(--ink); }
   color: var(--ink-soft); font-weight: 500;
   text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em;
 }
-.artifact-proof .artifact-proof__archive:hover { color: var(--blue-deep); }
+.artifact-proof .artifact-proof__archive:hover { color: var(--blue-text); }
 .artifact-proof a:hover { color: var(--ink); }
 
 .case-note { margin-top: 0.8rem; color: var(--ink-soft); font-size: var(--text-14); }
@@ -560,7 +565,9 @@ a.dp-name:hover { color: var(--ink); }
 .tool-row .tool-chip__logo { width: 30px; height: 30px; }
 .tool-row .tool-chip__logo img { width: 18px; height: 18px; }
 /* homepage: the core stack, blue marks on hairlines; the full table lives on gtm-systems.html */
-.stack { max-width: 46rem; margin-top: var(--space-12); padding-top: 0; }
+.stack { max-width: 46rem; margin-top: var(--space-12); margin-bottom: calc(-1 * var(--space-3)); padding-top: 0; }
+/* from 1101px the eight names fit one row, and the hairline spans the content column */
+@media (min-width: 1101px) { .stack { max-width: none; } }
 .stack__title { margin-bottom: 0.5rem; font-family: var(--serif); font-weight: 500; font-size: var(--text-heading); line-height: 1.15; }
 .stack__list li { display: grid; grid-template-columns: 2.75rem 12rem 1fr; align-items: center; gap: 0.8rem; min-height: 44px; padding: 0.55rem 0; border-top: 1px solid var(--line); }
 .stack__list li:last-child { border-bottom: 1px solid var(--line); }
@@ -586,8 +593,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
    Two scheduled tracks with a rail and a travelling signal; the human
    approval badge sits between them. Vertical below 768px. */
 .eng-points { display: grid; gap: 0.5rem; max-width: 70ch; }
-.eng-points li { position: relative; padding-left: 1.45rem; color: var(--ink-soft); font-size: var(--text-body); line-height: 1.6; }
-.eng-points li::before { content: ""; position: absolute; left: 0.1rem; top: 0.6em; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--blue); }
+.eng-points li { position: relative; padding-left: 1.1rem; color: var(--ink); font-size: var(--text-body); line-height: 1.6; }
+.eng-points li::before { content: ""; position: absolute; left: 0; top: calc(0.6em + 1px); width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
 .eng-points strong { color: var(--ink); font-weight: 600; }
 .eng { margin-top: 1.6rem; }
 .eng-track { padding: 1.1rem 1rem 1.25rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.55); }
@@ -611,12 +618,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-node--act .eng-node__icon img { filter: brightness(0) invert(1); }
 .eng-node--act .eng-node__icon svg { color: #fff; }
 
-.eng code, .eng-step code, .systems-step code, .systems-lead code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--ink); background: rgba(143, 205, 238, 0.2); padding: 0 0.3em; border-radius: var(--radius-control); overflow-wrap: anywhere; }
+.eng code, .eng-step code, .systems-step code, .systems-lead code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: var(--text-14); color: var(--ink); background: rgba(143, 205, 238, 0.2); padding: 0 0.2em; border-radius: var(--radius-control); overflow-wrap: anywhere; }
 .eng-node--wait .eng-node__icon { position: relative; }
 .eng-node--wait .eng-node__icon::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px dashed var(--blue); opacity: 0.7; }
 .eng-node--wait .eng-clock .hand { transform-origin: 12px 12px; transform-box: view-box; }
 .eng-gate { display: grid; justify-items: center; gap: 0.35rem; padding: 0.35rem 0; text-align: center; }
-.eng-gate__line { width: 2px; height: 16px; background: repeating-linear-gradient(180deg, var(--blue) 0 4px, transparent 4px 8px); opacity: 0.7; }
+.eng-gate__line { width: 2px; height: var(--space-6); background: repeating-linear-gradient(180deg, var(--blue) 0 4px, transparent 4px 8px); opacity: 0.7; }
 .eng-gate__badge {
   display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.5rem 1rem; border-radius: var(--radius-control); border: 1.5px solid var(--blue);
   background: linear-gradient(180deg, #fff, var(--sky-bright)); color: var(--blue-deep); font-size: var(--text-14); font-weight: 700;
@@ -635,10 +642,10 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 /* Disclosures stay operable in both layouts. */
 .fold > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; cursor: pointer; list-style: none; }
 .fold > summary::-webkit-details-marker { display: none; }
-.fold > summary > .fold__hint { display: inline-block; flex: 0 0 auto; color: var(--blue-text); font-size: var(--text-14); font-weight: 600; letter-spacing: 0; white-space: nowrap; }
+.fold > summary > .fold__hint { display: inline-block; flex: 0 0 auto; color: var(--blue-text); font-size: var(--text-14); font-weight: 500; letter-spacing: 0; white-space: nowrap; }
 .fold > summary:hover > .fold__hint { color: var(--ink); }
 .fold:not([open]) > summary > .fold__hint::after { content: "Show more"; }
-.fold[open] > summary > .fold__hint::after { content: "Hide"; }
+.fold[open] > summary > .fold__hint::after { content: "Show less"; }
 .fold--always > summary { min-height: 44px; margin-top: 1.1rem; }
 .fold--always .fold__title { color: var(--blue-deep); font-size: var(--text-14); font-weight: 600; }
 
@@ -659,7 +666,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
 .eng-build .systems-subhead { margin-top: 1.6rem; }
 .eng-steps { position: relative; padding-left: 1.7rem; }
-.eng-steps::before { content: ""; position: absolute; left: 6px; top: 10px; bottom: 14px; width: 2px; background: var(--line-strong); }
+.eng-steps::before { content: ""; position: absolute; left: 6px; top: 13px; bottom: 14px; width: 2px; background: var(--line-strong); }
 .eng-step { position: relative; padding-bottom: 1rem; }
 /* Build tracks: collapsed to the first two nodes until See more is pressed.
    The rail is drawn on the list, so it shortens with the visible nodes. */
@@ -670,7 +677,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 .eng-more[hidden] { display: none; }
 .eng-more:hover { color: var(--blue-deep); }
-.eng-step::before { content: ""; position: absolute; left: calc(-1.7rem + 1px); top: 0.28rem; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
+.eng-step::before { content: ""; position: absolute; left: calc(-1.7rem + 1px); top: calc(0.8em - 6px); width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--blue); background: #fff; }
 .eng-step--gate::before { background: var(--blue); }
 .eng-step--act::before { background: var(--blue-fill); border-color: var(--blue-fill); }.eng-step__type { display: inline-flex; align-items: center; gap: 0.35rem; margin-bottom: 0.15rem; color: var(--blue-text); }
 .eng-step__type img { width: 12px; height: 12px; filter: var(--logo-blue); }
@@ -681,7 +688,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-lead { max-width: 68ch; margin: -0.3rem 0 1rem; color: var(--ink-soft); font-size: var(--text-14); }
 
 .systems-subhead--mark { display: flex; align-items: center; gap: 0.55rem; }
-.systems-subhead--mark img { width: 22px; height: 22px; filter: var(--logo-blue); }
+.systems-subhead--mark img { width: 22px; height: 22px; filter: var(--logo-blue); align-self: center; }
+/* the title's own baseline, not the icon's bottom edge, sets the row's baseline */
+.fold > summary .systems-subhead--mark { align-items: baseline; }
 .systems-step__logo { width: 18px; height: 18px; margin-bottom: 0.55rem; filter: var(--logo-blue); }
 .systems-step details { margin-top: 0.55rem; }
 .systems-step .fold--always > summary { margin-top: 0; }
@@ -697,7 +706,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-clip { margin: clamp(1.4rem, 3vw, 2.1rem) 0 0; }
 .systems-clip__frame {
   border: 1px solid var(--line-strong); border-radius: var(--radius-inner); overflow: hidden;
-  background: #1a1a1a; line-height: 0;
+  background: #1a1a1a url('../media/gtm-lifecycle-engine-poster.webp?v=1') center / cover no-repeat; line-height: 0;
 }
 .systems-clip__frame video { display: block; width: 100%; height: auto; }
 /* the frame clips overflow, so the focus ring is drawn inside it */
@@ -708,7 +717,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 
 /* ---------- selected work ---------- */
 
-/* ---------- approach: four glass cards, the same tile as Experience and What I built ---------- */
+/* ---------- approach: glass cards, the same tile as Experience and What I built ---------- */
 .framework-grid {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6); align-items: stretch;
@@ -748,7 +757,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--blue-deep);
+  color: var(--blue-text);
   font-family: var(--serif);
   font-size: var(--text-18);
   font-weight: 500;
@@ -767,12 +776,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
-.site-footer__pages a, .site-footer__identity a, .legal-links a { transition: color 0.2s ease; }
+.site-footer__pages a, .site-footer__identity a, .legal-links a, .wordmark__name, .tl-more, .eng-more, .fold__hint, .stack__more, .motion-toggle, .case-readmore a, .artifact-proof a { transition: color 0.2s ease; }
 .site-footer__pages a:hover { color: var(--ink); }
 .site-footer__identity a:hover { color: var(--ink); }
 /* the page you are on: plain ink, not a link colour */
 .site-footer__pages a[aria-current="page"], .legal-links a[aria-current="page"] { color: var(--ink); font-weight: 500; text-decoration: none; }
-.site-footer__note { margin: 0; font-style: italic; font-size: var(--text-14); color: var(--ink-soft); }
+.site-footer__note { margin: 0; font-style: normal; font-size: var(--text-14); color: var(--ink-soft); }
 .site-footer__socials { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 0.6rem; }
 .footer-social { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 36px; font-weight: 500; color: var(--blue-text); padding: 0.4rem 0.8rem; border: 1px solid var(--line-strong); border-radius: var(--radius-control); transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease; }
 .footer-social:hover { background: var(--blue-fill); color: #fff; border-color: var(--blue-fill); transform: translateY(-2px); }
@@ -858,7 +867,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .section, .case-section { padding-top: var(--space-12); padding-bottom: var(--space-12); }
   #experience { padding-top: var(--space-12); padding-bottom: var(--space-12); }
   .case-header { align-items: flex-start; }
-  .case-hero { padding-top: 3.5rem; }
+  .case-hero { padding-top: var(--space-8); }
   .eng-nodes ol { grid-template-columns: 1fr; gap: 0.75rem; }
   .eng-rail { top: 22px; bottom: 22px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(180deg, transparent, var(--blue) 6%, var(--blue) 94%, transparent); }
   .eng-node { grid-template-columns: 44px 1fr; column-gap: 0.8rem; justify-items: start; align-items: start; text-align: left; }
@@ -886,6 +895,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .metrics, .metrics--four { grid-template-columns: repeat(2, 1fr); }
   .stack__list li { grid-template-columns: 2.75rem 1fr; }
   .stack__line { grid-column: 2; }
+  .stack__list--auth li { grid-template-columns: var(--space-6) 1fr; }
 
   /* touch targets: minimum 44px */
   /* Compact sticky bar. Six wrapping links stacked the header to 220px, 28% of a
@@ -924,6 +934,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-hero__title { font-size: var(--text-48); }
   
   .site-footer__row { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+  .site-footer__socials { justify-content: flex-start; }
   .case-index a, .case-index a:nth-child(2n) { border-right: 0; border-bottom: 1px solid var(--line); }
   .case-index a:last-child { grid-column: auto; border-bottom: 0; }
   .case-study__header { grid-template-columns: 1fr; }
@@ -937,6 +948,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
    bullets per role with the rest behind a Show more toggle. ---------- */
 @media (max-width: 768px) {
   .section, .case-section, #experience { padding-top: 40px; padding-bottom: 40px; }
+  #experience { padding-left: var(--gutter); padding-right: var(--gutter); }
   .case-hero { padding-bottom: 40px; }
   /* an inline link inside the hero copy is exempt from the 44px target rule; the tall flex box was stretching its line */
   .case-hero__context .tl-link { min-height: 0; display: inline; }
@@ -956,7 +968,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   
   
   
-  .tl-item { margin-bottom: 0.9rem; }
+  .tl-item { margin-bottom: var(--space-3); }
   .tl-card, .contact-tile { padding: 1rem; }
   .tl-head { margin-bottom: 0.6rem; }.tl-desc { margin-bottom: 0.75rem; }
   .tl-gaptext { font-size: var(--text-14); }
@@ -972,9 +984,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   
   .edu-grid { gap: 0; }
   .edu-card { padding: 0.85rem 0; }
-  .edu-card__head { margin-bottom: 0.4rem; align-items: center; }
+  .edu-card__head { margin-bottom: 0; align-items: center; }
   .edu-card__deg { font-size: var(--text-18); }
-  .edu-card__school { font-size: var(--text-14); margin-top: 0.15rem; }
+  .edu-card__school { font-size: var(--text-14); margin-top: var(--space-1); }
+  /* the school link keeps a 44px touch area without adding 22px of empty row height */
+  .edu-card__school .tl-link { display: inline; min-height: 0; padding-block: var(--space-4); }
   .edu-card__points { font-size: var(--text-16); line-height: 1.55; gap: 0.5rem; }
   .stack { margin-top: 1.4rem; padding-top: 1rem; }
   .stack__title { font-size: var(--text-18); }
@@ -991,7 +1005,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   
   
   .contact-list { margin-bottom: 1rem; }
-  .contact-list li { padding: 0.35rem 0; }
+  .contact-list li { padding: var(--space-3) 0 0; }
   .site-footer__note { font-size: var(--text-14); }
   /* playbook cards */
   .case-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1087,10 +1101,10 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-desc { font-size: var(--text-14); }
   .tl-points li { font-size: var(--text-16); line-height: 1.55; }
   
-  .metrics, .metrics--four { gap: 0.45rem 1rem; }
+  .metrics, .metrics--four { gap: 0.45rem 1rem; margin-bottom: 0; }
   .metric { padding: 0.5rem 0 0; }
   .metric__num { font-size: var(--text-24); }
-  .metric__label { margin-top: 0.15rem; font-size: var(--text-14); letter-spacing: 0; }
+  .metric__label { display: block; margin-top: 0.15rem; font-size: var(--text-14); letter-spacing: 0; }
   /* a lone third tile sits centered under the pair */
 
   .fold--always > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 44px; margin-top: 0; cursor: pointer; pointer-events: auto; }
@@ -1099,30 +1113,36 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-head .logo-chip img { height: 24px; }
 
   .dp-slide { padding: 0.75rem 0 0.7rem; }
+  .dp-slide--solo { padding: var(--space-6) 0 0; }
   .dp-slide blockquote { font-size: var(--text-16); line-height: 1.55; }
   .dp-role { font-size: var(--text-14); }
   /* the MBA marker: a quiet line on the timeline, not a card */
-  .tl-item--gap { margin-bottom: 0.6rem; }
-  .tl-gapcard { padding: 0.15rem 0 0.15rem 0.65rem; gap: 0; border: 0; border-left: 2px solid var(--line-strong); border-radius: 0; background: transparent; }
+  .tl-item--gap { margin-bottom: var(--space-3); }
+  .tl-gapcard { padding: 0.15rem 0 0.15rem calc(var(--space-4) - 1px); gap: 0; border: 0; border-left: 2px solid var(--line-strong); border-radius: 0; background: transparent; }
   .tl-gapcard .logo-chip { display: none; }
   .tl-gapcard .tl-gaptext + .tl-gaptext { display: none; }
   .tl-gapcard .tl-gaptext strong { color: var(--ink-soft); font-weight: 500; font-size: var(--text-14); }
   .tl-gapcard .tl-date { margin-bottom: 0.1rem; font-size: var(--text-14); }
   /* each folded block reads as its own tile */
-  .fold { margin-top: 0.8rem; padding: 0 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-card); background: rgba(255, 255, 255, 0.62); box-shadow: var(--tile-shadow); }
+  .fold { margin-top: var(--space-3); padding: 0 1rem; border: 1px solid var(--tile-border); border-radius: var(--radius-card); background: var(--tile-bg); box-shadow: var(--tile-shadow), var(--tile-inset); }
   .fold[open] { padding-bottom: 1rem; }
+  .fold--section { margin-top: 0; }
   .fold__head { display: block; padding: 0.85rem 0; }
   .fold > summary .systems-subhead, .fold:not([open]) > summary .systems-subhead { margin: 0; font-size: var(--text-18); }
   .fold__sub { display: block; margin-top: 0.3rem; color: var(--ink-soft); font-size: var(--text-14); line-height: 1.4; }
   
   
   /* the control reads as a button once the tile carries weight */
-  .fold > summary .fold__hint { padding: 0.3rem 0.6rem; border: 1px solid rgba(47, 127, 179, 0.48); border-radius: var(--radius-control); background: rgba(143, 205, 238, 0.17); white-space: nowrap; }
+  /* the control keeps the width of its longer label, so the title beside it does not re-wrap when Show more becomes Show less */
+  .fold > summary .fold__hint { display: inline-grid; justify-items: end; white-space: nowrap; }
+  .fold > summary .fold__hint::before, .fold > summary .fold__hint::after { grid-area: 1 / 1; padding: 0.3rem 0.6rem; border: 1px solid rgba(47, 127, 179, 0.48); border-radius: var(--radius-control); }
+  .fold > summary .fold__hint::before { content: "Show more"; height: 0; padding-block: 0; border-block: 0; overflow: hidden; visibility: hidden; }
+  .fold > summary .fold__hint::after { background: rgba(143, 205, 238, 0.17); }
   .eng-build { gap: 0 2rem; }
   .eng-build > div + div { margin-top: 0; }
-  /* approach: four one-line cards in a single column; nothing folds */
+  /* approach: one-line cards in a single column; nothing folds */
   .framework-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .framework, .framework:nth-child(n) { grid-column: auto; margin: 0; padding: 0.9rem 1rem; }
+  .framework, .framework:nth-child(n) { grid-column: auto; margin: 0; padding: var(--space-4); }
   .framework__title { min-width: 0; margin-bottom: 0; font-size: var(--text-18); }
   .framework p { margin-top: 0.25rem; font-size: var(--text-14); line-height: 1.55; }
   /* playbook: each play folds to its header */
@@ -1144,7 +1164,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   body::before { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   
-  .case-study { transition: none; }
+  .case-study, .tl-dot { transition: none; }
   .case-study.is-focus { transform: none; }
   .tile:hover, .btn:hover, .metric:hover, a.logo-chip:hover, .footer-social:hover { transform: none; }
   .tool-chip:hover { transform: none; }
@@ -1162,7 +1182,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   outline-offset: 3px;
   border-radius: var(--radius-inner);
 }
-.btn:focus-visible, a.logo-chip:focus-visible, .dp-arrow:focus-visible, .footer-social:focus-visible, .event-strip:focus-visible, .reports__summary:focus-visible, .case-readmore a:focus-visible {
+.btn:focus-visible, a.logo-chip:focus-visible, .footer-social:focus-visible {
   outline: 3px solid var(--blue-deep);
   outline-offset: 4px;
 }
@@ -1374,6 +1394,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   line-height: 1.15; letter-spacing: -0.02em; color: var(--ink);
 }
 .case-page--wide .case-hero__actions { margin-top: calc(1.8rem + var(--hero-nudge)); gap: 0.6rem; }
+@media (min-width: 769px) {
+  /* the closing invitation: its buttons sit one heading gap under the title, as content does on the rest of the page */
+  .case-page--wide .case-cta .case-hero__actions { margin-top: var(--space-12); }
+  .case-page:not(.case-page--wide) .case-cta .case-hero__actions { margin-top: var(--space-6); }
+}
 .case-page--wide .case-hero__actions .btn {
   min-width: 0; min-height: 48px; padding: 0.5rem 1rem; gap: 0.5rem;
   font-size: var(--text-14); font-weight: 500; text-decoration: none;
@@ -1388,9 +1413,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   .case-page--wide .case-hero__title { font-size: var(--text-32); }
   .case-page--wide .case-hero__lede { font-size: var(--text-24); }
-  .case-page--wide .case-hero__actions .btn { min-height: 48px; padding: 0.4rem 0.8rem; }
+  .case-hero > .kicker, .case-page--wide .case-hero > .kicker { margin-bottom: var(--space-6); }
+  .case-page--wide .case-hero__actions .btn, .case-hero__actions .btn { min-height: 48px; padding: 0.4rem 0.8rem; }
   /* neighbouring targets sit at least 12px apart on phones */
-  .case-page--wide .case-hero__actions, .case-cta__links, .site-footer__socials { gap: 0.75rem; }
+  .case-page--wide .case-hero__actions, .case-hero__actions, .case-cta__links, .site-footer__socials { gap: 0.75rem; }
+  .case-page--wide .case-hero__actions, .case-hero__actions { margin-top: var(--space-8); }
   .site-footer__pages { row-gap: 0.75rem; }
   .motion-toggle { margin-top: 0; }
 }
@@ -1432,7 +1459,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .hero--profile .hero__actions { margin-top: var(--space-6); }
 
 .selected-work { position: relative; z-index: 1; padding-top: var(--space-8); }
-.selected-work .section-head { margin-bottom: var(--space-6); }
+.selected-work .section-head { margin-bottom: var(--space-8); }
 @media (min-width: 769px) { .selected-work .section-head { margin-bottom: var(--space-12); } }
 .selected-work__grid {
   display: grid;
@@ -1450,6 +1477,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .selected-work__card p { margin-top: var(--space-3); color: var(--ink-soft); }
 .selected-work__card:hover h3,
 .selected-work__card:focus-visible h3 { text-decoration: underline; text-underline-offset: 0.15em; }
+@media (min-width: 769px) {
+  /* the three cards share two rows, so every description starts on one line whatever the title's wrap */
+  .selected-work__grid { grid-template-rows: auto auto; }
+  .selected-work__card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
+}
 
 @media (max-width: 768px) {
   .hero--profile {
@@ -1508,9 +1540,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   .case-study__grid--even { grid-template-columns: minmax(0, 1fr); }
   .activation-result { align-items: flex-start; }
-  /* four footer links as two rows of two, not three and an orphan */
-  .site-footer__pages { display: grid; grid-template-columns: repeat(2, max-content); column-gap: 1.5rem; row-gap: 0.75rem; }
   .dp-slide blockquote { text-wrap: pretty; }
+}
+@media (max-width: 599px) {
+  /* four footer links as two rows of two, not three and an orphan */
+  .site-footer__pages { display: grid; grid-template-columns: minmax(var(--space-28), max-content) max-content; column-gap: 1.5rem; row-gap: 0.75rem; }
 }
 /* event and policy titles: two balanced lines on desktop, on the type scale on phones */
 .case-page:not(.case-page--wide) .case-hero__title { max-width: 26ch; }
@@ -1546,6 +1580,13 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .systems-step { display: flex; flex-direction: column; }
 .systems-step > img { align-self: flex-start; }
 .systems-step > details { margin-top: auto; }
+/* from 769px the three sheet cards share their rows, so opening one fold never moves the titles of the others */
+@media (min-width: 769px) {
+  .systems-stack { grid-template-rows: repeat(5, auto); }
+  .systems-step { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .systems-step > details { margin-top: 0; align-self: start; }
+  .systems-step > img { justify-self: start; }
+}
 .case-section__head + .systems-lead { margin-top: 0; }
 @media (min-width: 769px) {
   .eng-node { grid-template-rows: auto auto 1fr auto; align-content: stretch; }
@@ -1570,9 +1611,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 /* credentials read as rows, like the Core stack on the homepage */
 .stack__list--auth { max-width: 52rem; }
 .case-section .stack__list--auth li { max-width: none; }
+/* the fold's own hairline closes the list */
+.stack__list--auth li:last-child { border-bottom: 0; }
 .stack__list--auth b { color: var(--ink); font-weight: 600; }
 @media (min-width: 769px) {
-  /* the Hide control sits on its heading's baseline */
+  /* the Show less control sits on its heading's baseline */
   #build .fold > summary { align-items: baseline; }
 }
 
@@ -1586,6 +1629,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-evidence > .artifact-proof figcaption { margin-top: 0.6rem; }
   /* the index starts on the hero's left edge */
   .case-index a:first-child { padding-left: 0; }
+  /* the five results share one line whatever a label's wrap */
+  .case-index { grid-template-rows: auto auto; }
+  .case-index a { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
 }
 
 /* ---------- Field program refinement, 2026-12-15 ---------- */
@@ -1644,7 +1690,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   p, li, blockquote, .framework p, .dp-slide blockquote { text-wrap: wrap; }
   .hero__years { text-wrap: balance; }
+  /* short label lines and the italic hero line balance too, so none ends on one stray word */
+  .tl-org, .hero__now span, .contact-list li > span:last-child, .metric__label, .fold__sub, .eng-node small, .systems-clip__caption, .case-hero__lede { text-wrap: balance; }
 }
+/* from 350 to 439px balance left the middle line of the years sentence short in Chromium; pretty keeps the plain break there */
+@media (min-width: 350px) and (max-width: 439px) { .hero__years { text-wrap: pretty; } }
 
 /* ---------- phone fixes three to five, 2026-12-26 ---------- */
 /* the phone-only Contact chip; desktop already has Contact among the section links */
@@ -1654,7 +1704,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   /* reading text: role descriptions at body size, and body copy in the main ink.
      Labels, dates, and company lines stay 14px and soft. */
-  .tl-desc { font-size: var(--text-16); color: var(--ink); }
+  .tl-desc { font-size: var(--text-16); line-height: 1.55; color: var(--ink); }
   .tl-points li, .edu-card__points li, .selected-work__card p, .framework p,
   .eng-points li, .case-study__grid p, .case-actions li, .systems-step p, .eng-step p { color: var(--ink); }
 
@@ -1688,7 +1738,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 @media (max-width: 768px) {
   /* Selected work: three title rows; each case page carries the detail */
   .selected-work__grid { gap: 0.75rem; }
-  .selected-work__card { padding: 0.85rem 1rem; }
+  .selected-work__card { padding: var(--space-4); }
   .selected-work__card h3 { font-size: var(--text-18); line-height: 1.15; }
   .selected-work__card p { display: none; }
 
@@ -1705,9 +1755,12 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   /* 56px including the hairline: 44px chips, 5.5px above and below, 1px line */
   .site-header { padding-top: 5.5px; padding-bottom: 5.5px; }
 }
+/* from 390px the chips fit with the page gutter on the right, so the last chip ends on the content edge */
+@media (min-width: 390px) and (max-width: 768px) { .site-header { padding-right: var(--gutter); } }
 /* reduced motion: the chip and hero button lifts that later rules reintroduced */
 @media (prefers-reduced-motion: reduce) {
   .site-nav .nav-page:hover, .hero__actions .btn.btn--hero-profile:hover, .case-page--wide .case-hero__actions .btn:hover { transform: none; }
+  .skip-link { transition: none; }
 }
 
 /* ---------- former inline styles, 2026-12-26 ----------
@@ -1727,6 +1780,11 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-more, .eng-more { text-decoration: underline; }
   /* the filled diagram icons lose their fill here, so the white mark must go back to its own colours */
   .eng-node--act .eng-node__icon img { filter: none; }
+  /* marks keep the light tile they were drawn for, and the diagram keeps its connecting lines */
+  .logo-chip, .tool-chip__logo, .stack__dot, .eng-node__icon { forced-color-adjust: none; }
+  .eng-node--act .eng-node__icon, .eng-node--off .eng-node__icon { background: #fff; border-color: var(--blue); }
+  .eng-rail, .eng-steps::before { forced-color-adjust: none; background: CanvasText; }
+  .eng-gate__line { forced-color-adjust: none; background: repeating-linear-gradient(180deg, CanvasText 0 4px, transparent 4px 8px); }
 }
 
 /* ---------- touch screens wider than a phone, 2026-12-26 ----------
@@ -1736,6 +1794,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .contact-list a, a.dp-name, .artifact-proof .artifact-proof__archive, a.tool-chip { min-height: 44px; display: inline-flex; align-items: center; }
   .logo-chip--sm { width: 44px; height: 44px; }
   .site-footer__pages a { min-width: 44px; }
+  .edu-card__school .tl-link { padding-block: var(--space-4); }
 }
 
 /* ---------- reduced transparency: the remaining see-through surfaces, 2026-12-26 ----------
@@ -1748,3 +1807,10 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 }
 @media (prefers-reduced-transparency: reduce) and (min-width: 769px) { .systems-step { background: #f7f5f0; } }
 @media (prefers-reduced-transparency: reduce) and (max-width: 768px) { .fold:where(:not(.fold--play)) { background: #f7f5f0; } }
+
+/* pressed: the hover lift settles back, on every control that lifts */
+.btn:active, .hero__actions .btn.btn--hero-profile:active, .case-page--wide .case-hero__actions .btn:active,
+.site-nav .nav-page:active, .footer-social:active, .tool-chip:active, a.logo-chip:active { transform: none; }
+
+/* on phones the header mark starts on the text column (its tap box keeps its padding) */
+@media (max-width: 768px) { .site-header { padding-left: calc(var(--gutter) - 7px); } }

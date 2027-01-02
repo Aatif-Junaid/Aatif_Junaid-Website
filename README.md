@@ -23,7 +23,7 @@ The repository is maintained as a public proof of both the site and the working 
 
 ## Selected proof
 
-- Co-built a design partner program with 13 publicly named practitioners, eight at Director level or above, and helped land Aisepedia's first signed enterprise agreement with Splunk, a Cisco company, alongside the founder.
+- Co-built a design partner program with 13 publicly named practitioners, eight at Director level or above, and helped land Aisepedia's first signed enterprise deal with Splunk, a Cisco company, alongside the founder.
 - Specified lifecycle tracking, including 11 Mixpanel events and 22 KPIs, and analyzed funnel drop-off. The guided onboarding changes cut early abandonment 24%.
 - Built recurring-revenue reporting across five POLITICO product lines and thousands of accounts, used weekly by the CEO, COO, and VP Finance, and surfaced $2.6M in recoverable ACV.
 

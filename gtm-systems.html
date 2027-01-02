@@ -9,7 +9,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-01T09:00:00-07:00" />
-  <meta property="article:modified_time" content="2027-01-02T21:44:52+05:30" />
+  <meta property="article:modified_time" content="2027-01-02T23:35:58+05:30" />
   <meta property="og:url" content="https://aatifmulla.me/gtm-systems.html" />
   <meta property="og:title" content="GTM Workflows with Human Review | Aatif Junaid Mulla" />
   <meta property="og:description" content="An n8n workflow automation demonstration by Aatif Junaid Mulla: public market signals, Claude drafts, and human review of every draft." />
@@ -49,7 +49,7 @@
     "headline": "GTM Workflows: Research, Drafting, and Human Review",
     "url": "https://aatifmulla.me/gtm-systems.html",
     "datePublished": "2026-09-01T09:00:00-07:00",
-    "dateModified": "2027-01-02T21:44:52+05:30",
+    "dateModified": "2027-01-02T23:35:58+05:30",
     "image": "https://aatifmulla.me/og-image.jpg?v=13",
     "author": {
       "@type": "Person",
@@ -138,7 +138,7 @@
       <div class="case-section__head">
         <h2 class="section-title" id="portfolio-demo">The workflow</h2>
       </div>
-      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. It is a <strong>demonstration, not a production system</strong>. It stays inactive between demos, and I start every run myself. It emails only my own inbox. The LinkedIn and HubSpot nodes are in the export but disconnected.</p></div>
+      <div class="systems-copy systems-copy--intro"><p>One n8n workflow: two scheduled tracks, one Google Sheet between them. It is a <strong>demonstration, not a production system</strong>. It stays inactive between demos, and I start every run myself. It emails only my own inbox. The LinkedIn and HubSpot nodes are in the export but not active.</p></div>
 
       <figure class="systems-clip">
         <div class="systems-clip__frame">
@@ -152,7 +152,7 @@
         <figcaption class="systems-clip__caption">The n8n canvas: Track 1 on top, Track 2 below.</figcaption>
       </figure>
 
-      <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with disconnected LinkedIn and HubSpot integrations.">
+      <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with LinkedIn and HubSpot integrations that are not active.">
         <div class="eng-track">
           <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1: intake to approval queue</span>
           <div class="eng-nodes eng-nodes--5">
@@ -183,8 +183,8 @@
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processed status.</small></li>
               <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom wait</strong><small>A hold I set before the test email.</small></li>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/gmail.svg" alt="" width="22" height="22" /></span><strong>Email</strong><small>Test send only.</small></li>
-              <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/linkedin.svg" alt="" width="22" height="22" /></span><strong>LinkedIn</strong><small>Draft posting node.</small><span class="eng-node__tag">Disconnected</span></li>
-              <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/hubspot.svg" alt="" width="22" height="22" /></span><strong>HubSpot CRM</strong><small>Engagement node.</small><span class="eng-node__tag">Disconnected</span></li>
+              <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/linkedin.svg" alt="" width="22" height="22" /></span><strong>LinkedIn</strong><small>Draft posting node.</small><span class="eng-node__tag">Not active</span></li>
+              <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/hubspot.svg" alt="" width="22" height="22" /></span><strong>HubSpot CRM</strong><small>Engagement node.</small><span class="eng-node__tag">Not active</span></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Lifecycle log</strong><small>Records outcomes in Google Sheets.</small></li>
             </ol>
           </div>
@@ -232,8 +232,8 @@
             <li class="eng-step eng-step--gate"><span class="eng-step__type">Filter</span><strong>Approval Gate</strong><p>In the export, <code>approval_status</code> must be Approved and <code>processed_status</code> must be blank.</p></li>
             <li class="eng-step"><span class="eng-step__type">Wait &middot; configurable</span><strong>Custom Wait</strong><p>A hold before the test email. The export uses two seconds.</p></li>
             <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/gmail.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Gmail &middot; test send</span><strong>Send Approved Email</strong><p>Subject is <code>draft_subject</code>, body is <code>draft_body</code>. A second hold follows, then Record Email Send Ready writes the outcome to the log.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/linkedin.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LinkedIn &middot; disconnected</span><strong>LinkedIn Draft Ready</strong><p>The export includes the posting node and its log node.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/hubspot.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />HubSpot &middot; disconnected</span><strong>HubSpot CRM Log Ready</strong><p>The export includes an engagement node for a CRM activity.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/linkedin.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LinkedIn &middot; not active</span><strong>LinkedIn Draft Ready</strong><p>The export includes the posting node and its log node.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/hubspot.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />HubSpot &middot; not active</span><strong>HubSpot CRM Log Ready</strong><p>The export includes an engagement node for a CRM activity.</p></li>
           </ol>
           </details>
         </div>
@@ -264,14 +264,12 @@
       </details>
 
       <details class="fold" data-closed>
-        <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">How it authenticates</span><span class="fold__sub">Five credentials, split by vendor</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+        <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">How it authenticates</span><span class="fold__sub">Three credentials, split by vendor</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <p class="systems-lead">Stored once in n8n, on a self-hosted instance.</p>
       <ul class="stack__list stack__list--auth" aria-label="Credentials by vendor">
         <li><span class="stack__mark"><i class="stack__dot"><img src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /></i></span><strong>Google Sheets</strong><span class="stack__line"><b>OAuth2 web client.</b> Sheets and Drive APIs enabled, n8n callback registered. Six nodes share it.</span></li>
         <li><span class="stack__mark"><i class="stack__dot"><img src="assets/logos/tools/gmail.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /></i></span><strong>Gmail</strong><span class="stack__line"><b>Google OAuth2, send scope.</b> One node uses it, to send the test email.</span></li>
         <li><span class="stack__mark"><i class="stack__dot"><img src="assets/logos/tools/anthropic.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /></i></span><strong>Anthropic</strong><span class="stack__line"><b>API key.</b> Feeds the chat model subnode and nothing else.</span></li>
-        <li><span class="stack__mark"><i class="stack__dot"><img src="assets/logos/tools/linkedin.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /></i></span><strong>LinkedIn</strong><span class="stack__line"><b>OAuth2, organization posting.</b> For a connected posting node. Disconnected in the demo.</span></li>
-        <li><span class="stack__mark"><i class="stack__dot"><img src="assets/logos/tools/hubspot.svg" alt="" width="18" height="18" loading="lazy" decoding="async" /></i></span><strong>HubSpot</strong><span class="stack__line"><b>Private app token or OAuth2.</b> For a connected engagement node. Disconnected in the demo.</span></li>
       </ul>
       </details>
     </section>

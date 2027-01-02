@@ -1238,6 +1238,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .eng-more,
   .motion-toggle { display: none !important; }
 
+  /* paper with margins is narrower than 769px, so the phone rules apply: keep what they hide */
+  .selected-work__card p, .tl-gapcard .tl-gaptext + .tl-gaptext { display: block !important; }
+
   /* Remove interactive styles */
   .tile, .btn, .metric, a.logo-chip { transform: none !important; }
   .reveal { opacity: 1 !important; transform: none !important; }

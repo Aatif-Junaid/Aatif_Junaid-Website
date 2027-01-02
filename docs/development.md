@@ -55,7 +55,7 @@ For any non-trivial change, use a short-lived topic branch with this two-tier na
 <type>/<topic>/<short-description>
 ```
 
-**Types** — what kind of change:
+**Types**: what kind of change:
 
 | Type | Use for |
 |---|---|
@@ -66,7 +66,7 @@ For any non-trivial change, use a short-lived topic branch with this two-tier na
 | `docs` | Documentation only |
 | `chore` | CI, hooks, scripts, config |
 
-**Topics** — what domain it touches:
+**Topics**: what domain it touches:
 
 | Topic | Use for |
 |---|---|

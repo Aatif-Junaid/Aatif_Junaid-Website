@@ -2,6 +2,10 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // Paper is often narrower than 769px, so the phone media query can flip while a page prints.
+  // The print handlers further down own every fold from beforeprint to afterprint.
+  var printing = false;
+
   // Restore a reader's disclosure choices when returning to either layout.
   var folds = document.querySelectorAll('details.fold');
   if (folds.length) {
@@ -13,6 +17,7 @@
       fold.open = compact ? fold.hasAttribute('data-phone-open') : !fold.classList.contains('fold--always') && !fold.hasAttribute('data-closed');
     });
     function applyFolds() {
+      if (printing) return;
       var nextCompact = phone.matches;
       if (nextCompact === compact) return;
       var previousStates = compact ? compactStates : desktopStates;
@@ -89,6 +94,7 @@
   // Printing shows every section: closed ones open for the print and close again after it.
   var openedForPrint = [];
   window.addEventListener('beforeprint', function () {
+    printing = true;
     // Some browsers fire this twice (preview, then print), so the list only grows until afterprint.
     Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) {
       if (!d.open) { d.open = true; openedForPrint.push(d); }
@@ -97,6 +103,7 @@
   window.addEventListener('afterprint', function () {
     openedForPrint.forEach(function (d) { d.open = false; });
     openedForPrint = [];
+    printing = false;
   });
 
   var motionButton = document.querySelector('.motion-toggle');

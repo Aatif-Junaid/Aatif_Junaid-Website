@@ -57,6 +57,9 @@
       return;
     }
     var height = timeline.offsetHeight;
+    // The path is drawn in window coordinates, and since 2026-12-27 the Experience column is no longer
+    // centred in the window, so the canvas is centred on the window instead of on the timeline.
+    canvas.style.left = (vw / 2 - timeline.getBoundingClientRect().left) + 'px';
     // Fit the canvas within a 4096px backing dimension on high-density tablets.
     var displayScale = Math.max(1, Math.min(1.5, window.devicePixelRatio || 1));
     var nextDpr = Math.min(displayScale, 4096 / Math.max(vw, height));
@@ -673,7 +676,7 @@
     button.addEventListener('click', function () {
       expanded = !expanded;
       apply();
-      if (!expanded) button.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      if (!expanded) card.scrollIntoView({ block: 'nearest', behavior: 'instant' });
     });
     apply();
     if (phone.addEventListener) phone.addEventListener('change', apply); else phone.addListener(apply);

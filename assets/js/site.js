@@ -130,8 +130,22 @@
 
   var header = document.querySelector('.site-header');
   if (header) {
+    var readerMoved = false;
+    ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (type) {
+      window.addEventListener(type, function () { readerMoved = true; }, { passive: true, once: true });
+    });
     var measureHeader = function () {
-      document.documentElement.style.setProperty('--site-header-height', header.offsetHeight + 'px');
+      var root = document.documentElement;
+      var before = root.style.getPropertyValue('--site-header-height');
+      var now = header.offsetHeight + 'px';
+      if (before === now) return;
+      root.style.setProperty('--site-header-height', now);
+      // The header can be taller for a moment while the fonts load. A page opened on a #hash
+      // lands again once the height settles, unless the reader has already moved.
+      if (!before || readerMoved || window.location.hash.length < 2) return;
+      var target = null;
+      try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch (error) { return; }
+      if (target) target.scrollIntoView({ behavior: 'instant' });
     };
     measureHeader();
     if (window.ResizeObserver) new ResizeObserver(measureHeader).observe(header);

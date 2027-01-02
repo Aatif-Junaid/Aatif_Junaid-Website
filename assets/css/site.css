@@ -724,7 +724,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-6); align-items: stretch;
 }
-.framework { display: grid; grid-template-rows: auto 1fr; align-content: start; min-width: 0; padding: var(--space-8); }
+.framework { display: grid; grid-template-rows: auto 1fr; align-content: start; min-width: 0; padding: clamp(1.4rem, 3vw, 2rem); }
 .framework__title {
   max-width: 24ch; font-family: var(--serif); font-weight: 500;
   font-size: var(--text-24); line-height: 1.15; margin-bottom: var(--space-3); text-wrap: balance;
@@ -1477,7 +1477,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--grid-gap);
 }
-.selected-work__card { display: block; padding: clamp(1.25rem, 2.3vw, 2rem); }
+.selected-work__card { display: block; padding: clamp(1.4rem, 3vw, 2rem); }
 .selected-work__card h3 {
   color: var(--blue-deep);
   font-family: var(--serif);
@@ -1616,8 +1616,9 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 
 /* ---------- GTM workflows refinement, 2026-12-15 ---------- */
 .systems-copy--intro { margin-bottom: var(--space-6); }
-/* a node that is in the export but not connected is drawn hollow and dashed */
-.eng-node--off .eng-node__icon { background: transparent; border-style: dashed; }
+/* a node that is in the export but not active is drawn hollow and dashed. Its fill is the track's own
+   surface (the 55% white wash over the paper), so the rail stops at its edge and does not strike through the mark. */
+.eng-node--off .eng-node__icon { background: linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)), var(--paper); border-style: dashed; }
 .eng-node--off .eng-node__icon img { opacity: 0.6; }
 /* credentials read as rows, like the Core stack on the homepage */
 .stack__list--auth { max-width: 52rem; }

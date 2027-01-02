@@ -9,7 +9,7 @@
   <!-- Open Graph -->
   <meta property="og:type" content="article" />
   <meta property="article:published_time" content="2026-09-01T09:00:00-07:00" />
-  <meta property="article:modified_time" content="2026-12-27T00:11:45+05:30" />
+  <meta property="article:modified_time" content="2026-12-27T08:34:06+05:30" />
   <meta property="og:url" content="https://aatifmulla.me/gtm-systems.html" />
   <meta property="og:title" content="GTM Workflows with Human Review | Aatif Junaid Mulla" />
   <meta property="og:description" content="An n8n workflow automation demonstration by Aatif Junaid Mulla: public market signals, Claude drafts, and human review of every draft." />
@@ -49,7 +49,7 @@
     "headline": "GTM Workflows: Research, Drafting, and Human Review",
     "url": "https://aatifmulla.me/gtm-systems.html",
     "datePublished": "2026-09-01T09:00:00-07:00",
-    "dateModified": "2026-12-27T00:11:45+05:30",
+    "dateModified": "2026-12-27T08:34:06+05:30",
     "image": "https://aatifmulla.me/og-image.jpg?v=13",
     "author": {
       "@type": "Person",
@@ -115,7 +115,7 @@
     <section class="case-hero" id="overview">
       <p class="kicker">Portfolio demonstration, built in n8n</p>
       <h1 class="case-hero__title">GTM Workflows: Research, Drafting, and Human Review</h1>
-      <p class="case-hero__lede">My <span class="nowrap">go-to-market</span> (GTM) workflow automation: it collects public market signals, drafts with Claude, and holds every draft for human review.</p>
+      <p class="case-hero__lede">My GTM workflow turns public market signals into Claude drafts, each held for human review.</p>
       <div class="case-hero__actions">
         <a class="btn btn--primary" href="#workflow">See the workflow</a>
         <a class="btn" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine" target="_blank" rel="noopener">Get the n8n export</a>
@@ -129,9 +129,8 @@
       <ul class="eng-points">
         <li>Signal lives in <strong>six places</strong>. LinkedIn threads, call notes, demo forms, CRM fields, product analytics, follow-up tasks.</li>
         <li>The handoff between them is <strong>memory</strong>. Memory does not scale past one operator.</li>
-        <li>A good system does <strong>three things</strong>. Capture the signal, structure it, suggest the next step.</li>
-        <li>It keeps one thing for the human: <strong>the approval</strong>.</li>
-        <li>It stays <strong>small enough to trust</strong> and explicit enough to audit.</li>
+        <li>A good system captures the signal, structures it, and suggests the next step.</li>
+        <li>It leaves <strong>the approval</strong> to a human and stays small enough to audit.</li>
       </ul>
     </section>
 
@@ -155,14 +154,14 @@
 
       <div class="eng" role="group" aria-label="Two-track n8n demonstration. Track 1 checks public signals, saves source evidence, and queues a draft for review. Track 2 shows the intended approval check, test email, and outcome logging, with disconnected LinkedIn and HubSpot integrations.">
         <div class="eng-track">
-          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1 &middot; Intake to approval queue</span>
+          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 1: intake to approval queue</span>
           <div class="eng-nodes eng-nodes--5">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. 3 items a run.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/rss.svg" alt="" width="22" height="22" /></span><strong>Market signal</strong><small>EIA RSS feed. Three items a run.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-filter"/></svg></span><strong>Source gate</strong><small>Named source, or logged as rejected.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Source evidence</strong><small><code>source_signals</code>, before any draft.</small></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/anthropic.svg" alt="" width="22" height="22" /></span><strong>Cited draft</strong><small>Claude Opus 5. 16-field schema.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/anthropic.svg" alt="" width="22" height="22" /></span><strong>Cited draft</strong><small>Claude Opus 5. <span class="nowrap">16-field</span> schema.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" /></span><strong>Approval queue</strong><small>Row lands as <code>Pending</code>.</small></li>
             </ol>
           </div>
@@ -176,13 +175,13 @@
         </div>
 
         <div class="eng-track">
-          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2 &middot; Approval check, test email, log</span>
+          <span class="eng-track__label"><img src="assets/logos/tools/n8n.svg" alt="" width="16" height="16" />Track 2: approval check, test email, log</span>
           <div class="eng-nodes eng-nodes--7">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
               <li class="eng-node"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path d="M12 12V6.5"/></svg></span><strong>Schedule check</strong><small>Reads the queue every 5 minutes.</small></li>
-              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processing status.</small></li>
-              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom Wait</strong><small>A hold I set before anything goes out.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-shield"/></svg></span><strong>Approval gate</strong><small>Export checks approval and processed status.</small></li>
+              <li class="eng-node eng-node--wait"><span class="eng-node__icon"><svg class="eng-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l3.5 2"/><path class="hand" d="M12 12V6.5"/></svg></span><strong>Custom wait</strong><small>A hold I set before the test email.</small></li>
               <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/gmail.svg" alt="" width="22" height="22" /></span><strong>Email</strong><small>Test send only.</small></li>
               <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/linkedin.svg" alt="" width="22" height="22" /></span><strong>LinkedIn</strong><small>Draft posting node.</small><span class="eng-node__tag">Disconnected</span></li>
               <li class="eng-node eng-node--off"><span class="eng-node__icon"><img src="assets/logos/tools/hubspot.svg" alt="" width="22" height="22" /></span><strong>HubSpot CRM</strong><small>Engagement node.</small><span class="eng-node__tag">Disconnected</span></li>
@@ -197,7 +196,7 @@
         <li><strong>Approval condition.</strong> The copy I ran used an OR condition, so a pending row could get through. The export requires an approved row with a blank processed status.</li>
         <li><strong>No writeback.</strong> Nothing writes back after a send, so an approved row can be picked up again until its status is set by hand.</li>
       </ul>
-      <p class="case-note">Both are recorded in the <a class="tl-link" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine#differences-from-the-running-instance" target="_blank" rel="noopener">public export and its documentation</a>.</p>
+      <p class="case-note">Both are documented in the <a class="tl-link" href="https://github.com/Aatif-Junaid/gtm-lifecycle-engine#differences-from-the-running-instance" target="_blank" rel="noopener">public export</a>.</p>
     </section>
 
     <section class="case-section" id="build">
@@ -209,39 +208,39 @@
       <div class="eng-build">
         <div>
           <details class="fold" data-closed>
-            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 1: intake to approval queue</span><span class="fold__sub">10 nodes, from the schedule trigger to the approval queue</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
-          <ol class="eng-steps" aria-label="Intake track nodes, in order">
+            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 1: intake to approval queue</span><span class="fold__sub">10 steps, starting at the schedule trigger</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+          <ol class="eng-steps" aria-label="Track 1 steps, in order">
             <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Run GTM Engine Demo</strong><p>Fires while the workflow is active.</p></li>
             <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/rss.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />RSS Read</span><strong>Read Market Source</strong><p>EIA Today in Energy. A public, named source, not typed-in text.</p></li>
             <li class="eng-step"><span class="eng-step__type">Limit &middot; 3</span><strong>Limit Demo Intake</strong><p>Enough to prove the loop, small enough to watch in one recording.</p></li>
-            <li class="eng-step"><span class="eng-step__type">Set</span><strong>Normalize GTM Signal</strong><p>Link becomes <code>source_url</code>, title becomes <code>topic</code>, the date is cut to YYYY-MM-DD, and every row is stamped <code>source_quality</code> High, <code>source_verified</code> Yes, <code>status</code> New.</p></li>
+            <li class="eng-step"><span class="eng-step__type">Set</span><strong>Normalize GTM Signal</strong><p>Link becomes <code>source_url</code>, title becomes <code>topic</code>, the date is cut to <span class="nowrap">YYYY-MM-DD</span>, and every row is stamped <code>source_quality</code> High, <code>source_verified</code> Yes, <code>status</code> New.</p></li>
             <li class="eng-step"><span class="eng-step__type">Remove Duplicates</span><strong>Deduplicate Signals</strong><p>Keyed on <code>source_url</code>. One signal cannot draft twice in a run.</p></li>
-            <li class="eng-step eng-step--gate"><span class="eng-step__type"><svg class="icon-line" aria-hidden="true" width="12" height="12"><use href="#ei-filter"/></svg>If</span><strong>Require Named Source</strong><p>source_url, summary, company, and source_quality must exist, status must be New, and source_verified must be Yes. The false branch runs Log Suppressed Signal, which writes a <code>source_rejected</code> row to the log. Nothing is dropped silently.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Save Source Evidence</strong><p>Append or update on <code>source_signals</code>, matched on source_url. The evidence row exists before the model runs.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/anthropic.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LLM chain</span><strong>AI Model</strong><p>Claude Opus 5 through the Anthropic chat model subnode. The prompt passes only the normalized fields, forbids invented facts, and requires a citation with the source name and URL. A structured output parser forces a 16-field JSON shape.</p></li>
+            <li class="eng-step eng-step--gate"><span class="eng-step__type"><svg class="icon-line" aria-hidden="true" width="12" height="12"><use href="#ei-filter"/></svg>If</span><strong>Require Named Source</strong><p>source_url, summary, company, and source_quality must exist, status must be New, and source_verified must be Yes. The false branch runs Log Suppressed Signal, which writes a <code>source_rejected</code> row to the log.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Save Source Evidence</strong><p>Append or update on <code>source_signals</code>, matched on source_url.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/anthropic.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LLM Chain</span><strong>AI Model</strong><p>Claude Opus 5 through the Anthropic chat model subnode. The prompt passes only the normalized fields, forbids invented facts, and requires a citation with the source name and URL. A structured output parser forces a 16-field JSON shape.</p></li>
             <li class="eng-step"><span class="eng-step__type">Code</span><strong>Draft From Cited Inputs</strong><p>Flattens the parsed output into one row per draft, with channel LinkedIn, confidence High, and approval_status Pending as the defaults.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Write To Approval Queue</strong><p>Append or update on <code>approval_queue</code>, matched on draft_id. New drafts enter with Pending status.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Write To Approval Queue</strong><p>Append or update on <code>approval_queue</code>, matched on draft_id.</p></li>
           </ol>
           </details>
         </div>
         <div>
           <details class="fold" data-closed>
-            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 2: approval check, test email, and log</span><span class="fold__sub">The approval check, email, and integration points</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
-          <ol class="eng-steps" aria-label="Review and test output track nodes">
-            <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Scheduled Approval Check</strong><p>The only other entry point in the workflow.</p></li>
-            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Read Approved Drafts</strong><p>Reads <code>approval_queue</code>. The export is configured to select Approved rows with a blank processed status.</p></li>
-            <li class="eng-step eng-step--gate"><span class="eng-step__type">Filter</span><strong>Approval Gate</strong><p>In the export, <code>approval_status</code> must be Approved and <code>processed_status</code> must be blank. Post-send writeback is a separate step that the export omits.</p></li>
-            <li class="eng-step"><span class="eng-step__type">Wait &middot; configurable</span><strong>Custom Wait</strong><p>A configurable hold before the test email. The export uses two seconds.</p></li>
-            <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/gmail.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Gmail &middot; activation</span><strong>Send Approved Email</strong><p>Subject is <code>draft_subject</code>, body is <code>draft_body</code>. A second hold follows, then Record Email Send Ready writes the outcome to the log.</p></li>
-            <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/linkedin.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LinkedIn &middot; disconnected</span><strong>LinkedIn Draft Ready</strong><p>The export includes the posting node and its log node.</p></li>
-            <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/hubspot.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />HubSpot &middot; disconnected</span><strong>HubSpot CRM Log Ready</strong><p>The export includes an engagement node for a CRM activity.</p></li>
+            <summary><span class="fold__head"><span class="systems-subhead" role="heading" aria-level="3">Track 2: approval check, test email, log</span><span class="fold__sub">Seven steps, starting at the second schedule trigger</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+          <ol class="eng-steps" aria-label="Track 2 steps">
+            <li class="eng-step"><span class="eng-step__type">Schedule Trigger</span><strong>Scheduled Approval Check</strong><p>The only other entry point in the&nbsp;workflow.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/googlesheets.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Google Sheets</span><strong>Read Approved Drafts</strong><p>Reads <code>approval_queue</code>. The export selects Approved rows with a blank processed status.</p></li>
+            <li class="eng-step eng-step--gate"><span class="eng-step__type">Filter</span><strong>Approval Gate</strong><p>In the export, <code>approval_status</code> must be Approved and <code>processed_status</code> must be blank.</p></li>
+            <li class="eng-step"><span class="eng-step__type">Wait &middot; configurable</span><strong>Custom Wait</strong><p>A hold before the test email. The export uses two seconds.</p></li>
+            <li class="eng-step eng-step--act"><span class="eng-step__type"><img src="assets/logos/tools/gmail.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />Gmail &middot; test send</span><strong>Send Approved Email</strong><p>Subject is <code>draft_subject</code>, body is <code>draft_body</code>. A second hold follows, then Record Email Send Ready writes the outcome to the log.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/linkedin.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />LinkedIn &middot; disconnected</span><strong>LinkedIn Draft Ready</strong><p>The export includes the posting node and its log node.</p></li>
+            <li class="eng-step"><span class="eng-step__type"><img src="assets/logos/tools/hubspot.svg" alt="" width="12" height="12" loading="lazy" decoding="async" />HubSpot &middot; disconnected</span><strong>HubSpot CRM Log Ready</strong><p>The export includes an engagement node for a CRM activity.</p></li>
           </ol>
           </details>
         </div>
       </div>
 
       <details class="fold" data-closed>
-        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />Three Google Sheets tabs</span><span class="fold__sub">Source evidence, draft review, and outcomes</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
+        <summary><span class="fold__head"><span class="systems-subhead systems-subhead--mark" role="heading" aria-level="3"><img src="assets/logos/tools/googlesheets.svg" alt="" width="22" height="22" loading="lazy" decoding="async" />Three Google Sheets tabs</span><span class="fold__sub">Source evidence, draft review, and&nbsp;outcomes</span></span><span class="fold__hint" aria-hidden="true"></span></summary>
       <ol class="systems-stack" aria-label="The three Google Sheets tabs">
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />
@@ -251,15 +250,15 @@
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />
-          <span>approval_queue</span><strong>The human control point</strong>
-          <p>A draft starts as Pending. I review it, set its status, and add a note and date. Two more fields track processing.</p>
+          <span>approval_queue</span><strong>Human review</strong>
+          <p>I review each draft, set its status, and add a note and date. Two more fields track processing.</p>
           <details class="fold fold--always"><summary><span class="fold__title">16 columns</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>draft_id</li><li>company</li><li>signal</li><li>channel</li><li>draft_subject</li><li>draft_body</li><li>gtm_takeaway</li><li>why_it_matters</li><li>source_url</li><li>source_verified</li><li>confidence</li><li>approval_status</li><li>reviewer_note</li><li>approved_at</li><li>processed_status</li><li>processed_at</li></ul></details>
         </li>
         <li class="systems-step">
           <img class="systems-step__logo" src="assets/logos/tools/googlesheets.svg" alt="" width="18" height="18" loading="lazy" decoding="async" />
           <span>lifecycle_log</span><strong>The event trail</strong>
           <p>Records source rejections and email outcomes. Its fields also show how a connected channel could report an outcome.</p>
-          <details class="fold fold--always"><summary><span class="fold__title">15 columns + 8 carried through</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>event_time</li><li>run_id</li><li>company</li><li>channel</li><li>action_taken</li><li>journey_stage</li><li>hubspot_status</li><li>analytics_event</li><li>outcome</li><li>source_url</li><li>source_verified</li><li>notes</li><li>approved_for_distribution</li><li>distribution_logged</li><li>crm_log_ready</li></ul></details>
+          <details class="fold fold--always"><summary><span class="fold__title">15 + 8 source columns</span><span class="fold__hint" aria-hidden="true"></span></summary><ul class="eng-cols"><li>event_time</li><li>run_id</li><li>company</li><li>channel</li><li>action_taken</li><li>journey_stage</li><li>hubspot_status</li><li>analytics_event</li><li>outcome</li><li>source_url</li><li>source_verified</li><li>notes</li><li>approved_for_distribution</li><li>distribution_logged</li><li>crm_log_ready</li></ul></details>
         </li>
       </ol>
       </details>
@@ -283,7 +282,7 @@
       </div>
       <ul class="eng-points">
         <li><strong>24% less early abandonment</strong> after onboarding changes guided by my funnel analysis.</li>
-        <li><strong>My responsibility.</strong> I specified event tracking and owned funnel analysis. Engineers implemented the instrumentation.</li>
+        <li><strong>My part.</strong> I specified event tracking and owned funnel analysis. Engineers implemented the instrumentation.</li>
       </ul>
 
       <div class="eng" role="group" aria-label="The Aiseberg lifecycle loop: acquisition automated across n8n, HubSpot, and Calendly; activation instrumented as an eight-stage conversion funnel with an 11-event Mixpanel tracking plan; engagement diagnosed through 12 abandonment stages mapped to recovery actions; retention measured with 22 lifecycle KPIs; recovery actions feed the next cycle.">
@@ -292,16 +291,16 @@
           <div class="eng-nodes eng-nodes--4">
             <span class="eng-rail" aria-hidden="true"></span>
             <ol>
-              <li class="eng-node eng-node--act"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>9 lifecycle emails across n8n, HubSpot, and Calendly.</small></li>
-              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/mixpanel.svg" alt="" width="22" height="22" /></span><strong>Activation</strong><small>Eight-stage conversion funnel, 11-event Mixpanel tracking plan.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/n8n.svg" alt="" width="22" height="22" /></span><strong>Acquisition</strong><small>Nine lifecycle emails across n8n, HubSpot, and Calendly.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/mixpanel.svg" alt="" width="22" height="22" /></span><strong>Activation</strong><small>Eight-stage conversion funnel, <span class="nowrap">11-event</span> Mixpanel tracking plan.</small></li>
               <li class="eng-node"><span class="eng-node__icon"><img src="assets/logos/tools/posthog.svg" alt="" width="22" height="22" /></span><strong>Engagement</strong><small>12 abandonment stages mapped to cause and recovery action.</small></li>
-              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-chart"/></svg></span><strong>Retention</strong><small>22 lifecycle KPIs, each with a warning threshold.</small></li>
+              <li class="eng-node"><span class="eng-node__icon"><svg aria-hidden="true"><use href="#ei-chart"/></svg></span><strong>Retention</strong><small>22 lifecycle KPIs, each with a&nbsp;warning&nbsp;threshold.</small></li>
             </ol>
           </div>
         </div>
       </div>
 
-      <p class="case-note">The <a class="tl-link" href="/playbook.html#marketing-ops">activation and lifecycle case study</a> has the decisions and attribution.</p>
+      <p class="case-note">The <a class="tl-link" href="/playbook.html#marketing-ops">activation and lifecycle case study</a> shows how&nbsp;I&nbsp;did&nbsp;it.</p>
     </section>
 
     <section class="case-section" id="toolkit" aria-labelledby="toolkit-title">

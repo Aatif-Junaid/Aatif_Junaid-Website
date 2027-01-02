@@ -208,5 +208,6 @@ Small corrections from a measured audit of colour, spacing, and scrolling. They 
 - Under reduced motion the timeline dot and the skip link carry no transition.
 - Policy and contact-privacy links draw their underline through descenders, like every other text link.
 - On GTM workflows the three Google Sheets cards share their rows from 769px, so opening one column list never moves the other titles. On phones the header mark starts on the text column.
+- Print (2027-01-02): a printed page carries every section. Closed folds open for the print and close again afterwards (`site.js`), the rules that hide collapsed bullets, build steps and folded cards apply on screens only, and the open and close controls are left off the paper.
 - Tiles carry no backdrop blur at any width. Behind a tile there is only paper and the soft colour field, so the blur changed no tile surface by more than 6 of 255 (eighteen edge pixels on two images inside tiles change by up to 39 of 255), while in a software-compositor test it took most of the compositing time per frame on Selected work (13.8ms to about 4ms) and about a third on the homepage. The translucent fill, border, inset highlight and shadow stay, and the sticky header keeps its blur.
 

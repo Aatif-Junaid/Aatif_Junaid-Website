@@ -636,7 +636,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .tl-more:hover { color: var(--ink); }
 /* display on .tl-more overrides the browser's [hidden] rule, so restate it */
 .tl-more[hidden] { display: none; }
-@media (min-width: 769px) { .tl-points.is-collapsed li:nth-child(n+4) { display: none; } }
+@media screen and (min-width: 769px) { .tl-points.is-collapsed li:nth-child(n+4) { display: none; } }
 /* a role description beside number tiles keeps the body measure, like its bullets */
 @media (min-width: 769px) { .tl-columns:not(.tl-columns--single) .tl-body .tl-desc { max-width: 56ch; } }
 /* Disclosures stay operable in both layouts. */
@@ -662,6 +662,8 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .fold > summary .systems-subhead { display: inline-flex; align-items: center; gap: 0.5rem; }
 .fold__sub, .fold__thumb { display: none; }
 .fold__head { display: contents; }
+/* a fold title that is a heading by role (a heading element is not allowed inside the summary's span) keeps a heading's block box */
+.fold__head > .section-title { display: block; }
 
 .eng-build { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; }
 .eng-build .systems-subhead { margin-top: 1.6rem; }
@@ -670,7 +672,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
 .eng-step { position: relative; padding-bottom: 1rem; }
 /* Build tracks: collapsed to the first two nodes until See more is pressed.
    The rail is drawn on the list, so it shortens with the visible nodes. */
-.eng-steps.is-clipped > li:nth-child(n+3) { display: none; }
+@media screen { .eng-steps.is-clipped > li:nth-child(n+3) { display: none; } }
 .eng-more {
   display: inline-flex; align-items: center; min-height: 44px; margin: 0 0 0.4rem 1.7rem; padding: 0;
   border: 0; background: none; color: var(--blue-text); font: inherit; font-size: var(--text-14); font-weight: 600; cursor: pointer;
@@ -974,7 +976,7 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .tl-gaptext { font-size: var(--text-14); }
   
   .tl-points { gap: 0.4rem; margin-bottom: 0.9rem; }
-  .tl-points.is-collapsed li:nth-child(n+3) { display: none; }
+  @media screen { .tl-points.is-collapsed li:nth-child(n+3) { display: none; } }
   .tl-more { margin: -0.7rem 0 0.5rem; font-size: var(--text-14); }
   .metrics, .metrics--four { grid-template-columns: repeat(2, 1fr); gap: 0.55rem; }
   .metrics > .metric:nth-child(4):last-child { grid-column: auto; }
@@ -1228,7 +1230,13 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .case-hero__actions,
   .contact__actions,
   .site-footer__note,
-  .site-footer__socials { display: none !important; }
+  .site-footer__socials,
+  /* controls that open or close something have no use on paper */
+  .fold__hint,
+  .fold__close,
+  .tl-more,
+  .eng-more,
+  .motion-toggle { display: none !important; }
 
   /* Remove interactive styles */
   .tile, .btn, .metric, a.logo-chip { transform: none !important; }
@@ -1743,8 +1751,10 @@ a.tool-chip:hover { border-color: var(--blue); color: var(--blue-deep); }
   .selected-work__card p { display: none; }
 
   /* older roles: header and the first row of numbers until Show more */
-  .tl-card.is-folded .tl-body,
-  .tl-card.is-folded .metrics > .metric:nth-child(n+3) { display: none; }
+  @media screen {
+    .tl-card.is-folded .tl-body,
+    .tl-card.is-folded .metrics > .metric:nth-child(n+3) { display: none; }
+  }
   .tl-card .tl-more--card { margin: 0.5rem 0 -0.4rem; }
 }
 

@@ -86,6 +86,19 @@
     });
   });
 
+  // Printing shows every section: closed ones open for the print and close again after it.
+  var openedForPrint = [];
+  window.addEventListener('beforeprint', function () {
+    // Some browsers fire this twice (preview, then print), so the list only grows until afterprint.
+    Array.prototype.forEach.call(document.querySelectorAll('details'), function (d) {
+      if (!d.open) { d.open = true; openedForPrint.push(d); }
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    openedForPrint.forEach(function (d) { d.open = false; });
+    openedForPrint = [];
+  });
+
   var motionButton = document.querySelector('.motion-toggle');
   if (motionButton) motionButton.addEventListener('click', function () {
     var paused = document.documentElement.classList.toggle('animations-paused');
